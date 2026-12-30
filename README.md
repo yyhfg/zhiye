@@ -2,7 +2,7 @@
 
 **109 条写给 AI 的网页制作提示词 · 21 大分类 · 5 类场景 · 先看效果图还能互动试玩 · 一键复制 · 零依赖纯静态**
 
-[在线体验](https://OWNER.github.io/REPO/) · [投稿提示词](https://github.com/OWNER/REPO/issues/new?template=submit-prompt.yml) · [参与贡献](CONTRIBUTING.md)
+[在线体验](https://yyhfg.github.io/web-prompt-library/) · [投稿提示词](https://github.com/yyhfg/web-prompt-library/issues/new?template=submit-prompt.yml) · [参与贡献](CONTRIBUTING.md)
 
 ![织页 · 网页提示词库预览](assets/preview.png)
 
@@ -61,13 +61,13 @@
 
 ## 🚀 在线体验
 
-打开 GitHub Pages：<https://OWNER.github.io/REPO/>
+打开 GitHub Pages：<https://yyhfg.github.io/web-prompt-library/>
 
 ## 🛠 本地运行
 
 ```bash
-git clone https://github.com/OWNER/REPO.git
-cd REPO
+git clone https://github.com/yyhfg/web-prompt-library.git
+cd web-prompt-library
 python -m http.server 8080
 # 浏览器打开 http://localhost:8080
 ```
@@ -163,6 +163,6 @@ msedge --headless=new --window-size=640,400 --screenshot="assets/previews/button
 
 **ZhiYe (织页) — Web Prompt Library** — a zero-dependency static gallery of 109 curated prompts for building websites with AI (buttons, footers, navbars, heroes, cards, forms, modals, splash screens, loaders, scroll effects, page styles, Apple-style sections, e-commerce pages, resumes, holiday effects like a 3D particle Christmas tree, PPT decks, icon components, front-end & back-end code and domain deployment). Every prompt ships with a preview image plus a live, interactive mini demo you can hover and click; one premium prompt (deploy to your own domain) is unlocked with a one-off ¥5 purchase. Search, filters, favorites, copy-to-clipboard, dark mode and shareable deep links. Plain HTML / CSS / JavaScript, hosted on GitHub Pages.
 
-- Live demo: <https://OWNER.github.io/REPO/>
+- Live demo: <https://yyhfg.github.io/web-prompt-library/>
 - Data lives in [`data/prompts.js`](data/prompts.js) — add an entry to contribute.
 - License: MIT
