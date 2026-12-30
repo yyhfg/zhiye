@@ -9,7 +9,7 @@ export default {
 .w{height:100%;background:radial-gradient(360px 240px at 88% 8%,rgba(77,141,255,.3),transparent 70%),#0b0f1e;font-family:"Microsoft YaHei",system-ui,sans-serif;padding:18px 22px;color:#e6e9f5;display:flex;flex-direction:column;gap:11px;overflow:hidden}
 .top{display:flex;align-items:center;gap:8px}
 .top h3{margin:0;font-size:17px;letter-spacing:-.01em}
-.lock{margin-left:auto;font-size:10px;font-weight:700;padding:3px 10px;border-radius:99px;background:linear-gradient(120deg,#f59e0b,#e0428f);color:#fff}
+.lock{margin-left:auto;font-size:10px;font-weight:700;padding:3px 10px;border-radius:99px;background:linear-gradient(120deg,#38bdf8,#6366f1);color:#fff}
 .steps{display:flex;gap:7px;flex-wrap:wrap}
 .st{font-size:10px;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#cfd6f5}
 .st b{color:#8ab4ff;margin-right:4px;font-family:Consolas,monospace}
@@ -23,7 +23,7 @@ export default {
 .cmd b{color:#8ab4ff;font-weight:400}
 </style>
 <div class="w">
- <div class="top"><h3>部署到自己的域名</h3><span class="lock">💎 ¥5 一次性解锁</span></div>
+ <div class="top"><h3>部署到自己的域名</h3><span class="lock">🚀 一键部署清单</span></div>
  <div class="steps">
   <span class="st"><b>01</b>建仓库 push</span><span class="st"><b>02</b>CNAME 文件</span><span class="st"><b>03</b>4 A + 1 CNAME</span>
   <span class="st"><b>04</b>Enforce HTTPS</span><span class="st"><b>05</b>nslookup / curl -I</span><span class="st"><b>06</b>提交收录</span>

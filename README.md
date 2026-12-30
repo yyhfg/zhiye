@@ -12,7 +12,7 @@
 
 「织页」是一个**纯静态的网页提示词素材站**：不需要注册、不需要后端，打开网页就能按分类浏览、搜索提示词，点一下直接复制，粘贴给 **豆包、Claude、Codex、Gemini、Grok、DeepSeek** 等能写代码的 AI Agent，就能生成可以直接在浏览器里打开预览的 HTML。
 
-不是让 AI 画图、也不是让 AI 拍视频——**是让 AI 给你做网页**：按钮、页脚、导航、首页首屏、卡片、表单、弹窗、开场动画、加载过渡、滚动动效、整站风格，还有苹果系列、电商页面、个人简历、节日特效（比如抖音爆款 3D 粒子圣诞树）、PPT 系列、图标组件、前端开发、后端开发、部署到自己的域名（¥5 一次性付费的付费提示词），都给你写好了提示词。
+不是让 AI 画图、也不是让 AI 拍视频——**是让 AI 给你做网页**：按钮、页脚、导航、首页首屏、卡片、表单、弹窗、开场动画、加载过渡、滚动动效、整站风格，还有苹果系列、电商页面、个人简历、节日特效（比如抖音爆款 3D 粒子圣诞树）、PPT 系列、图标组件、前端开发、后端开发、部署到自己的域名，全部 109 条都免费、都能直接复制。
 
 每条提示词都整理成了 **一段可以直接粘贴的中文指令 + 一条中文使用说明 + 推荐 Agent + 一张效果预览图**，先看画面再复制；点「▶ 试玩」还能直接把迷你演示页跑起来，按钮能按、卡片能悬停、圣诞树在转——看到的就是提示词生成的样子。把颜色、文案、品牌名换成自己的，一条提示词可以衍生出一整套网页。
 
@@ -40,7 +40,7 @@
 | 💠 图标组件 | 组件 | 5 | SVG 线性图标库、动态图标按钮、图标搜索面板、Web Component `<ui-icon>`、App 图标 |
 | 💻 前端开发 | 代码 | 6 | 登录表单校验、列表页搜索分页、fetch 请求封装、响应式卡片网格、可访问弹窗、深浅色主题 |
 | 🗄️ 后端开发 | 代码 | 6 | Express CRUD、MySQL 表设计、JWT 鉴权、文件上传、OpenAPI 文档、限流与缓存中间件 |
-| 🚀 部署上线 | 代码 | 4 | 部署到自己的域名（¥5 付费）、SEO 一次性落地页、Nginx + HTTPS、上线前检查清单 |
+| 🚀 部署上线 | 代码 | 4 | 部署到自己的域名、SEO 一次性落地页、Nginx + HTTPS、上线前检查清单 |
 
 按类型汇总：**组件 35 条 · 页面 26 条 · 动效 19 条 · 风格 13 条 · 代码 16 条**。
 
@@ -48,7 +48,7 @@
 
 - **效果预览图**：109 条提示词每条都配一张 640×400 的预览画面，卡片上先看效果，详情弹窗里看大图
 - **互动演示**：同一条提示词还配了一个迷你演示页 `previews/<id>.html`，点卡片上的「▶ 试玩」或弹窗里的「▶ 互动演示」就会真的跑起来——按钮有水波纹与 hover 反馈、tab/chip 能切换、复制按钮有反馈、横向画廊箭头能翻页、圣诞树在转；还能「↻ 重播」或「↗ 全屏打开」单独体验
-- **付费提示词**：`deploy-01 部署到自己的域名` 是 ¥5 一次性买断的付费提示词——卡片和弹窗里都是锁定态，点「¥5 解锁」走付款弹窗，解锁状态记在浏览器本地（`localStorage`），解锁后永久可复制；把收款码放到 `assets/pay-qr.png` 即可显示
+- **打赏作者（全站免费）**：全站 109 条提示词免费、不用登录、没有付费墙；页头、页脚各有一个「☕ 打赏作者」按钮，点开是微信打赏码（`assets/tip-qr.png`），金额随意、纯自愿
 - **关键词搜索**：标题、提示词正文、标签、适用工具、分类名都能搜，多个关键词空格分隔
 - **筛选**：组件 / 页面 / 动效 / 风格 / 代码切换，21 个分类，加「我的收藏」筛选
 - **一键复制**：卡片和详情弹窗里都能直接复制整段提示词
@@ -144,8 +144,6 @@ msedge --headless=new --window-size=640,400 --screenshot="assets/previews/button
 | `tools` | 否 | 推荐 Agent 名称数组，如 `["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"]` |
 | `prompt` | 是 | 提示词正文（中文，一段可以直接粘贴给 AI 的完整指令） |
 | `note` | 否 | 中文使用说明 |
-| `price` | 否 | 付费提示词价格（元，一次性买断）。写上 `price: 5` 后卡片和弹窗都会变成锁定态，付款弹窗里解锁 |
-| `teaser` | 否 | 付费提示词锁定后显示的预览说明（不写则用 `note`） |
 
 新增分类：在 `categories` 里加一项 `{ "id": "xxx", "name": "分类名", "type": "component", "icon": "🎯", "desc": "一句话说明" }`，页面会自动生成分类按钮和计数。
 
@@ -161,7 +159,7 @@ msedge --headless=new --window-size=640,400 --screenshot="assets/previews/button
 
 ## English
 
-**ZhiYe (织页) — Web Prompt Library** — a zero-dependency static gallery of 109 curated prompts for building websites with AI (buttons, footers, navbars, heroes, cards, forms, modals, splash screens, loaders, scroll effects, page styles, Apple-style sections, e-commerce pages, resumes, holiday effects like a 3D particle Christmas tree, PPT decks, icon components, front-end & back-end code and domain deployment). Every prompt ships with a preview image plus a live, interactive mini demo you can hover and click; one premium prompt (deploy to your own domain) is unlocked with a one-off ¥5 purchase. Search, filters, favorites, copy-to-clipboard, dark mode and shareable deep links. Plain HTML / CSS / JavaScript, hosted on GitHub Pages.
+**ZhiYe (织页) — Web Prompt Library** — a zero-dependency static gallery of 109 curated prompts for building websites with AI (buttons, footers, navbars, heroes, cards, forms, modals, splash screens, loaders, scroll effects, page styles, Apple-style sections, e-commerce pages, resumes, holiday effects like a 3D particle Christmas tree, PPT decks, icon components, front-end & back-end code and domain deployment). Every prompt ships with a preview image plus a live, interactive mini demo you can hover and click — everything is free, and a voluntary tip jar (WeChat QR) hides behind the ☕ button. Search, filters, favorites, copy-to-clipboard, dark mode and shareable deep links. Plain HTML / CSS / JavaScript, hosted on GitHub Pages.
 
 - Live demo: <https://yyhfg.github.io/web-prompt-library/>
 - Data lives in [`data/prompts.js`](data/prompts.js) — add an entry to contribute.

@@ -7,7 +7,7 @@
 window.PROMPT_LIBRARY = {
   "name": "织页",
   "tagline": "网页提示词库",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "updated": "2026-12-30",
   "types": [
     { "id": "all",       "name": "全部", "icon": "🗂" },
@@ -1096,12 +1096,10 @@ window.PROMPT_LIBRARY = {
       "title": "部署到自己的域名 · GitHub Pages + DNS 解析 + HTTPS + 收录",
       "cat": "deploy",
       "type": "code",
-      "price": 5,
       "tags": ["部署", "域名", "DNS", "HTTPS", "收录"],
       "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
       "prompt": "请给我一份「把静态网页部署到自己的域名、并被搜索引擎收录」的完整操作方案，按我能照着做的步骤输出（假设我买了一个域名、有一个 GitHub 账号、网页是纯静态 HTML）：1. 第一步建仓库：仓库名怎么起、把文件放进根目录、index.html 必须在根目录，给出完整 git 命令（git init → add → commit → branch -M main → remote add origin → push -u origin main）；2. 第二步开 GitHub Pages：Settings → Pages → Source 选哪个、分支和目录选什么，并在仓库根目录生成 CNAME 文件（内容就一行：你的域名）；3. 第三步 DNS 解析：用一张表格列出在域名服务商（阿里云 / 腾讯云 / Cloudflare）要添加的记录——4 条 A 记录，主机记录 @ 分别指向 185.199.108.153、185.199.109.153、185.199.110.153、185.199.111.153，一条 CNAME 记录 www 指向 你的用户名.github.io，TTL 600；写清「主机记录 @ 和 www 的区别」；4. 第四步开 HTTPS：等 CNAME 检测通过后勾选 Enforce HTTPS，说明证书签发一般要等几分钟到 24 小时；5. 第五步验证清单：nslookup 检查解析、curl -I 看 200 与 https、访问 www 和根域名都要能打开、检查 404 页面；6. 第六步提交搜索引擎收录：Google Search Console 与百度搜索资源平台提交站点及 sitemap.xml 的路径，以及 robots.txt 的最简写法（允许所有 + Sitemap 行）；7. 常见坑：CNAME 文件被覆盖、仓库名必须是 用户名.github.io 才能用根路径、自定义域名的 A 记录填错一条就打不开、GitHub Pages 在国内访问不稳时可改用 Cloudflare Pages 或 Vercel（说明迁移步骤）。请分步骤、带表格、每条命令都可复制。",
-      "note": "这是全库唯一的付费提示词（¥5 一次性解锁）。按步骤照做：仓库 → CNAME → 4 条 A 记录 + 1 条 CNAME → 等解析 → 勾选 Enforce HTTPS → 提交搜索引擎收录。A 记录漏一条会打不开，证书没签完不要慌，等一会儿再刷新。",
-      "teaser": "分 7 步讲清把静态网页部署到自己的域名：建仓库的 git 命令 → GitHub Pages 设置 + CNAME 文件 → DNS 解析表（4 条 A 记录 + 1 条 CNAME，阿里云 / 腾讯云 / Cloudflare 通用）→ 勾选 Enforce HTTPS → 验证清单（nslookup / curl -I）→ Google 与百度提交收录 + robots.txt → 4 个常见坑。每条命令都能直接复制。"
+      "note": "按步骤照做：仓库 → CNAME → 4 条 A 记录 + 1 条 CNAME → 等解析 → 勾选 Enforce HTTPS → 提交搜索引擎收录。A 记录漏一条会打不开，证书没签完不要慌，等一会儿再刷新。"
     },
     {
       "id": "deploy-02",

@@ -145,6 +145,18 @@ img, svg { display: block; }
   margin-left: 4px;
 }
 .header-nav > a.gh-link:hover { border-color: var(--accent); color: var(--accent-text); }
+.header-nav > button.tip-link {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: color .18s, background-color .18s;
+}
+.header-nav > button.tip-link:hover { color: var(--text); background: var(--surface-2); }
 
 .icon-btn {
   display: inline-grid;
@@ -602,44 +614,20 @@ html[data-theme="dark"] .badge.type-page { background: rgba(52, 211, 153, .14); 
 html[data-theme="dark"] .badge.type-style { background: rgba(251, 191, 36, .15); color: #fcd34d; }
 html[data-theme="dark"] .badge.type-code { background: rgba(56, 189, 248, .16); color: #7dd3fc; }
 
-/* 付费提示词标记 */
-.badge.price {
-  background: linear-gradient(120deg, rgba(245, 158, 11, .2), rgba(224, 66, 143, .18));
+/* 打赏（全站免费，随心打赏） */
+.badge.tip {
+  background: linear-gradient(120deg, rgba(245, 158, 11, .2), rgba(224, 66, 143, .16));
   color: #b45309;
   font-weight: 600;
 }
-.badge.price.ok { background: rgba(16, 185, 129, .15); color: #047857; }
-html[data-theme="dark"] .badge.price { color: #fcd34d; }
-html[data-theme="dark"] .badge.price.ok { color: #6ee7b7; }
-.copy-btn.pay-btn {
-  background: linear-gradient(120deg, #f59e0b, #e0428f);
-  border-color: transparent;
-  color: #fff;
-}
-.copy-btn.pay-btn:hover { filter: brightness(1.06); }
-.prompt-clip.locked .card-prompt { color: var(--text-2); }
-.m-pay-wall {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-top: 14px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  border: 1px dashed rgba(245, 158, 11, .55);
-  background: rgba(245, 158, 11, .07);
-}
-.m-pay-wall[hidden] { display: none; }
-.m-pay-wall p { margin: 6px 0 0; font-size: 13px; color: var(--text-2); line-height: 1.6; }
-.m-pre.locked { color: var(--text-2); }
-.pay-modal .modal-box { max-width: 560px; }
-.pay-desc { margin: 12px 0 0; font-size: 13.5px; color: var(--text-2); line-height: 1.7; }
-.pay-desc strong { color: var(--text); font-size: 16px; }
-.pay-qr-wrap { display: flex; gap: 18px; align-items: center; margin: 16px 0 4px; flex-wrap: wrap; }
-.pay-qr-ph {
-  width: 180px;
-  height: 180px;
+html[data-theme="dark"] .badge.tip { color: #fcd34d; }
+.tip-modal .modal-box { max-width: 580px; }
+.tip-desc { margin: 12px 0 0; font-size: 13.5px; color: var(--text-2); line-height: 1.7; }
+.tip-desc strong { color: var(--text); }
+.tip-qr-wrap { display: flex; gap: 18px; align-items: center; margin: 16px 0 4px; flex-wrap: wrap; }
+.tip-qr-ph {
+  width: 200px;
+  height: 200px;
   flex: none;
   border: 1px dashed var(--line);
   border-radius: 14px;
@@ -654,13 +642,12 @@ html[data-theme="dark"] .badge.price.ok { color: #6ee7b7; }
   line-height: 1.6;
   background: var(--surface-2);
 }
-.pay-qr-ph[hidden] { display: none; }
-#payQr { border-radius: 14px; display: block; }
-#payQr[hidden] { display: none; }
-.pay-tips { flex: 1; min-width: 220px; }
-.pay-tips p { margin: 0 0 8px; font-size: 13px; color: var(--text-2); line-height: 1.65; }
-.pay-tips b { color: var(--text); }
-.pay-tips code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: var(--surface-2); padding: 1px 6px; border-radius: 5px; }
+.tip-qr-ph[hidden] { display: none; }
+#tipQr { border-radius: 14px; display: block; box-shadow: var(--shadow-sm); }
+#tipQr[hidden] { display: none; }
+.tip-tips { flex: 1; min-width: 220px; }
+.tip-tips p { margin: 0 0 8px; font-size: 13px; color: var(--text-2); line-height: 1.65; }
+.tip-modal .modal-foot { justify-content: flex-end; }
 
 .card-title {
   margin: 0 0 8px;
@@ -1093,6 +1080,7 @@ html[data-theme="dark"] .badge.price.ok { color: #6ee7b7; }
   .brand-text small { display: none; }
   .brand-text strong { font-size: 18px; }
   .header-nav > a:not(.gh-link) { display: none; }
+  .header-nav > button.tip-link { display: none; }
   .header-nav > a.gh-link { padding: 6px 10px; }
 
   .hero { padding: 56px 0 44px; }
