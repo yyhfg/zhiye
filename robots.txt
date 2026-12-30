@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yyhfg.github.io/web-prompt-library/sitemap.xml
