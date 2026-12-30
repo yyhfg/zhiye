@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拖拽排序列表 · HTML5 Drag &amp; Drop + 触摸 + 自动保存 · AI 网页提示词 | 织页</title>
+<meta name="description" content="请用单个 HTML 文件做一个可拖拽排序的待办列表（内联 CSS 和 JS，不引库）：1. 6 张待办卡片，每张：左侧拖拽手柄 ⠿、序号 1–6、标题（买咖啡豆 / 写周报 / 回复邮件 /…（实用代码类 · 附互动演示，复制给 AI 即可生成网页）">
+<link rel="canonical" href="https://yyhfg.github.io/zhiye/p/util-06.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="织页 · 网页提示词库">
+<meta property="og:title" content="拖拽排序列表 · HTML5 Drag &amp; Drop + 触摸 + 自动保存 · AI 网页提示词 | 织页">
+<meta property="og:description" content="请用单个 HTML 文件做一个可拖拽排序的待办列表（内联 CSS 和 JS，不引库）：1. 6 张待办卡片，每张：左侧拖拽手柄 ⠿、序号 1–6、标题（买咖啡豆 / 写周报 / 回复邮件 /…（实用代码类 · 附互动演示，复制给 AI 即可生成网页）">
+<meta property="og:url" content="https://yyhfg.github.io/zhiye/p/util-06.html">
+<meta property="og:image" content="https://yyhfg.github.io/zhiye/assets/previews/util-06.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0a13">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/pages.css?v=1.4.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://yyhfg.github.io/zhiye/"},{"@type":"ListItem","position":2,"name":"实用代码","item":"https://yyhfg.github.io/zhiye/c/utility.html"},{"@type":"ListItem","position":3,"name":"拖拽排序列表 · HTML5 Drag & Drop + 触摸 + 自动保存","item":"https://yyhfg.github.io/zhiye/p/util-06.html"}]},{"@type":"CreativeWork","name":"拖拽排序列表 · HTML5 Drag & Drop + 触摸 + 自动保存","description":"请用单个 HTML 文件做一个可拖拽排序的待办列表（内联 CSS 和 JS，不引库）：1. 6 张待办卡片，每张：左侧拖拽手柄 ⠿、序号 1–6、标题（买咖啡豆 / 写周报 / 回复邮件 / 订机票 / 备份照片 / 交水电费）；卡片白底、圆角 12px、悬停有投影；2. 用 HTML5 原生拖拽实现排序：draggable 的 dragstart / dragover / drop / dragend，拖动中卡片半透明（opacity .4），经过其他卡片时用 getBo…","url":"https://yyhfg.github.io/zhiye/p/util-06.html","image":"https://yyhfg.github.io/zhiye/assets/previews/util-06.png","inLanguage":"zh-CN","keywords":"拖拽,排序,Drag,交互","isPartOf":{"@type":"WebSite","name":"织页 · 网页提示词库","url":"https://yyhfg.github.io/zhiye/"}}]}</script>
+</head>
+<body>
+<header class="ph"><div class="wrap ph-in">
+  <a class="ph-brand" href="../"><span class="ph-mark" aria-hidden="true">✦</span>织页<small>网页提示词库</small></a>
+  <nav class="ph-nav" aria-label="主导航">
+    <a href="../">首页</a>
+    <a href="../categories.html">全部分类</a>
+    <a href="../about.html">关于本站</a>
+    <a class="hide-m" href="https://github.com/yyhfg/zhiye" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<nav class="crumb" aria-label="面包屑"><a href="../">首页</a><i>/</i><a href="../c/utility.html">🧰 实用代码</a><i>/</i><b>拖拽排序列表 · HTML5 Drag &amp; Drop + 触摸 + 自动保存</b></nav>
+<article>
+  <header class="p-head">
+    <div class="p-badges"><a class="badge cat" href="../c/utility.html">🧰 实用代码</a><span class="badge type-code">💻 代码</span></div>
+    <h1 class="p-title">拖拽排序列表 · HTML5 Drag &amp; Drop + 触摸 + 自动保存</h1>
+    <div class="p-tags"><span class="tag">#拖拽</span><span class="tag">#排序</span><span class="tag">#Drag</span><span class="tag">#交互</span></div>
+  </header>
+
+  <section class="demo-sec" aria-label="互动演示">
+    <div class="demo-bar"><strong>▶ 互动演示</strong><span>就在下面直接上手：悬停、点击、按 Tab 键都能试</span><a class="open" href="../previews/util-06.html" target="_blank" rel="noopener">↗ 全屏打开</a></div>
+    <div class="demo-box" id="demoBox"><iframe id="demoFrame" src="../previews/util-06.html" title="拖拽排序列表 · HTML5 Drag &amp; Drop + 触摸 + 自动保存 · 互动演示" loading="lazy" sandbox="allow-scripts"></iframe></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>提示词 <span>Prompt</span></h2><button class="copy-btn" type="button" data-copy-btn>复制提示词</button></div>
+    <pre class="prompt" id="promptText">请用单个 HTML 文件做一个可拖拽排序的待办列表（内联 CSS 和 JS，不引库）：1. 6 张待办卡片，每张：左侧拖拽手柄 ⠿、序号 1–6、标题（买咖啡豆 / 写周报 / 回复邮件 / 订机票 / 备份照片 / 交水电费）；卡片白底、圆角 12px、悬停有投影；2. 用 HTML5 原生拖拽实现排序：draggable 的 dragstart / dragover / drop / dragend，拖动中卡片半透明（opacity .4），经过其他卡片时用 getBoundingClientRect 判断鼠标在中线上面还是下面，实时把卡片插入到正确位置（insertBefore 移动 DOM 节点），放下后重新计算序号；3. 触摸设备用 pointerdown / pointermove / pointerup 也能拖：卡片跟随手指 translate 移动，其他卡片实时让位；4. 排序结果写入 localStorage，刷新页面顺序不变；5. 顶部右侧一个『重置顺序』小按钮；6. 拖动时禁止选中文字（user-select: none）。输出完整代码。
+
+另外两条硬要求必须做到：A. 交互优先——鼠标悬停（变色或上浮）、按下（回弹）、键盘 Tab/Enter（focus-visible 描边）、手机触摸、禁用态都要有即时且明显的反馈；B. 兼容客户原有网站——所有 class 加 zy- 前缀，样式只写 class 选择器（不写 *、body、html、h1、p、a 这类全局选择器，不改原站的字体、背景、行高、box-sizing），颜色 / 圆角 / 间距用 CSS 变量定义在组件根节点上（方便跟原站主题对齐）；JS 全部包在 (function(){ ... })() 立即执行函数里，不向 window 挂变量、不覆盖原有方法、不引任何第三方库；输出时把「样式 &lt;style&gt;」「HTML 结构」「脚本 &lt;script&gt;」三段用注释分开，每段注明粘贴位置（&lt;head&gt; 里 / 页面任意位置 / &lt;/body&gt; 前），并写明：直接复制这三段贴进任何已有网站（纯 HTML、jQuery、Bootstrap、Vue、React）都能正常工作。</pre>
+    <p class="copy-hint">复制后粘贴给豆包、Claude、Codex、Gemini、Grok、DeepSeek 等能写代码的 AI，就能生成同款网页。</p>
+    <div class="copy-foot"><button class="copy-btn" type="button" data-copy-btn>复制提示词</button><a class="back" href="../">← 回首页再挑一条</a><a class="back" href="../categories.html">全部分类</a></div>
+  </section>
+
+  <section class="sec"><div class="sec-head"><h2>使用说明 <span>Tips</span></h2></div><p class="note">HTML5 拖拽在手机上不生效，所以要补一套 pointer 事件；判断插到前面还是后面，看指针相对目标卡片中线（top + height / 2）的位置就行。</p></section>
+
+  <section class="sec"><div class="sec-head"><h2>适用工具 <span>Tools</span></h2></div><div class="tools"><span class="model-pill">豆包</span><span class="model-pill">Claude</span><span class="model-pill">Codex</span><span class="model-pill">Gemini</span><span class="model-pill">Grok</span><span class="model-pill">DeepSeek</span></div></section>
+
+  <section class="sec"><div class="sec-head"><h2>同类提示词 <span>Related</span></h2><a class="more-link" href="../c/utility.html">查看实用代码全部 13 条 →</a></div><div class="rel-grid"><a class="rel-card" href="util-01.html">
+  <img src="../assets/previews/util-01.png" alt="一键复制按钮 · Clipboard API + 降级 + Toast 反馈 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>一键复制按钮 · Clipboard API + 降级 + Toast 反馈</h3><p>请用单个 HTML 文件写一个『一键复制』的完整示例（内联 CSS 和 JS，不引库）…</p></div>
+</a><a class="rel-card" href="util-02.html">
+  <img src="../assets/previews/util-02.png" alt="防抖 &amp; 节流 · debounce / throttle 实时搜索对比 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>防抖 &amp; 节流 · debounce / throttle 实时搜索对比</h3><p>请用单个 HTML 文件做一个『防抖 vs 节流』可视化演示（内联 CSS 和 JS，…</p></div>
+</a><a class="rel-card" href="util-03.html">
+  <img src="../assets/previews/util-03.png" alt="localStorage 封装 · 过期时间 + JSON + 命名前缀 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>localStorage 封装 · 过期时间 + JSON + 命名前缀</h3><p>请用单个 HTML 文件写一个带过期时间的 localStorage 工具并配上演示（…</p></div>
+</a><a class="rel-card" href="util-04.html">
+  <img src="../assets/previews/util-04.png" alt="随机密码生成器 · 长度滑杆 + 强度条 + 一键复制 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>随机密码生成器 · 长度滑杆 + 强度条 + 一键复制</h3><p>请用单个 HTML 文件做一个随机密码生成器（内联 CSS 和 JS，不引库）：1. …</p></div>
+</a></div></section>
+
+</article>
+<script>
+(function () {
+  var pre = document.getElementById('promptText');
+  var btns = [].slice.call(document.querySelectorAll('[data-copy-btn]'));
+  var toast = document.getElementById('toast');
+  var timer;
+  function flash(ok) {
+    toast.textContent = ok ? '已复制提示词，去粘贴给 AI 吧' : '复制失败，请手动长按或拖选复制';
+    toast.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    if (!ok) return;
+    btns.forEach(function (b) {
+      if (!b.dataset.orig) b.dataset.orig = b.textContent;
+      b.textContent = '已复制 ✓'; b.classList.add('ok');
+      clearTimeout(b._t);
+      b._t = setTimeout(function () { b.textContent = b.dataset.orig; b.classList.remove('ok'); }, 1600);
+    });
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = pre.textContent; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); flash(ok);
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pre.textContent).then(function () { flash(true); }, fallback);
+      } else fallback();
+    });
+  });
+  var box = document.getElementById('demoBox'), fr = document.getElementById('demoFrame');
+  function fit() { if (!box || !fr) return; var w = box.clientWidth; if (w) fr.style.transform = 'scale(' + (w / 640) + ')'; }
+  fit(); window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
+})();
+</script>
+</main>
+<footer class="pf"><div class="wrap pf-in">
+  <p class="pf-brand">✦ 织页 · 把想要的网页，说给 AI 听</p>
+  <nav class="pf-nav" aria-label="页脚导航">
+    <a href="../">首页</a>
+    <a href="../categories.html">全部分类</a>
+    <a href="../about.html">关于本站</a>
+    <a href="https://github.com/yyhfg/zhiye" target="_blank" rel="noopener">GitHub 仓库</a>
+    <a href="https://github.com/yyhfg/zhiye/issues/new?template=submit-prompt.yml" target="_blank" rel="noopener">投稿提示词</a>
+    <span>MIT License</span>
+  </nav>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

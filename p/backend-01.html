@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESTful 接口 · Node + Express 用户 CRUD · AI 网页提示词 | 织页</title>
+<meta name="description" content="请用 Node.js + Express 写一个可直接运行的 RESTful 接口服务（单文件 server.js，依赖只有 express 和 cors），提供用户资源 CRUD：1. 数…（后端开发类 · 附互动演示，复制给 AI 即可生成网页）">
+<link rel="canonical" href="https://yyhfg.github.io/zhiye/p/backend-01.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="织页 · 网页提示词库">
+<meta property="og:title" content="RESTful 接口 · Node + Express 用户 CRUD · AI 网页提示词 | 织页">
+<meta property="og:description" content="请用 Node.js + Express 写一个可直接运行的 RESTful 接口服务（单文件 server.js，依赖只有 express 和 cors），提供用户资源 CRUD：1. 数…（后端开发类 · 附互动演示，复制给 AI 即可生成网页）">
+<meta property="og:url" content="https://yyhfg.github.io/zhiye/p/backend-01.html">
+<meta property="og:image" content="https://yyhfg.github.io/zhiye/assets/previews/backend-01.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0a13">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/pages.css?v=1.4.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://yyhfg.github.io/zhiye/"},{"@type":"ListItem","position":2,"name":"后端开发","item":"https://yyhfg.github.io/zhiye/c/backend.html"},{"@type":"ListItem","position":3,"name":"RESTful 接口 · Node + Express 用户 CRUD","item":"https://yyhfg.github.io/zhiye/p/backend-01.html"}]},{"@type":"CreativeWork","name":"RESTful 接口 · Node + Express 用户 CRUD","description":"请用 Node.js + Express 写一个可直接运行的 RESTful 接口服务（单文件 server.js，依赖只有 express 和 cors），提供用户资源 CRUD：1. 数据先用内存数组 + 自增 id，结构 { id, name, email, role, createdAt }；2. 路由按 REST 约定：GET /api/users（分页 page、pageSize、按 name 搜索、按 role 筛选、按 createdAt 排序）、GET /…","url":"https://yyhfg.github.io/zhiye/p/backend-01.html","image":"https://yyhfg.github.io/zhiye/assets/previews/backend-01.png","inLanguage":"zh-CN","keywords":"后端,Node.js,Express,REST,API","isPartOf":{"@type":"WebSite","name":"织页 · 网页提示词库","url":"https://yyhfg.github.io/zhiye/"}}]}</script>
+</head>
+<body>
+<header class="ph"><div class="wrap ph-in">
+  <a class="ph-brand" href="../"><span class="ph-mark" aria-hidden="true">✦</span>织页<small>网页提示词库</small></a>
+  <nav class="ph-nav" aria-label="主导航">
+    <a href="../">首页</a>
+    <a href="../categories.html">全部分类</a>
+    <a href="../about.html">关于本站</a>
+    <a class="hide-m" href="https://github.com/yyhfg/zhiye" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<nav class="crumb" aria-label="面包屑"><a href="../">首页</a><i>/</i><a href="../c/backend.html">🗄️ 后端开发</a><i>/</i><b>RESTful 接口 · Node + Express 用户 CRUD</b></nav>
+<article>
+  <header class="p-head">
+    <div class="p-badges"><a class="badge cat" href="../c/backend.html">🗄️ 后端开发</a><span class="badge type-code">💻 代码</span></div>
+    <h1 class="p-title">RESTful 接口 · Node + Express 用户 CRUD</h1>
+    <div class="p-tags"><span class="tag">#后端</span><span class="tag">#Node.js</span><span class="tag">#Express</span><span class="tag">#REST</span><span class="tag">#API</span></div>
+  </header>
+
+  <section class="demo-sec" aria-label="互动演示">
+    <div class="demo-bar"><strong>▶ 互动演示</strong><span>就在下面直接上手：悬停、点击、按 Tab 键都能试</span><a class="open" href="../previews/backend-01.html" target="_blank" rel="noopener">↗ 全屏打开</a></div>
+    <div class="demo-box" id="demoBox"><iframe id="demoFrame" src="../previews/backend-01.html" title="RESTful 接口 · Node + Express 用户 CRUD · 互动演示" loading="lazy" sandbox="allow-scripts"></iframe></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>提示词 <span>Prompt</span></h2><button class="copy-btn" type="button" data-copy-btn>复制提示词</button></div>
+    <pre class="prompt" id="promptText">请用 Node.js + Express 写一个可直接运行的 RESTful 接口服务（单文件 server.js，依赖只有 express 和 cors），提供用户资源 CRUD：1. 数据先用内存数组 + 自增 id，结构 { id, name, email, role, createdAt }；2. 路由按 REST 约定：GET /api/users（分页 page、pageSize、按 name 搜索、按 role 筛选、按 createdAt 排序）、GET /api/users/:id、POST /api/users、PUT /api/users/:id、DELETE /api/users/:id；3. 统一响应格式 { code: 0, message: &#39;ok&#39;, data }，错误时 code 非 0 并带对应 HTTP 状态码（400 参数错、404 不存在、409 邮箱冲突、500 服务器错误）；4. 入参校验写成中间件 validateUser：name 必填 2–20 字，email 必须格式正确且唯一，role 只能是 admin 或 user，失败时返回所有字段的错误列表；5. 统一错误处理中间件 + 404 兜底 + 请求日志（方法、路径、耗时、状态码）；6. 附 curl 示例注释（至少 5 条：列表、详情、新建、修改、删除）。输出完整代码，并在开头注释 npm 安装命令与启动方式。</pre>
+    <p class="copy-hint">复制后粘贴给豆包、Claude、Codex、Gemini、Grok、DeepSeek 等能写代码的 AI，就能生成同款网页。</p>
+    <div class="copy-foot"><button class="copy-btn" type="button" data-copy-btn>复制提示词</button><a class="back" href="../">← 回首页再挑一条</a><a class="back" href="../categories.html">全部分类</a></div>
+  </section>
+
+  <section class="sec"><div class="sec-head"><h2>使用说明 <span>Tips</span></h2></div><p class="note">后端接口的骨架就是「路由 + 校验 + 统一响应 + 统一错误」。这四层搭好，加什么资源都只是换字段。响应格式定死 code / message / data，前端封装才好写。</p></section>
+
+  <section class="sec"><div class="sec-head"><h2>适用工具 <span>Tools</span></h2></div><div class="tools"><span class="model-pill">豆包</span><span class="model-pill">Claude</span><span class="model-pill">Codex</span><span class="model-pill">Gemini</span><span class="model-pill">Grok</span><span class="model-pill">DeepSeek</span></div></section>
+
+  <section class="sec"><div class="sec-head"><h2>同类提示词 <span>Related</span></h2><a class="more-link" href="../c/backend.html">查看后端开发全部 6 条 →</a></div><div class="rel-grid"><a class="rel-card" href="backend-02.html">
+  <img src="../assets/previews/backend-02.png" alt="数据库表设计 · 商城用户 / 商品 / 订单 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>数据库表设计 · 商城用户 / 商品 / 订单</h3><p>请帮我设计一个电商系统的 MySQL 表结构，并给出可直接执行的建表 SQL：1. 表…</p></div>
+</a><a class="rel-card" href="backend-03.html">
+  <img src="../assets/previews/backend-03.png" alt="JWT 登录鉴权 · 注册 / 登录 / 刷新 / 中间件 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>JWT 登录鉴权 · 注册 / 登录 / 刷新 / 中间件</h3><p>请用 Node.js + Express 写一套完整的 JWT 登录鉴权示例（单文件，…</p></div>
+</a><a class="rel-card" href="backend-04.html">
+  <img src="../assets/previews/backend-04.png" alt="文件上传接口 · 类型校验 + 大小限制 + 返回 URL · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>文件上传接口 · 类型校验 + 大小限制 + 返回 URL</h3><p>请用 Node.js + Express + multer 写一个文件上传接口（单文件…</p></div>
+</a><a class="rel-card" href="backend-05.html">
+  <img src="../assets/previews/backend-05.png" alt="接口文档 · OpenAPI 3.0 + Markdown 速查表 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>接口文档 · OpenAPI 3.0 + Markdown 速查表</h3><p>请为「用户管理」接口写一份规范的接口文档，分两部分输出：第一部分 openapi.ya…</p></div>
+</a></div></section>
+
+</article>
+<script>
+(function () {
+  var pre = document.getElementById('promptText');
+  var btns = [].slice.call(document.querySelectorAll('[data-copy-btn]'));
+  var toast = document.getElementById('toast');
+  var timer;
+  function flash(ok) {
+    toast.textContent = ok ? '已复制提示词，去粘贴给 AI 吧' : '复制失败，请手动长按或拖选复制';
+    toast.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    if (!ok) return;
+    btns.forEach(function (b) {
+      if (!b.dataset.orig) b.dataset.orig = b.textContent;
+      b.textContent = '已复制 ✓'; b.classList.add('ok');
+      clearTimeout(b._t);
+      b._t = setTimeout(function () { b.textContent = b.dataset.orig; b.classList.remove('ok'); }, 1600);
+    });
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = pre.textContent; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); flash(ok);
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pre.textContent).then(function () { flash(true); }, fallback);
+      } else fallback();
+    });
+  });
+  var box = document.getElementById('demoBox'), fr = document.getElementById('demoFrame');
+  function fit() { if (!box || !fr) return; var w = box.clientWidth; if (w) fr.style.transform = 'scale(' + (w / 640) + ')'; }
+  fit(); window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
+})();
+</script>
+</main>
+<footer class="pf"><div class="wrap pf-in">
+  <p class="pf-brand">✦ 织页 · 把想要的网页，说给 AI 听</p>
+  <nav class="pf-nav" aria-label="页脚导航">
+    <a href="../">首页</a>
+    <a href="../categories.html">全部分类</a>
+    <a href="../about.html">关于本站</a>
+    <a href="https://github.com/yyhfg/zhiye" target="_blank" rel="noopener">GitHub 仓库</a>
+    <a href="https://github.com/yyhfg/zhiye/issues/new?template=submit-prompt.yml" target="_blank" rel="noopener">投稿提示词</a>
+    <span>MIT License</span>
+  </nav>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

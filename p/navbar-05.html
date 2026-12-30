@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能隐藏导航 · 下滑隐藏上滑出现 · AI 网页提示词 | 织页</title>
+<meta name="description" content="请用单个 HTML 文件做一个『会躲猫猫』的导航栏：向下滚动时导航上滑隐藏，向上滚动时立刻滑出并带背景毛玻璃；页面顶部时透明无背景；导航用 fixed 固定在顶部，过渡用 0.3s ease…（导航栏类 · 附互动演示，复制给 AI 即可生成网页）">
+<link rel="canonical" href="https://yyhfg.github.io/zhiye/p/navbar-05.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="织页 · 网页提示词库">
+<meta property="og:title" content="智能隐藏导航 · 下滑隐藏上滑出现 · AI 网页提示词 | 织页">
+<meta property="og:description" content="请用单个 HTML 文件做一个『会躲猫猫』的导航栏：向下滚动时导航上滑隐藏，向上滚动时立刻滑出并带背景毛玻璃；页面顶部时透明无背景；导航用 fixed 固定在顶部，过渡用 0.3s ease…（导航栏类 · 附互动演示，复制给 AI 即可生成网页）">
+<meta property="og:url" content="https://yyhfg.github.io/zhiye/p/navbar-05.html">
+<meta property="og:image" content="https://yyhfg.github.io/zhiye/assets/previews/navbar-05.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0a13">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/pages.css?v=1.4.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://yyhfg.github.io/zhiye/"},{"@type":"ListItem","position":2,"name":"导航栏","item":"https://yyhfg.github.io/zhiye/c/navbar.html"},{"@type":"ListItem","position":3,"name":"智能隐藏导航 · 下滑隐藏上滑出现","item":"https://yyhfg.github.io/zhiye/p/navbar-05.html"}]},{"@type":"CreativeWork","name":"智能隐藏导航 · 下滑隐藏上滑出现","description":"请用单个 HTML 文件做一个『会躲猫猫』的导航栏：向下滚动时导航上滑隐藏，向上滚动时立刻滑出并带背景毛玻璃；页面顶部时透明无背景；导航用 fixed 固定在顶部，过渡用 0.3s ease；再加一条 2px 的滚动进度条贴在导航底部（宽度 = 滚动百分比）。下方放足够长的占位内容来演示滚动。输出完整代码。","url":"https://yyhfg.github.io/zhiye/p/navbar-05.html","image":"https://yyhfg.github.io/zhiye/assets/previews/navbar-05.png","inLanguage":"zh-CN","keywords":"滚动,隐藏,导航,交互","isPartOf":{"@type":"WebSite","name":"织页 · 网页提示词库","url":"https://yyhfg.github.io/zhiye/"}}]}</script>
+</head>
+<body>
+<header class="ph"><div class="wrap ph-in">
+  <a class="ph-brand" href="../"><span class="ph-mark" aria-hidden="true">✦</span>织页<small>网页提示词库</small></a>
+  <nav class="ph-nav" aria-label="主导航">
+    <a href="../">首页</a>
+    <a href="../categories.html">全部分类</a>
+    <a href="../about.html">关于本站</a>
+    <a class="hide-m" href="https://github.com/yyhfg/zhiye" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<nav class="crumb" aria-label="面包屑"><a href="../">首页</a><i>/</i><a href="../c/navbar.html">🧭 导航栏</a><i>/</i><b>智能隐藏导航 · 下滑隐藏上滑出现</b></nav>
+<article>
+  <header class="p-head">
+    <div class="p-badges"><a class="badge cat" href="../c/navbar.html">🧭 导航栏</a><span class="badge type-component">🧩 组件</span></div>
+    <h1 class="p-title">智能隐藏导航 · 下滑隐藏上滑出现</h1>
+    <div class="p-tags"><span class="tag">#滚动</span><span class="tag">#隐藏</span><span class="tag">#导航</span><span class="tag">#交互</span></div>
+  </header>
+
+  <section class="demo-sec" aria-label="互动演示">
+    <div class="demo-bar"><strong>▶ 互动演示</strong><span>就在下面直接上手：悬停、点击、按 Tab 键都能试</span><a class="open" href="../previews/navbar-05.html" target="_blank" rel="noopener">↗ 全屏打开</a></div>
+    <div class="demo-box" id="demoBox"><iframe id="demoFrame" src="../previews/navbar-05.html" title="智能隐藏导航 · 下滑隐藏上滑出现 · 互动演示" loading="lazy" sandbox="allow-scripts"></iframe></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>提示词 <span>Prompt</span></h2><button class="copy-btn" type="button" data-copy-btn>复制提示词</button></div>
+    <pre class="prompt" id="promptText">请用单个 HTML 文件做一个『会躲猫猫』的导航栏：向下滚动时导航上滑隐藏，向上滚动时立刻滑出并带背景毛玻璃；页面顶部时透明无背景；导航用 fixed 固定在顶部，过渡用 0.3s ease；再加一条 2px 的滚动进度条贴在导航底部（宽度 = 滚动百分比）。下方放足够长的占位内容来演示滚动。输出完整代码。</pre>
+    <p class="copy-hint">复制后粘贴给豆包、Claude、Codex、Gemini、Grok、DeepSeek 等能写代码的 AI，就能生成同款网页。</p>
+    <div class="copy-foot"><button class="copy-btn" type="button" data-copy-btn>复制提示词</button><a class="back" href="../">← 回首页再挑一条</a><a class="back" href="../categories.html">全部分类</a></div>
+  </section>
+
+  <section class="sec"><div class="sec-head"><h2>使用说明 <span>Tips</span></h2></div><p class="note">判断方向时比较当前 scrollY 与上次值即可，阈值设 8px 左右避免抖动。</p></section>
+
+  <section class="sec"><div class="sec-head"><h2>适用工具 <span>Tools</span></h2></div><div class="tools"><span class="model-pill">豆包</span><span class="model-pill">Claude</span><span class="model-pill">Codex</span><span class="model-pill">Gemini</span><span class="model-pill">Grok</span><span class="model-pill">DeepSeek</span></div></section>
+
+  <section class="sec"><div class="sec-head"><h2>同类提示词 <span>Related</span></h2><a class="more-link" href="../c/navbar.html">查看导航栏全部 5 条 →</a></div><div class="rel-grid"><a class="rel-card" href="navbar-01.html">
+  <img src="../assets/previews/navbar-01.png" alt="吸顶毛玻璃导航 · 滚动变实底 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>吸顶毛玻璃导航 · 滚动变实底</h3><p>请用单个 HTML 文件做一个吸顶导航栏：1. 初始透明，页面滚动超过 40px 后加…</p></div>
+</a><a class="rel-card" href="navbar-02.html">
+  <img src="../assets/previews/navbar-02.png" alt="胶囊悬浮导航 · 滑动激活指示器 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>胶囊悬浮导航 · 滑动激活指示器</h3><p>请用单个 HTML 文件做一个居中悬浮的胶囊导航：外部是一个半透明毛玻璃胶囊（圆角 9…</p></div>
+</a><a class="rel-card" href="navbar-03.html">
+  <img src="../assets/previews/navbar-03.png" alt="Mega Menu 导航 · 多列下拉面板 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>Mega Menu 导航 · 多列下拉面板</h3><p>请用单个 HTML 文件做一个带 Mega Menu 的导航栏：顶部一行链接，其中『产…</p></div>
+</a><a class="rel-card" href="navbar-04.html">
+  <img src="../assets/previews/navbar-04.png" alt="文档站侧边栏 · 滚动高亮目录 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>文档站侧边栏 · 滚动高亮目录</h3><p>请用单个 HTML 文件做一个文档站布局：左侧固定侧边栏（分组目录 3 组共 9 条，…</p></div>
+</a></div></section>
+
+</article>
+<script>
+(function () {
+  var pre = document.getElementById('promptText');
+  var btns = [].slice.call(document.querySelectorAll('[data-copy-btn]'));
+  var toast = document.getElementById('toast');
+  var timer;
+  function flash(ok) {
+    toast.textContent = ok ? '已复制提示词，去粘贴给 AI 吧' : '复制失败，请手动长按或拖选复制';
+    toast.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    if (!ok) return;
+    btns.forEach(function (b) {
+      if (!b.dataset.orig) b.dataset.orig = b.textContent;
+      b.textContent = '已复制 ✓'; b.classList.add('ok');
+      clearTimeout(b._t);
+      b._t = setTimeout(function () { b.textContent = b.dataset.orig; b.classList.remove('ok'); }, 1600);
+    });
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = pre.textContent; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); flash(ok);
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pre.textContent).then(function () { flash(true); }, fallback);
+      } else fallback();
+    });
+  });
+  var box = document.getElementById('demoBox'), fr = document.getElementById('demoFrame');
+  function fit() { if (!box || !fr) return; var w = box.clientWidth; if (w) fr.style.transform = 'scale(' + (w / 640) + ')'; }
+  fit(); window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
+})();
+</script>
+</main>
+<footer class="pf"><div class="wrap pf-in">
+  <p class="pf-brand">✦ 织页 · 把想要的网页，说给 AI 听</p>
+  <nav class="pf-nav" aria-label="页脚导航">
+    <a href="../">首页</a>
+    <a href="../categories.html">全部分类</a>
+    <a href="../about.html">关于本站</a>
+    <a href="https://github.com/yyhfg/zhiye" target="_blank" rel="noopener">GitHub 仓库</a>
+    <a href="https://github.com/yyhfg/zhiye/issues/new?template=submit-prompt.yml" target="_blank" rel="noopener">投稿提示词</a>
+    <span>MIT License</span>
+  </nav>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

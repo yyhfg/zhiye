@@ -874,6 +874,71 @@ canvas{width:300px;height:300px;display:block;filter:drop-shadow(0 12px 22px rgb
   document.querySelectorAll('.c .cp').forEach(function(b){b.addEventListener('click',function(){var p=b.parentNode.querySelector('b').textContent;function fb(){try{var ta=document.createElement('textarea');ta.value=p;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();return true;}catch(er){return false;}}(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(p).then(function(){return true;},fb):Promise.resolve(fb())).then(function(){b.textContent='已复制 ✓';setTimeout(function(){b.textContent='复制';},1100);});});});
   apply(cur);
 })();
+</script>`,
+
+  /* ============ 老网站兼容封装 util-13 ============ */
+  'util-13': `
+<style>
+button{background:#e11d48;color:#fff;border:0;border-radius:0;padding:9px 18px;font-family:Georgia,serif;font-size:13px;cursor:pointer}
+.w{height:100%;background:#f7f5f0;position:relative;overflow:hidden;font-family:"Microsoft YaHei",system-ui,sans-serif;color:#1d1a15;padding:18px 22px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px}
+.head b{font-size:15px}
+.head small{display:block;font-size:10px;color:#8b8476;margin-top:3px}
+.head code{font-family:Consolas,monospace;font-size:9.5px;color:#6d3bf5;background:#efeaff;border-radius:5px;padding:3px 7px}
+.pan{display:flex;gap:12px;height:268px}
+.old{flex:0 0 205px;background:#fff;border:1px dashed #d8d2c4;border-radius:12px;padding:12px}
+.old .k{font-family:Consolas,monospace;font-size:9px;letter-spacing:.08em;color:#b91c1c;margin-bottom:8px}
+.old .t{font-family:Georgia,serif;font-weight:900;font-size:23px;line-height:1.2;margin:0 0 10px;color:#111}
+.old p{font-size:10px;color:#5b554a;line-height:1.7;margin:0 0 10px}
+.old .lk{display:inline-block;color:#2563eb;text-decoration:underline;font-size:10.5px}
+.zy-card{flex:1;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 16px 36px -22px rgba(40,20,90,.4);border:1px solid #ece7f6;--zy-main:#6d3bf5;--zy-radius:10px;display:flex;flex-direction:column;gap:11px}
+.zy-top{display:flex;justify-content:space-between;align-items:center}
+.zy-top .k{font-family:Consolas,monospace;font-size:9px;letter-spacing:.08em;color:#6d3bf5}
+.zy-badge{font-size:9px;background:#efeaff;color:#5a2ce0;border-radius:99px;padding:2px 8px}
+.zy-btn{background:linear-gradient(120deg,#6d3bf5,#e0428f);color:#fff;border:0;border-radius:var(--zy-radius);padding:10px 18px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px -8px rgba(109,59,245,.7);transition:transform .14s ease,box-shadow .14s ease,filter .14s ease;width:max-content}
+.zy-btn:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 12px 22px -8px rgba(109,59,245,.75)}
+.zy-btn:active{transform:translateY(1px) scale(.97)}
+.zy-btn:focus-visible{outline:3px solid rgba(109,59,245,.45);outline-offset:2px}
+.zy-btn:disabled{background:#cfc9dd;color:#fff;cursor:not-allowed;box-shadow:none;transform:none;filter:none}
+.zy-row{display:flex;gap:8px;align-items:center}
+.zy-ghost{background:#fff;color:#5a2ce0;border:1px solid #d9cffb;border-radius:var(--zy-radius);padding:8px 12px;font-size:11px;font-family:inherit;cursor:pointer;transition:background .14s ease,transform .14s ease}
+.zy-ghost:hover{background:#f4efff}
+.zy-ghost:active{transform:scale(.96)}
+.zy-ghost:focus-visible{outline:3px solid rgba(109,59,245,.45);outline-offset:2px}
+.zy-in{width:100%;border:1px solid #ddd6ea;border-radius:var(--zy-radius);padding:9px 11px;font-family:inherit;font-size:11px;outline:none;transition:border-color .14s ease,box-shadow .14s ease}
+.zy-in:focus{border-color:#6d3bf5;box-shadow:0 0 0 3px rgba(109,59,245,.2)}
+.zy-res{font-size:10px;color:#5b554a;line-height:1.6}
+.zy-res b{color:#6d3bf5}
+.ft{position:absolute;left:22px;right:22px;bottom:12px;font-size:9px;color:#8b8476;letter-spacing:.06em;display:flex;justify-content:space-between}
+</style>
+<div class="w">
+ <div class="head">
+   <div><b>老网站兼容封装</b><small>同一段组件，贴进任何已有网站都不走样</small></div>
+   <code>.zy-xxx { --zy-main: #6d3bf5 }</code>
+ </div>
+ <div class="pan">
+   <div class="old">
+     <div class="k">① 客户原来的老网站</div>
+     <div class="t">老站标题</div>
+     <p>原站有一条全局 button 规则（红底直角），组件里的 class 选择器照样赢。</p>
+     <button type="button">原站按钮</button><br><br>
+     <a class="lk" href="javascript:void(0)">原站链接样式</a>
+   </div>
+   <div class="zy-card">
+     <div class="zy-top"><span class="k">② 贴进来的 zy- 组件</span><span class="zy-badge">class 全带 zy- 前缀</span></div>
+     <div class="zy-row"><button class="zy-btn" id="go" type="button">点我 +1（已点 0 次）</button><button class="zy-ghost" id="dis" type="button">禁用 / 启用</button></div>
+     <input class="zy-in" id="inp" type="text" placeholder="Tab 键聚焦我，看看 focus 描边…" />
+     <div class="zy-res" id="res">变量：<b>--zy-main</b> 控制主题色 · 悬停上浮 · 按下去回弹 · 不改原站任何规则</div>
+   </div>
+ </div>
+ <div class="ft"><span>悬停 / 按下 / Tab 聚焦 · 都有反馈</span><span>样式只写 .zy-* · JS 包在 IIFE 里</span></div>
+</div>
+<script>
+(function(){
+ var go=document.getElementById('go'),dis=document.getElementById('dis'),n=0;
+ go.addEventListener('click',function(){n++;go.textContent='点我 +1（已点 '+n+' 次）';});
+ dis.addEventListener('click',function(){go.disabled=!go.disabled;dis.textContent=go.disabled?'启用它':'禁用 / 启用';});
+})();
 </script>`
 
 };

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录表单 · 实时校验 + 提交三态 · AI 网页提示词 | 织页</title>
+<meta name="description" content="请用单个 HTML 文件（内联 CSS 和 JS，不引入第三方库）做一个可交互的登录表单，重点把前端校验写完整：1. 居中卡片（380px），Logo + 标题『欢迎回来』+ 邮箱、密码两个…（前端开发类 · 附互动演示，复制给 AI 即可生成网页）">
+<link rel="canonical" href="https://yyhfg.github.io/zhiye/p/frontend-01.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="织页 · 网页提示词库">
+<meta property="og:title" content="登录表单 · 实时校验 + 提交三态 · AI 网页提示词 | 织页">
+<meta property="og:description" content="请用单个 HTML 文件（内联 CSS 和 JS，不引入第三方库）做一个可交互的登录表单，重点把前端校验写完整：1. 居中卡片（380px），Logo + 标题『欢迎回来』+ 邮箱、密码两个…（前端开发类 · 附互动演示，复制给 AI 即可生成网页）">
+<meta property="og:url" content="https://yyhfg.github.io/zhiye/p/frontend-01.html">
+<meta property="og:image" content="https://yyhfg.github.io/zhiye/assets/previews/frontend-01.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0a13">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/pages.css?v=1.4.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://yyhfg.github.io/zhiye/"},{"@type":"ListItem","position":2,"name":"前端开发","item":"https://yyhfg.github.io/zhiye/c/frontend.html"},{"@type":"ListItem","position":3,"name":"登录表单 · 实时校验 + 提交三态","item":"https://yyhfg.github.io/zhiye/p/frontend-01.html"}]},{"@type":"CreativeWork","name":"登录表单 · 实时校验 + 提交三态","description":"请用单个 HTML 文件（内联 CSS 和 JS，不引入第三方库）做一个可交互的登录表单，重点把前端校验写完整：1. 居中卡片（380px），Logo + 标题『欢迎回来』+ 邮箱、密码两个输入框 + 记住我复选框 + 主按钮『登录』+ 一键填充演示账号的小链接；2. 实时校验：邮箱失焦时用正则校验格式，密码少于 8 位时提示『密码至少 8 位』，错误信息显示在输入框下方 12px 红色小字，对应输入框描边变红；3. 输入中（input 事件）若已报错则即时重新校验，通过后…","url":"https://yyhfg.github.io/zhiye/p/frontend-01.html","image":"https://yyhfg.github.io/zhiye/assets/previews/frontend-01.png","inLanguage":"zh-CN","keywords":"前端,表单,校验,登录","isPartOf":{"@type":"WebSite","name":"织页 · 网页提示词库","url":"https://yyhfg.github.io/zhiye/"}}]}</script>
+</head>
+<body>
+<header class="ph"><div class="wrap ph-in">
+  <a class="ph-brand" href="../"><span class="ph-mark" aria-hidden="true">✦</span>织页<small>网页提示词库</small></a>
+  <nav class="ph-nav" aria-label="主导航">
+    <a href="../">首页</a>
+    <a href="../categories.html">全部分类</a>
+    <a href="../about.html">关于本站</a>
+    <a class="hide-m" href="https://github.com/yyhfg/zhiye" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<nav class="crumb" aria-label="面包屑"><a href="../">首页</a><i>/</i><a href="../c/frontend.html">💻 前端开发</a><i>/</i><b>登录表单 · 实时校验 + 提交三态</b></nav>
+<article>
+  <header class="p-head">
+    <div class="p-badges"><a class="badge cat" href="../c/frontend.html">💻 前端开发</a><span class="badge type-code">💻 代码</span></div>
+    <h1 class="p-title">登录表单 · 实时校验 + 提交三态</h1>
+    <div class="p-tags"><span class="tag">#前端</span><span class="tag">#表单</span><span class="tag">#校验</span><span class="tag">#登录</span></div>
+  </header>
+
+  <section class="demo-sec" aria-label="互动演示">
+    <div class="demo-bar"><strong>▶ 互动演示</strong><span>就在下面直接上手：悬停、点击、按 Tab 键都能试</span><a class="open" href="../previews/frontend-01.html" target="_blank" rel="noopener">↗ 全屏打开</a></div>
+    <div class="demo-box" id="demoBox"><iframe id="demoFrame" src="../previews/frontend-01.html" title="登录表单 · 实时校验 + 提交三态 · 互动演示" loading="lazy" sandbox="allow-scripts"></iframe></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>提示词 <span>Prompt</span></h2><button class="copy-btn" type="button" data-copy-btn>复制提示词</button></div>
+    <pre class="prompt" id="promptText">请用单个 HTML 文件（内联 CSS 和 JS，不引入第三方库）做一个可交互的登录表单，重点把前端校验写完整：1. 居中卡片（380px），Logo + 标题『欢迎回来』+ 邮箱、密码两个输入框 + 记住我复选框 + 主按钮『登录』+ 一键填充演示账号的小链接；2. 实时校验：邮箱失焦时用正则校验格式，密码少于 8 位时提示『密码至少 8 位』，错误信息显示在输入框下方 12px 红色小字，对应输入框描边变红；3. 输入中（input 事件）若已报错则即时重新校验，通过后立刻清除错误态；4. 密码框右侧放一个显示/隐藏密码的小眼睛按钮（aria-label 随之切换）；5. 提交时按钮进入 loading 态（转圈 + 文字『登录中…』并禁用点击），用 setTimeout 模拟 1.2 秒请求：校验通过则整张卡片切换为成功态『登录成功 ✓』，失败则顶部滑出一条错误提示；6. 表单用 form + novalidate，回车可提交；每个输入框都有关联的 label，focus-visible 有明显描边；7. prefers-reduced-motion 时去掉转圈动画。输出完整代码，并在 JS 里用注释标出校验规则在哪里改。
+
+另外两条硬要求必须做到：A. 交互优先——鼠标悬停（变色或上浮）、按下（回弹）、键盘 Tab/Enter（focus-visible 描边）、手机触摸、禁用态都要有即时且明显的反馈；B. 兼容客户原有网站——所有 class 加 zy- 前缀，样式只写 class 选择器（不写 *、body、html、h1、p、a 这类全局选择器，不改原站的字体、背景、行高、box-sizing），颜色 / 圆角 / 间距用 CSS 变量定义在组件根节点上（方便跟原站主题对齐）；JS 全部包在 (function(){ ... })() 立即执行函数里，不向 window 挂变量、不覆盖原有方法、不引任何第三方库；输出时把「样式 &lt;style&gt;」「HTML 结构」「脚本 &lt;script&gt;」三段用注释分开，每段注明粘贴位置（&lt;head&gt; 里 / 页面任意位置 / &lt;/body&gt; 前），并写明：直接复制这三段贴进任何已有网站（纯 HTML、jQuery、Bootstrap、Vue、React）都能正常工作。</pre>
+    <p class="copy-hint">复制后粘贴给豆包、Claude、Codex、Gemini、Grok、DeepSeek 等能写代码的 AI，就能生成同款网页。</p>
+    <div class="copy-foot"><button class="copy-btn" type="button" data-copy-btn>复制提示词</button><a class="back" href="../">← 回首页再挑一条</a><a class="back" href="../categories.html">全部分类</a></div>
+  </section>
+
+  <section class="sec"><div class="sec-head"><h2>使用说明 <span>Tips</span></h2></div><p class="note">校验规则集中在 validate() 一个函数里，改正则或长度限制只改那一处。提交态用 disabled + class 控制，接后端时把 setTimeout 换成 fetch 即可。</p></section>
+
+  <section class="sec"><div class="sec-head"><h2>适用工具 <span>Tools</span></h2></div><div class="tools"><span class="model-pill">豆包</span><span class="model-pill">Claude</span><span class="model-pill">Codex</span><span class="model-pill">Gemini</span><span class="model-pill">Grok</span><span class="model-pill">DeepSeek</span></div></section>
+
+  <section class="sec"><div class="sec-head"><h2>同类提示词 <span>Related</span></h2><a class="more-link" href="../c/frontend.html">查看前端开发全部 6 条 →</a></div><div class="rel-grid"><a class="rel-card" href="frontend-02.html">
+  <img src="../assets/previews/frontend-02.png" alt="数据列表页 · 搜索 + 筛选 + 分页 + 空状态 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>数据列表页 · 搜索 + 筛选 + 分页 + 空状态</h3><p>请用单个 HTML 文件做一个后台风格的数据列表页（纯前端，用 JS 里 36 条假数…</p></div>
+</a><a class="rel-card" href="frontend-03.html">
+  <img src="../assets/previews/frontend-03.png" alt="fetch 请求封装 · 超时 + 重试 + 统一错误 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>fetch 请求封装 · 超时 + 重试 + 统一错误</h3><p>请用单个 JavaScript 文件（ES Module，浏览器可直接用 script…</p></div>
+</a><a class="rel-card" href="frontend-04.html">
+  <img src="../assets/previews/frontend-04.png" alt="响应式卡片网格 · CSS Grid auto-fit + 容器查询 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>响应式卡片网格 · CSS Grid auto-fit + 容器查询</h3><p>请用单个 HTML 文件演示一套响应式卡片网格布局（不用 JS，纯 CSS）：1. 1…</p></div>
+</a><a class="rel-card" href="frontend-05.html">
+  <img src="../assets/previews/frontend-05.png" alt="可访问弹窗组件 · 焦点陷阱 + ESC + 滚动锁 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>可访问弹窗组件 · 焦点陷阱 + ESC + 滚动锁</h3><p>请用单个 HTML 文件写一个可复用的原生 JS 弹窗组件：1. 用 dialog 元…</p></div>
+</a></div></section>
+
+</article>
+<script>
+(function () {
+  var pre = document.getElementById('promptText');
+  var btns = [].slice.call(document.querySelectorAll('[data-copy-btn]'));
+  var toast = document.getElementById('toast');
+  var timer;
+  function flash(ok) {
+    toast.textContent = ok ? '已复制提示词，去粘贴给 AI 吧' : '复制失败，请手动长按或拖选复制';
+    toast.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    if (!ok) return;
+    btns.forEach(function (b) {
+      if (!b.dataset.orig) b.dataset.orig = b.textContent;
+      b.textContent = '已复制 ✓'; b.classList.add('ok');
+      clearTimeout(b._t);
+      b._t = setTimeout(function () { b.textContent = b.dataset.orig; b.classList.remove('ok'); }, 1600);
+    });
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = pre.textContent; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); flash(ok);
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pre.textContent).then(function () { flash(true); }, fallback);
+      } else fallback();
+    });
+  });
+  var box = document.getElementById('demoBox'), fr = document.getElementById('demoFrame');
+  function fit() { if (!box || !fr) return; var w = box.clientWidth; if (w) fr.style.transform = 'scale(' + (w / 640) + ')'; }
+  fit(); window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
+})();
+</script>
+</main>
+<footer class="pf"><div class="wrap pf-in">
+  <p class="pf-brand">✦ 织页 · 把想要的网页，说给 AI 听</p>
+  <nav class="pf-nav" aria-label="页脚导航">
+    <a href="../">首页</a>
+    <a href="../categories.html">全部分类</a>
+    <a href="../about.html">关于本站</a>
+    <a href="https://github.com/yyhfg/zhiye" target="_blank" rel="noopener">GitHub 仓库</a>
+    <a href="https://github.com/yyhfg/zhiye/issues/new?template=submit-prompt.yml" target="_blank" rel="noopener">投稿提示词</a>
+    <span>MIT License</span>
+  </nav>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

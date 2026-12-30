@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>创意作品集主页 · 大字排版 + 项目色块网格 · AI 网页提示词 | 织页</title>
+<meta name="description" content="请用单个 HTML 文件做一个创意设计师的作品集主页：1. 首屏超大姓名（clamp(3rem, 11vw, 7rem)，字重 800，两行排开，其中一个字用橙色强调），右上角两行小字『品牌…（个人简历类 · 附互动演示，复制给 AI 即可生成网页）">
+<link rel="canonical" href="https://yyhfg.github.io/zhiye/p/resume-03.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="织页 · 网页提示词库">
+<meta property="og:title" content="创意作品集主页 · 大字排版 + 项目色块网格 · AI 网页提示词 | 织页">
+<meta property="og:description" content="请用单个 HTML 文件做一个创意设计师的作品集主页：1. 首屏超大姓名（clamp(3rem, 11vw, 7rem)，字重 800，两行排开，其中一个字用橙色强调），右上角两行小字『品牌…（个人简历类 · 附互动演示，复制给 AI 即可生成网页）">
+<meta property="og:url" content="https://yyhfg.github.io/zhiye/p/resume-03.html">
+<meta property="og:image" content="https://yyhfg.github.io/zhiye/assets/previews/resume-03.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0a13">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/pages.css?v=1.4.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://yyhfg.github.io/zhiye/"},{"@type":"ListItem","position":2,"name":"个人简历","item":"https://yyhfg.github.io/zhiye/c/resume.html"},{"@type":"ListItem","position":3,"name":"创意作品集主页 · 大字排版 + 项目色块网格","item":"https://yyhfg.github.io/zhiye/p/resume-03.html"}]},{"@type":"CreativeWork","name":"创意作品集主页 · 大字排版 + 项目色块网格","description":"请用单个 HTML 文件做一个创意设计师的作品集主页：1. 首屏超大姓名（clamp(3rem, 11vw, 7rem)，字重 800，两行排开，其中一个字用橙色强调），右上角两行小字『品牌设计师 · 5 年经验 / 邮箱』；2. 作品网格：CSS Grid 3 列（其中一张跨 2 行、一张跨 2 列），共 4 张圆角 14px 的渐变色块卡片，每张左上角小字『类目 / 年份』，左下角项目名，右下角 ↗ 箭头；3. 鼠标悬停时卡片色块 scale(1.03)、箭头向右上移动…","url":"https://yyhfg.github.io/zhiye/p/resume-03.html","image":"https://yyhfg.github.io/zhiye/assets/previews/resume-03.png","inLanguage":"zh-CN","keywords":"简历,作品集,设计师,大字","isPartOf":{"@type":"WebSite","name":"织页 · 网页提示词库","url":"https://yyhfg.github.io/zhiye/"}}]}</script>
+</head>
+<body>
+<header class="ph"><div class="wrap ph-in">
+  <a class="ph-brand" href="../"><span class="ph-mark" aria-hidden="true">✦</span>织页<small>网页提示词库</small></a>
+  <nav class="ph-nav" aria-label="主导航">
+    <a href="../">首页</a>
+    <a href="../categories.html">全部分类</a>
+    <a href="../about.html">关于本站</a>
+    <a class="hide-m" href="https://github.com/yyhfg/zhiye" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<nav class="crumb" aria-label="面包屑"><a href="../">首页</a><i>/</i><a href="../c/resume.html">📋 个人简历</a><i>/</i><b>创意作品集主页 · 大字排版 + 项目色块网格</b></nav>
+<article>
+  <header class="p-head">
+    <div class="p-badges"><a class="badge cat" href="../c/resume.html">📋 个人简历</a><span class="badge type-page">📄 页面</span></div>
+    <h1 class="p-title">创意作品集主页 · 大字排版 + 项目色块网格</h1>
+    <div class="p-tags"><span class="tag">#简历</span><span class="tag">#作品集</span><span class="tag">#设计师</span><span class="tag">#大字</span></div>
+  </header>
+
+  <section class="demo-sec" aria-label="互动演示">
+    <div class="demo-bar"><strong>▶ 互动演示</strong><span>就在下面直接上手：悬停、点击、按 Tab 键都能试</span><a class="open" href="../previews/resume-03.html" target="_blank" rel="noopener">↗ 全屏打开</a></div>
+    <div class="demo-box" id="demoBox"><iframe id="demoFrame" src="../previews/resume-03.html" title="创意作品集主页 · 大字排版 + 项目色块网格 · 互动演示" loading="lazy" sandbox="allow-scripts"></iframe></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>提示词 <span>Prompt</span></h2><button class="copy-btn" type="button" data-copy-btn>复制提示词</button></div>
+    <pre class="prompt" id="promptText">请用单个 HTML 文件做一个创意设计师的作品集主页：1. 首屏超大姓名（clamp(3rem, 11vw, 7rem)，字重 800，两行排开，其中一个字用橙色强调），右上角两行小字『品牌设计师 · 5 年经验 / 邮箱』；2. 作品网格：CSS Grid 3 列（其中一张跨 2 行、一张跨 2 列），共 4 张圆角 14px 的渐变色块卡片，每张左上角小字『类目 / 年份』，左下角项目名，右下角 ↗ 箭头；3. 鼠标悬停时卡片色块 scale(1.03)、箭头向右上移动，项目名用 mix-blend-mode: difference 做反色；4. 背景米白 #f4f1ec，文字近黑 #111，卡片间隙 10px，节奏紧凑；5. 页面滚动进入时卡片依次淡入上浮（间隔 60ms）。输出完整代码。</pre>
+    <p class="copy-hint">复制后粘贴给豆包、Claude、Codex、Gemini、Grok、DeepSeek 等能写代码的 AI，就能生成同款网页。</p>
+    <div class="copy-foot"><button class="copy-btn" type="button" data-copy-btn>复制提示词</button><a class="back" href="../">← 回首页再挑一条</a><a class="back" href="../categories.html">全部分类</a></div>
+  </section>
+
+  <section class="sec"><div class="sec-head"><h2>使用说明 <span>Tips</span></h2></div><p class="note">设计师作品集靠大字和色块取胜：姓名要大、项目图要整块铺。mix-blend-mode: difference 让文字在任何色块上都看得清。</p></section>
+
+  <section class="sec"><div class="sec-head"><h2>适用工具 <span>Tools</span></h2></div><div class="tools"><span class="model-pill">豆包</span><span class="model-pill">Claude</span><span class="model-pill">Codex</span><span class="model-pill">Gemini</span><span class="model-pill">Grok</span><span class="model-pill">DeepSeek</span></div></section>
+
+  <section class="sec"><div class="sec-head"><h2>同类提示词 <span>Related</span></h2><a class="more-link" href="../c/resume.html">查看个人简历全部 5 条 →</a></div><div class="rel-grid"><a class="rel-card" href="resume-01.html">
+  <img src="../assets/previews/resume-01.png" alt="极简单页简历 · 头像 + 时间线 + 技能条 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>极简单页简历 · 头像 + 时间线 + 技能条</h3><p>请用单个 HTML 文件做一份极简风格的个人简历单页（以产品经理为例）：1. 顶部：圆…</p></div>
+</a><a class="rel-card" href="resume-02.html">
+  <img src="../assets/previews/resume-02.png" alt="开发者终端风简历 · 命令行 + 等宽字体 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>开发者终端风简历 · 命令行 + 等宽字体</h3><p>请用单个 HTML 文件做一个程序员终端风格的在线简历：1. 整页深色 #0d1117…</p></div>
+</a><a class="rel-card" href="resume-04.html">
+  <img src="../assets/previews/resume-04.png" alt="时间线简历 · 中轴节点 + 滚动推进 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>时间线简历 · 中轴节点 + 滚动推进</h3><p>请用单个 HTML 文件做一个『人生时间线』风格的个人简历页：1. 左侧固定窄栏：渐变…</p></div>
+</a><a class="rel-card" href="resume-05.html">
+  <img src="../assets/previews/resume-05.png" alt="A4 可打印简历 · 纸面预览 + 存为 PDF · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>A4 可打印简历 · 纸面预览 + 存为 PDF</h3><p>请用单个 HTML 文件做一页『能打印成真 A4 纸』的简历：1. 深灰画布背景中间放…</p></div>
+</a></div></section>
+
+</article>
+<script>
+(function () {
+  var pre = document.getElementById('promptText');
+  var btns = [].slice.call(document.querySelectorAll('[data-copy-btn]'));
+  var toast = document.getElementById('toast');
+  var timer;
+  function flash(ok) {
+    toast.textContent = ok ? '已复制提示词，去粘贴给 AI 吧' : '复制失败，请手动长按或拖选复制';
+    toast.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    if (!ok) return;
+    btns.forEach(function (b) {
+      if (!b.dataset.orig) b.dataset.orig = b.textContent;
+      b.textContent = '已复制 ✓'; b.classList.add('ok');
+      clearTimeout(b._t);
+      b._t = setTimeout(function () { b.textContent = b.dataset.orig; b.classList.remove('ok'); }, 1600);
+    });
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = pre.textContent; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); flash(ok);
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pre.textContent).then(function () { flash(true); }, fallback);
+      } else fallback();
+    });
+  });
+  var box = document.getElementById('demoBox'), fr = document.getElementById('demoFrame');
+  function fit() { if (!box || !fr) return; var w = box.clientWidth; if (w) fr.style.transform = 'scale(' + (w / 640) + ')'; }
+  fit(); window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
+})();
+</script>
+</main>
+<footer class="pf"><div class="wrap pf-in">
+  <p class="pf-brand">✦ 织页 · 把想要的网页，说给 AI 听</p>
+  <nav class="pf-nav" aria-label="页脚导航">
+    <a href="../">首页</a>
+    <a href="../categories.html">全部分类</a>
+    <a href="../about.html">关于本站</a>
+    <a href="https://github.com/yyhfg/zhiye" target="_blank" rel="noopener">GitHub 仓库</a>
+    <a href="https://github.com/yyhfg/zhiye/issues/new?template=submit-prompt.yml" target="_blank" rel="noopener">投稿提示词</a>
+    <span>MIT License</span>
+  </nav>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

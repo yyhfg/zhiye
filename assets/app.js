@@ -223,7 +223,7 @@
       <span class="badge">${c.icon} ${esc(c.name)}</span>
       ${typeBadge(p)}
     </div>
-    <h3 class="card-title">${esc(p.title)}</h3>
+    <h3 class="card-title"><a class="card-title-link" href="p/${esc(p.id)}.html">${esc(p.title)}</a></h3>
     <div class="prompt-clip"><p class="card-prompt">${esc(p.prompt)}</p></div>
     <div class="card-tags">${tags}</div>
     <div class="card-foot">
@@ -342,6 +342,8 @@
       `<span class="badge">${c.icon} ${esc(c.name)}</span>` +
       `<span class="badge type-${esc(p.type)}">${t.icon} ${esc(t.name)}${t.id && t.id !== 'all' ? '类' : ''}</span>`;
     $('#mTitle').textContent = p.title;
+    const pageLink = $('#mPageLink');
+    if (pageLink) pageLink.href = 'p/' + encodeURIComponent(p.id) + '.html';
     $('#mTags').innerHTML = (p.tags || []).map((x) => `<span class="tag">#${esc(x)}</span>`).join('');
     $('#mPrompt').textContent = p.prompt;
     const pv = $('#mPreview');
@@ -395,6 +397,8 @@
       else if (actEl.dataset.act === 'fav') toggleFav(p.id);
       return;
     }
+    /* 卡片标题是真链接（没 JS / 爬虫可直接进独立页）；有 JS 时左键仍打开弹窗，右键可新标签打开 */
+    if (e.target.closest('a[href]')) e.preventDefault();
     openModal(card.dataset.id);
   });
 

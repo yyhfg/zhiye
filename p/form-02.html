@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分步注册表单 · 进度条 + 上下步 · AI 网页提示词 | 织页</title>
+<meta name="description" content="请用单个 HTML 文件做一个 3 步注册表单：顶部步骤指示器（1 账号 → 2 资料 → 3 完成，当前步高亮、已完成的打勾，中间有连接线）；第 1 步：邮箱 + 密码（带强度条）；第 2…（表单登录类 · 附互动演示，复制给 AI 即可生成网页）">
+<link rel="canonical" href="https://yyhfg.github.io/zhiye/p/form-02.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="织页 · 网页提示词库">
+<meta property="og:title" content="分步注册表单 · 进度条 + 上下步 · AI 网页提示词 | 织页">
+<meta property="og:description" content="请用单个 HTML 文件做一个 3 步注册表单：顶部步骤指示器（1 账号 → 2 资料 → 3 完成，当前步高亮、已完成的打勾，中间有连接线）；第 1 步：邮箱 + 密码（带强度条）；第 2…（表单登录类 · 附互动演示，复制给 AI 即可生成网页）">
+<meta property="og:url" content="https://yyhfg.github.io/zhiye/p/form-02.html">
+<meta property="og:image" content="https://yyhfg.github.io/zhiye/assets/previews/form-02.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0a13">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/pages.css?v=1.4.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://yyhfg.github.io/zhiye/"},{"@type":"ListItem","position":2,"name":"表单登录","item":"https://yyhfg.github.io/zhiye/c/form.html"},{"@type":"ListItem","position":3,"name":"分步注册表单 · 进度条 + 上下步","item":"https://yyhfg.github.io/zhiye/p/form-02.html"}]},{"@type":"CreativeWork","name":"分步注册表单 · 进度条 + 上下步","description":"请用单个 HTML 文件做一个 3 步注册表单：顶部步骤指示器（1 账号 → 2 资料 → 3 完成，当前步高亮、已完成的打勾，中间有连接线）；第 1 步：邮箱 + 密码（带强度条）；第 2 步：昵称 + 头像选择（6 个 emoji 方块单选）；第 3 步：选择 3 个感兴趣的标签（可多选）+ 提交。每步有『上一步 / 下一步』按钮，校验不通过时当前步内有错误提示；提交后显示成功页和对勾动画。切换步骤有左右滑动过渡。输出完整代码。","url":"https://yyhfg.github.io/zhiye/p/form-02.html","image":"https://yyhfg.github.io/zhiye/assets/previews/form-02.png","inLanguage":"zh-CN","keywords":"分步,注册,进度条,多步表单","isPartOf":{"@type":"WebSite","name":"织页 · 网页提示词库","url":"https://yyhfg.github.io/zhiye/"}}]}</script>
+</head>
+<body>
+<header class="ph"><div class="wrap ph-in">
+  <a class="ph-brand" href="../"><span class="ph-mark" aria-hidden="true">✦</span>织页<small>网页提示词库</small></a>
+  <nav class="ph-nav" aria-label="主导航">
+    <a href="../">首页</a>
+    <a href="../categories.html">全部分类</a>
+    <a href="../about.html">关于本站</a>
+    <a class="hide-m" href="https://github.com/yyhfg/zhiye" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<nav class="crumb" aria-label="面包屑"><a href="../">首页</a><i>/</i><a href="../c/form.html">📝 表单登录</a><i>/</i><b>分步注册表单 · 进度条 + 上下步</b></nav>
+<article>
+  <header class="p-head">
+    <div class="p-badges"><a class="badge cat" href="../c/form.html">📝 表单登录</a><span class="badge type-component">🧩 组件</span></div>
+    <h1 class="p-title">分步注册表单 · 进度条 + 上下步</h1>
+    <div class="p-tags"><span class="tag">#分步</span><span class="tag">#注册</span><span class="tag">#进度条</span><span class="tag">#多步表单</span></div>
+  </header>
+
+  <section class="demo-sec" aria-label="互动演示">
+    <div class="demo-bar"><strong>▶ 互动演示</strong><span>就在下面直接上手：悬停、点击、按 Tab 键都能试</span><a class="open" href="../previews/form-02.html" target="_blank" rel="noopener">↗ 全屏打开</a></div>
+    <div class="demo-box" id="demoBox"><iframe id="demoFrame" src="../previews/form-02.html" title="分步注册表单 · 进度条 + 上下步 · 互动演示" loading="lazy" sandbox="allow-scripts"></iframe></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>提示词 <span>Prompt</span></h2><button class="copy-btn" type="button" data-copy-btn>复制提示词</button></div>
+    <pre class="prompt" id="promptText">请用单个 HTML 文件做一个 3 步注册表单：顶部步骤指示器（1 账号 → 2 资料 → 3 完成，当前步高亮、已完成的打勾，中间有连接线）；第 1 步：邮箱 + 密码（带强度条）；第 2 步：昵称 + 头像选择（6 个 emoji 方块单选）；第 3 步：选择 3 个感兴趣的标签（可多选）+ 提交。每步有『上一步 / 下一步』按钮，校验不通过时当前步内有错误提示；提交后显示成功页和对勾动画。切换步骤有左右滑动过渡。输出完整代码。</pre>
+    <p class="copy-hint">复制后粘贴给豆包、Claude、Codex、Gemini、Grok、DeepSeek 等能写代码的 AI，就能生成同款网页。</p>
+    <div class="copy-foot"><button class="copy-btn" type="button" data-copy-btn>复制提示词</button><a class="back" href="../">← 回首页再挑一条</a><a class="back" href="../categories.html">全部分类</a></div>
+  </section>
+
+  <section class="sec"><div class="sec-head"><h2>使用说明 <span>Tips</span></h2></div><p class="note">多步表单的关键是校验只在点击下一步时触发。步骤状态用一个 step 变量控制显示即可。</p></section>
+
+  <section class="sec"><div class="sec-head"><h2>适用工具 <span>Tools</span></h2></div><div class="tools"><span class="model-pill">豆包</span><span class="model-pill">Claude</span><span class="model-pill">Codex</span><span class="model-pill">Gemini</span><span class="model-pill">Grok</span><span class="model-pill">DeepSeek</span></div></section>
+
+  <section class="sec"><div class="sec-head"><h2>同类提示词 <span>Related</span></h2><a class="more-link" href="../c/form.html">查看表单登录全部 5 条 →</a></div><div class="rel-grid"><a class="rel-card" href="form-01.html">
+  <img src="../assets/previews/form-01.png" alt="极简登录卡片 · 显示密码 + 记住我 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>极简登录卡片 · 显示密码 + 记住我</h3><p>请用单个 HTML 文件做一个居中登录卡片：Logo、标题『欢迎回来』、副标题；邮箱输…</p></div>
+</a><a class="rel-card" href="form-03.html">
+  <img src="../assets/previews/form-03.png" alt="联系表单 · 浮动标签 + 前端校验 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>联系表单 · 浮动标签 + 前端校验</h3><p>请用单个 HTML 文件做一个联系表单：姓名、邮箱、主题（下拉选择）、留言（texta…</p></div>
+</a><a class="rel-card" href="form-04.html">
+  <img src="../assets/previews/form-04.png" alt="搜索框 · 快捷键 + 联想下拉 + 最近搜索 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>搜索框 · 快捷键 + 联想下拉 + 最近搜索</h3><p>请用单个 HTML 文件做一个搜索框组件：大圆角输入框（左侧放大镜、右侧『/』快捷键提…</p></div>
+</a><a class="rel-card" href="form-05.html">
+  <img src="../assets/previews/form-05.png" alt="预约表单 · 日期时间选择 + 成功页 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>预约表单 · 日期时间选择 + 成功页</h3><p>请用单个 HTML 文件做一个预约/报名表单：左侧是服务介绍（标题、三点说明、头像 +…</p></div>
+</a></div></section>
+
+</article>
+<script>
+(function () {
+  var pre = document.getElementById('promptText');
+  var btns = [].slice.call(document.querySelectorAll('[data-copy-btn]'));
+  var toast = document.getElementById('toast');
+  var timer;
+  function flash(ok) {
+    toast.textContent = ok ? '已复制提示词，去粘贴给 AI 吧' : '复制失败，请手动长按或拖选复制';
+    toast.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    if (!ok) return;
+    btns.forEach(function (b) {
+      if (!b.dataset.orig) b.dataset.orig = b.textContent;
+      b.textContent = '已复制 ✓'; b.classList.add('ok');
+      clearTimeout(b._t);
+      b._t = setTimeout(function () { b.textContent = b.dataset.orig; b.classList.remove('ok'); }, 1600);
+    });
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = pre.textContent; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); flash(ok);
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pre.textContent).then(function () { flash(true); }, fallback);
+      } else fallback();
+    });
+  });
+  var box = document.getElementById('demoBox'), fr = document.getElementById('demoFrame');
+  function fit() { if (!box || !fr) return; var w = box.clientWidth; if (w) fr.style.transform = 'scale(' + (w / 640) + ')'; }
+  fit(); window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
+})();
+</script>
+</main>
+<footer class="pf"><div class="wrap pf-in">
+  <p class="pf-brand">✦ 织页 · 把想要的网页，说给 AI 听</p>
+  <nav class="pf-nav" aria-label="页脚导航">
+    <a href="../">首页</a>
+    <a href="../categories.html">全部分类</a>
+    <a href="../about.html">关于本站</a>
+    <a href="https://github.com/yyhfg/zhiye" target="_blank" rel="noopener">GitHub 仓库</a>
+    <a href="https://github.com/yyhfg/zhiye/issues/new?template=submit-prompt.yml" target="_blank" rel="noopener">投稿提示词</a>
+    <span>MIT License</span>
+  </nav>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>顶部进度条 · 路由切换风 · AI 网页提示词 | 织页</title>
+<meta name="description" content="请用单个 HTML 文件做一个顶部加载进度条：页面顶部一条 3px 的固定进度条（紫到粉渐变，带一点光晕），点页面上的『开始加载』按钮时进度从 0 以先快后慢的方式走到 90% 停住并轻微来…（加载过渡类 · 附互动演示，复制给 AI 即可生成网页）">
+<link rel="canonical" href="https://yyhfg.github.io/zhiye/p/loader-03.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="织页 · 网页提示词库">
+<meta property="og:title" content="顶部进度条 · 路由切换风 · AI 网页提示词 | 织页">
+<meta property="og:description" content="请用单个 HTML 文件做一个顶部加载进度条：页面顶部一条 3px 的固定进度条（紫到粉渐变，带一点光晕），点页面上的『开始加载』按钮时进度从 0 以先快后慢的方式走到 90% 停住并轻微来…（加载过渡类 · 附互动演示，复制给 AI 即可生成网页）">
+<meta property="og:url" content="https://yyhfg.github.io/zhiye/p/loader-03.html">
+<meta property="og:image" content="https://yyhfg.github.io/zhiye/assets/previews/loader-03.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0a13">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/pages.css?v=1.4.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://yyhfg.github.io/zhiye/"},{"@type":"ListItem","position":2,"name":"加载过渡","item":"https://yyhfg.github.io/zhiye/c/loader.html"},{"@type":"ListItem","position":3,"name":"顶部进度条 · 路由切换风","item":"https://yyhfg.github.io/zhiye/p/loader-03.html"}]},{"@type":"CreativeWork","name":"顶部进度条 · 路由切换风","description":"请用单个 HTML 文件做一个顶部加载进度条：页面顶部一条 3px 的固定进度条（紫到粉渐变，带一点光晕），点页面上的『开始加载』按钮时进度从 0 以先快后慢的方式走到 90% 停住并轻微来回，1.5 秒后冲到 100% 并淡出；同时页面主内容区域轻微变灰（opacity .6）并在完成后恢复；可以连续点。纯 JS 实现，不用任何库。输出完整代码。","url":"https://yyhfg.github.io/zhiye/p/loader-03.html","image":"https://yyhfg.github.io/zhiye/assets/previews/loader-03.png","inLanguage":"zh-CN","keywords":"进度条,NProgress,顶部,加载","isPartOf":{"@type":"WebSite","name":"织页 · 网页提示词库","url":"https://yyhfg.github.io/zhiye/"}}]}</script>
+</head>
+<body>
+<header class="ph"><div class="wrap ph-in">
+  <a class="ph-brand" href="../"><span class="ph-mark" aria-hidden="true">✦</span>织页<small>网页提示词库</small></a>
+  <nav class="ph-nav" aria-label="主导航">
+    <a href="../">首页</a>
+    <a href="../categories.html">全部分类</a>
+    <a href="../about.html">关于本站</a>
+    <a class="hide-m" href="https://github.com/yyhfg/zhiye" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<nav class="crumb" aria-label="面包屑"><a href="../">首页</a><i>/</i><a href="../c/loader.html">⏳ 加载过渡</a><i>/</i><b>顶部进度条 · 路由切换风</b></nav>
+<article>
+  <header class="p-head">
+    <div class="p-badges"><a class="badge cat" href="../c/loader.html">⏳ 加载过渡</a><span class="badge type-motion">✨ 动效</span></div>
+    <h1 class="p-title">顶部进度条 · 路由切换风</h1>
+    <div class="p-tags"><span class="tag">#进度条</span><span class="tag">#NProgress</span><span class="tag">#顶部</span><span class="tag">#加载</span></div>
+  </header>
+
+  <section class="demo-sec" aria-label="互动演示">
+    <div class="demo-bar"><strong>▶ 互动演示</strong><span>就在下面直接上手：悬停、点击、按 Tab 键都能试</span><a class="open" href="../previews/loader-03.html" target="_blank" rel="noopener">↗ 全屏打开</a></div>
+    <div class="demo-box" id="demoBox"><iframe id="demoFrame" src="../previews/loader-03.html" title="顶部进度条 · 路由切换风 · 互动演示" loading="lazy" sandbox="allow-scripts"></iframe></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>提示词 <span>Prompt</span></h2><button class="copy-btn" type="button" data-copy-btn>复制提示词</button></div>
+    <pre class="prompt" id="promptText">请用单个 HTML 文件做一个顶部加载进度条：页面顶部一条 3px 的固定进度条（紫到粉渐变，带一点光晕），点页面上的『开始加载』按钮时进度从 0 以先快后慢的方式走到 90% 停住并轻微来回，1.5 秒后冲到 100% 并淡出；同时页面主内容区域轻微变灰（opacity .6）并在完成后恢复；可以连续点。纯 JS 实现，不用任何库。输出完整代码。</pre>
+    <p class="copy-hint">复制后粘贴给豆包、Claude、Codex、Gemini、Grok、DeepSeek 等能写代码的 AI，就能生成同款网页。</p>
+    <div class="copy-foot"><button class="copy-btn" type="button" data-copy-btn>复制提示词</button><a class="back" href="../">← 回首页再挑一条</a><a class="back" href="../categories.html">全部分类</a></div>
+  </section>
+
+  <section class="sec"><div class="sec-head"><h2>使用说明 <span>Tips</span></h2></div><p class="note">顶部进度条适合模拟路由切换。真实项目里可在页面跳转或 fetch 请求时调用这两个函数。</p></section>
+
+  <section class="sec"><div class="sec-head"><h2>适用工具 <span>Tools</span></h2></div><div class="tools"><span class="model-pill">豆包</span><span class="model-pill">Claude</span><span class="model-pill">Codex</span><span class="model-pill">Gemini</span><span class="model-pill">Grok</span><span class="model-pill">DeepSeek</span></div></section>
+
+  <section class="sec"><div class="sec-head"><h2>同类提示词 <span>Related</span></h2><a class="more-link" href="../c/loader.html">查看加载过渡全部 5 条 →</a></div><div class="rel-grid"><a class="rel-card" href="loader-01.html">
+  <img src="../assets/previews/loader-01.png" alt="骨架屏 · 卡片列表加载占位 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>骨架屏 · 卡片列表加载占位</h3><p>请用单个 HTML 文件做一个骨架屏演示：页面上有一个『重新加载』按钮；初始显示 6 …</p></div>
+</a><a class="rel-card" href="loader-02.html">
+  <img src="../assets/previews/loader-02.png" alt="加载指示器 · 圆环 + 三点 + 脉冲 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>加载指示器 · 圆环 + 三点 + 脉冲</h3><p>请用单个 HTML 文件展示 4 种加载指示器，居中排成 2×2：1. 缺口圆环旋转（…</p></div>
+</a><a class="rel-card" href="loader-04.html">
+  <img src="../assets/previews/loader-04.png" alt="页面切换过渡 · 淡出 → 淡入上浮 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>页面切换过渡 · 淡出 → 淡入上浮</h3><p>请用单个 HTML 文件模拟页面切换过渡：页面有 3 个『页面』（A/B/C，每个是一…</p></div>
+</a><a class="rel-card" href="loader-05.html">
+  <img src="../assets/previews/loader-05.png" alt="图片懒加载 · 模糊渐显（Blur-up） · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>图片懒加载 · 模糊渐显（Blur-up）</h3><p>请用单个 HTML 文件做一个图片模糊渐显演示：用 picsum.photos 的随机…</p></div>
+</a></div></section>
+
+</article>
+<script>
+(function () {
+  var pre = document.getElementById('promptText');
+  var btns = [].slice.call(document.querySelectorAll('[data-copy-btn]'));
+  var toast = document.getElementById('toast');
+  var timer;
+  function flash(ok) {
+    toast.textContent = ok ? '已复制提示词，去粘贴给 AI 吧' : '复制失败，请手动长按或拖选复制';
+    toast.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    if (!ok) return;
+    btns.forEach(function (b) {
+      if (!b.dataset.orig) b.dataset.orig = b.textContent;
+      b.textContent = '已复制 ✓'; b.classList.add('ok');
+      clearTimeout(b._t);
+      b._t = setTimeout(function () { b.textContent = b.dataset.orig; b.classList.remove('ok'); }, 1600);
+    });
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = pre.textContent; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); flash(ok);
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pre.textContent).then(function () { flash(true); }, fallback);
+      } else fallback();
+    });
+  });
+  var box = document.getElementById('demoBox'), fr = document.getElementById('demoFrame');
+  function fit() { if (!box || !fr) return; var w = box.clientWidth; if (w) fr.style.transform = 'scale(' + (w / 640) + ')'; }
+  fit(); window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
+})();
+</script>
+</main>
+<footer class="pf"><div class="wrap pf-in">
+  <p class="pf-brand">✦ 织页 · 把想要的网页，说给 AI 听</p>
+  <nav class="pf-nav" aria-label="页脚导航">
+    <a href="../">首页</a>
+    <a href="../categories.html">全部分类</a>
+    <a href="../about.html">关于本站</a>
+    <a href="https://github.com/yyhfg/zhiye" target="_blank" rel="noopener">GitHub 仓库</a>
+    <a href="https://github.com/yyhfg/zhiye/issues/new?template=submit-prompt.yml" target="_blank" rel="noopener">投稿提示词</a>
+    <span>MIT License</span>
+  </nav>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

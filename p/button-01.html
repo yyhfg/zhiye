@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>液态玻璃按钮 · 高光 + 按压回弹 · AI 网页提示词 | 织页</title>
+<meta name="description" content="请用单个 HTML 文件（内联 CSS 和 JS）做一个液态玻璃质感的按钮。要求：1. 圆角 999px，半透明渐变底 + backdrop-filter: blur(16px) 毛玻璃，1…（按钮类 · 附互动演示，复制给 AI 即可生成网页）">
+<link rel="canonical" href="https://yyhfg.github.io/zhiye/p/button-01.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="织页 · 网页提示词库">
+<meta property="og:title" content="液态玻璃按钮 · 高光 + 按压回弹 · AI 网页提示词 | 织页">
+<meta property="og:description" content="请用单个 HTML 文件（内联 CSS 和 JS）做一个液态玻璃质感的按钮。要求：1. 圆角 999px，半透明渐变底 + backdrop-filter: blur(16px) 毛玻璃，1…（按钮类 · 附互动演示，复制给 AI 即可生成网页）">
+<meta property="og:url" content="https://yyhfg.github.io/zhiye/p/button-01.html">
+<meta property="og:image" content="https://yyhfg.github.io/zhiye/assets/previews/button-01.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0a13">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/pages.css?v=1.4.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://yyhfg.github.io/zhiye/"},{"@type":"ListItem","position":2,"name":"按钮","item":"https://yyhfg.github.io/zhiye/c/button.html"},{"@type":"ListItem","position":3,"name":"液态玻璃按钮 · 高光 + 按压回弹","item":"https://yyhfg.github.io/zhiye/p/button-01.html"}]},{"@type":"CreativeWork","name":"液态玻璃按钮 · 高光 + 按压回弹","description":"请用单个 HTML 文件（内联 CSS 和 JS）做一个液态玻璃质感的按钮。要求：1. 圆角 999px，半透明渐变底 + backdrop-filter: blur(16px) 毛玻璃，1px 半透明描边；2. 顶部一条从左上到右下的白色高光渐变，底部一点内阴影，外面一层柔和投影；3. 悬停时高光随手位方向滑动（用 JS 记录鼠标坐标更新 CSS 变量 --mx/--my）；4. 按下时 scale(0.96) 再回弹，带一点弹性 cubic-bezier；5. 键盘 f…","url":"https://yyhfg.github.io/zhiye/p/button-01.html","image":"https://yyhfg.github.io/zhiye/assets/previews/button-01.png","inLanguage":"zh-CN","keywords":"液态玻璃,毛玻璃,高光,回弹","isPartOf":{"@type":"WebSite","name":"织页 · 网页提示词库","url":"https://yyhfg.github.io/zhiye/"}}]}</script>
+</head>
+<body>
+<header class="ph"><div class="wrap ph-in">
+  <a class="ph-brand" href="../"><span class="ph-mark" aria-hidden="true">✦</span>织页<small>网页提示词库</small></a>
+  <nav class="ph-nav" aria-label="主导航">
+    <a href="../">首页</a>
+    <a href="../categories.html">全部分类</a>
+    <a href="../about.html">关于本站</a>
+    <a class="hide-m" href="https://github.com/yyhfg/zhiye" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<nav class="crumb" aria-label="面包屑"><a href="../">首页</a><i>/</i><a href="../c/button.html">🔘 按钮</a><i>/</i><b>液态玻璃按钮 · 高光 + 按压回弹</b></nav>
+<article>
+  <header class="p-head">
+    <div class="p-badges"><a class="badge cat" href="../c/button.html">🔘 按钮</a><span class="badge type-component">🧩 组件</span></div>
+    <h1 class="p-title">液态玻璃按钮 · 高光 + 按压回弹</h1>
+    <div class="p-tags"><span class="tag">#液态玻璃</span><span class="tag">#毛玻璃</span><span class="tag">#高光</span><span class="tag">#回弹</span></div>
+  </header>
+
+  <section class="demo-sec" aria-label="互动演示">
+    <div class="demo-bar"><strong>▶ 互动演示</strong><span>就在下面直接上手：悬停、点击、按 Tab 键都能试</span><a class="open" href="../previews/button-01.html" target="_blank" rel="noopener">↗ 全屏打开</a></div>
+    <div class="demo-box" id="demoBox"><iframe id="demoFrame" src="../previews/button-01.html" title="液态玻璃按钮 · 高光 + 按压回弹 · 互动演示" loading="lazy" sandbox="allow-scripts"></iframe></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>提示词 <span>Prompt</span></h2><button class="copy-btn" type="button" data-copy-btn>复制提示词</button></div>
+    <pre class="prompt" id="promptText">请用单个 HTML 文件（内联 CSS 和 JS）做一个液态玻璃质感的按钮。要求：1. 圆角 999px，半透明渐变底 + backdrop-filter: blur(16px) 毛玻璃，1px 半透明描边；2. 顶部一条从左上到右下的白色高光渐变，底部一点内阴影，外面一层柔和投影；3. 悬停时高光随手位方向滑动（用 JS 记录鼠标坐标更新 CSS 变量 --mx/--my）；4. 按下时 scale(0.96) 再回弹，带一点弹性 cubic-bezier；5. 键盘 focus-visible 有清晰的焦点环；6. 在 prefers-reduced-motion 下关闭动效，在 prefers-reduced-transparency 或不支持 backdrop-filter 时降级为实色底保证可读。页面上放浅色、深色两种背景各展示一个按钮。输出完整代码。</pre>
+    <p class="copy-hint">复制后粘贴给豆包、Claude、Codex、Gemini、Grok、DeepSeek 等能写代码的 AI，就能生成同款网页。</p>
+    <div class="copy-foot"><button class="copy-btn" type="button" data-copy-btn>复制提示词</button><a class="back" href="../">← 回首页再挑一条</a><a class="back" href="../categories.html">全部分类</a></div>
+  </section>
+
+  <section class="sec"><div class="sec-head"><h2>使用说明 <span>Tips</span></h2></div><p class="note">记得给毛玻璃按钮配实色降级：不支持 backdrop-filter 或用户开启『减少透明』时用纯色底，文字才看得清。</p></section>
+
+  <section class="sec"><div class="sec-head"><h2>适用工具 <span>Tools</span></h2></div><div class="tools"><span class="model-pill">豆包</span><span class="model-pill">Claude</span><span class="model-pill">Codex</span><span class="model-pill">Gemini</span><span class="model-pill">Grok</span><span class="model-pill">DeepSeek</span></div></section>
+
+  <section class="sec"><div class="sec-head"><h2>同类提示词 <span>Related</span></h2><a class="more-link" href="../c/button.html">查看按钮全部 5 条 →</a></div><div class="rel-grid"><a class="rel-card" href="button-02.html">
+  <img src="../assets/previews/button-02.png" alt="渐变主按钮 · 悬停流光扫过 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>渐变主按钮 · 悬停流光扫过</h3><p>请用单个 HTML 文件做一个渐变主按钮组：1. 主按钮：紫到粉的斜向渐变底、白字、圆…</p></div>
+</a><a class="rel-card" href="button-03.html">
+  <img src="../assets/previews/button-03.png" alt="新粗野主义按钮 · 硬阴影位移 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>新粗野主义按钮 · 硬阴影位移</h3><p>请用单个 HTML 文件做一组新粗野主义（Neo-brutalism）风格的按钮：粗黑…</p></div>
+</a><a class="rel-card" href="button-04.html">
+  <img src="../assets/previews/button-04.png" alt="提交按钮 · loading → 成功 状态机 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>提交按钮 · loading → 成功 状态机</h3><p>请用单个 HTML 文件做一个带完整状态机的提交按钮：默认显示『提交申请』；点击后按钮…</p></div>
+</a><a class="rel-card" href="button-05.html">
+  <img src="../assets/previews/button-05.png" alt="幽灵按钮组 · 主/次/图标/危险 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>幽灵按钮组 · 主/次/图标/危险</h3><p>请用单个 HTML 文件做一套风格统一的幽灵描边按钮：1. 默认：透明底、1px 半透…</p></div>
+</a></div></section>
+
+</article>
+<script>
+(function () {
+  var pre = document.getElementById('promptText');
+  var btns = [].slice.call(document.querySelectorAll('[data-copy-btn]'));
+  var toast = document.getElementById('toast');
+  var timer;
+  function flash(ok) {
+    toast.textContent = ok ? '已复制提示词，去粘贴给 AI 吧' : '复制失败，请手动长按或拖选复制';
+    toast.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    if (!ok) return;
+    btns.forEach(function (b) {
+      if (!b.dataset.orig) b.dataset.orig = b.textContent;
+      b.textContent = '已复制 ✓'; b.classList.add('ok');
+      clearTimeout(b._t);
+      b._t = setTimeout(function () { b.textContent = b.dataset.orig; b.classList.remove('ok'); }, 1600);
+    });
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = pre.textContent; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); flash(ok);
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pre.textContent).then(function () { flash(true); }, fallback);
+      } else fallback();
+    });
+  });
+  var box = document.getElementById('demoBox'), fr = document.getElementById('demoFrame');
+  function fit() { if (!box || !fr) return; var w = box.clientWidth; if (w) fr.style.transform = 'scale(' + (w / 640) + ')'; }
+  fit(); window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
+})();
+</script>
+</main>
+<footer class="pf"><div class="wrap pf-in">
+  <p class="pf-brand">✦ 织页 · 把想要的网页，说给 AI 听</p>
+  <nav class="pf-nav" aria-label="页脚导航">
+    <a href="../">首页</a>
+    <a href="../categories.html">全部分类</a>
+    <a href="../about.html">关于本站</a>
+    <a href="https://github.com/yyhfg/zhiye" target="_blank" rel="noopener">GitHub 仓库</a>
+    <a href="https://github.com/yyhfg/zhiye/issues/new?template=submit-prompt.yml" target="_blank" rel="noopener">投稿提示词</a>
+    <span>MIT License</span>
+  </nav>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

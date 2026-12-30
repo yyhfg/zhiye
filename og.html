@@ -6,14 +6,14 @@
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
-  body { font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; background: #f7f5f0; color: #1d1a15; position: relative; }
+  body { font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; background: #f6f3ec; color: #1a1815; position: relative; }
   .glow { position: absolute; inset: 0;
     background:
-      radial-gradient(600px 340px at 10% 0%, rgba(109, 59, 245, .24), transparent 62%),
-      radial-gradient(560px 320px at 96% 6%, rgba(224, 66, 143, .2), transparent 62%),
+      radial-gradient(600px 340px at 10% 0%, rgba(43, 75, 212, .2), transparent 62%),
+      radial-gradient(560px 320px at 96% 6%, rgba(226, 96, 58, .17), transparent 62%),
       radial-gradient(420px 260px at 62% 104%, rgba(250, 172, 92, .18), transparent 66%); }
   .grid { position: absolute; inset: 0;
-    background-image: linear-gradient(rgba(29,26,21,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(29,26,21,.06) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(26,24,21,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(26,24,21,.06) 1px, transparent 1px);
     background-size: 40px 40px;
     -webkit-mask-image: radial-gradient(ellipse 75% 75% at 40% 42%, #000 12%, transparent 80%);
     mask-image: radial-gradient(ellipse 75% 75% at 40% 42%, #000 12%, transparent 80%); }
@@ -21,24 +21,24 @@
   .left { width: 560px; display: flex; flex-direction: column; justify-content: center; }
   .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
   .brand b { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 34px; letter-spacing: .1em; }
-  .brand span { font-size: 15px; color: #8b8476; letter-spacing: .16em; margin-top: 6px; }
+  .brand span { font-size: 15px; color: #8c8377; letter-spacing: .16em; margin-top: 6px; }
   h1 { margin: 0; font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 84px; line-height: 1.16; letter-spacing: .02em; }
-  h1 em { font-style: normal; background: linear-gradient(120deg, #6d3bf5, #e0428f); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .sub { margin: 26px 0 0; font-size: 23px; color: #5b554a; line-height: 1.75; }
+  h1 em { font-style: normal; background: linear-gradient(120deg, #2b4bd4, #e2603a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { margin: 26px 0 0; font-size: 23px; color: #5c554b; line-height: 1.75; }
   .sub b { color: #1d1a15; font-weight: 700; }
-  .url { margin: 22px 0 0; font-size: 17px; color: #8b8476; letter-spacing: .04em; }
+  .url { margin: 22px 0 0; font-size: 17px; color: #8c8377; letter-spacing: .04em; }
 
   .right { flex: 1; position: relative; }
   .card { position: absolute; width: 392px; padding: 18px 18px 16px; background: #fff; border: 1px solid rgba(29,26,21,.1); border-radius: 18px; box-shadow: 0 26px 60px -26px rgba(29,26,21,.4); }
   .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .pill { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: #f4f1e9; color: #5b554a; }
-  .pill.comp { background: rgba(109,59,245,.11); color: #5a2ce0; }
+  .pill { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: #f4f1e9; color: #5c554b; }
+  .pill.comp { background: rgba(43,75,212,.11); color: #2340b8; }
   .pill.page { background: rgba(15,157,118,.13); color: #0f7a5c; }
-  .pill.motion { background: rgba(224,66,143,.12); color: #c22e79; }
+  .pill.motion { background: rgba(226,96,58,.13); color: #b84423; }
   .card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
-  .card p { margin: 0; font-size: 12.5px; line-height: 1.72; color: #5b554a; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .card p { margin: 0; font-size: 12.5px; line-height: 1.72; color: #5c554b; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .tags { display: flex; gap: 6px; margin-top: 12px; }
-  .tags i { font-style: normal; font-size: 11px; color: #8b8476; border: 1px solid rgba(29,26,21,.12); padding: 1px 8px; border-radius: 999px; }
+  .tags i { font-style: normal; font-size: 11px; color: #8c8377; border: 1px solid rgba(29,26,21,.12); padding: 1px 8px; border-radius: 999px; }
   .c1 { right: -14px; top: 40px; transform: rotate(4deg); }
   .c2 { right: 94px; top: 240px; transform: rotate(-4deg); }
   .c3 { right: -46px; top: 432px; transform: rotate(2.5deg); }
@@ -51,7 +51,7 @@
     <div class="left">
       <div class="brand">
         <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true">
-          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b4bd4"/><stop offset="1" stop-color="#e2603a"/></linearGradient></defs>
           <rect width="64" height="64" rx="16" fill="url(#g)"/>
           <rect x="14" y="16" width="36" height="7" rx="2.5" fill="#fff" opacity=".95"/>
           <rect x="14" y="27" width="16" height="21" rx="2.5" fill="#fff" opacity=".95"/>
@@ -60,8 +60,8 @@
         <b>织页</b><span>WEB PROMPT LIBRARY</span>
       </div>
       <h1>网页制作<br /><em>提示词库</em></h1>
-      <p class="sub"><b>120</b> 条提示词 · <b>22</b> 大分类 · <b>5</b> 类场景<br />按钮 · 页脚 · 动画 · 苹果 · 电商 · 简历 · PPT · 实用代码 · 部署上线</p>
-      <p class="url">github.com/yyhfg/web-prompt-library</p>
+      <p class="sub"><b>121</b> 条提示词 · <b>22</b> 大分类 · <b>5</b> 类场景<br />按钮 · 页脚 · 动画 · 苹果 · 电商 · 简历 · PPT · 实用代码 · 部署上线</p>
+      <p class="url">github.com/yyhfg/zhiye</p>
     </div>
     <div class="right">
       <div class="card c1">

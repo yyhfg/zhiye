@@ -1,0 +1,14 @@
+{
+  "name": "zhiye-web-prompt-library",
+  "private": true,
+  "version": "1.4.0",
+  "description": "织页 · 网页提示词库：写给 AI 的网页制作提示词，每条配真能玩的互动演示",
+  "type": "module",
+  "scripts": {
+    "previews": "node scripts/build-previews.mjs",
+    "pages": "node scripts/build-pages.mjs",
+    "build": "node scripts/build-previews.mjs && node scripts/build-pages.mjs",
+    "check": "node scripts/check-data.mjs"
+  },
+  "license": "MIT"
+}

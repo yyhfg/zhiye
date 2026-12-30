@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图标搜索面板 · 搜索 + 分类 + 一键复制 · AI 网页提示词 | 织页</title>
+<meta name="description" content="请用单个 HTML 文件做一个图标选择器面板（居中一张 560px 宽的白色圆角卡片，背景 #eef1f7）：1. 顶部搜索框（🔍 图标 + 输入框），输入时实时过滤图标（按名称和分类匹配…（图标组件类 · 附互动演示，复制给 AI 即可生成网页）">
+<link rel="canonical" href="https://yyhfg.github.io/zhiye/p/icon-03.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="织页 · 网页提示词库">
+<meta property="og:title" content="图标搜索面板 · 搜索 + 分类 + 一键复制 · AI 网页提示词 | 织页">
+<meta property="og:description" content="请用单个 HTML 文件做一个图标选择器面板（居中一张 560px 宽的白色圆角卡片，背景 #eef1f7）：1. 顶部搜索框（🔍 图标 + 输入框），输入时实时过滤图标（按名称和分类匹配…（图标组件类 · 附互动演示，复制给 AI 即可生成网页）">
+<meta property="og:url" content="https://yyhfg.github.io/zhiye/p/icon-03.html">
+<meta property="og:image" content="https://yyhfg.github.io/zhiye/assets/previews/icon-03.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0a13">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/pages.css?v=1.4.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://yyhfg.github.io/zhiye/"},{"@type":"ListItem","position":2,"name":"图标组件","item":"https://yyhfg.github.io/zhiye/c/icon.html"},{"@type":"ListItem","position":3,"name":"图标搜索面板 · 搜索 + 分类 + 一键复制","item":"https://yyhfg.github.io/zhiye/p/icon-03.html"}]},{"@type":"CreativeWork","name":"图标搜索面板 · 搜索 + 分类 + 一键复制","description":"请用单个 HTML 文件做一个图标选择器面板（居中一张 560px 宽的白色圆角卡片，背景 #eef1f7）：1. 顶部搜索框（🔍 图标 + 输入框），输入时实时过滤图标（按名称和分类匹配，不区分大小写）；2. 分类 tab：全部 / 箭头 / 通讯 / 媒体 / 系统，点击切换；3. 图标网格 6 列 × 4 行：每格 44px，内放 20px 线性 SVG 图标，鼠标悬停时蓝底描边并在上方浮出气泡『点击复制』；4. 用 JS 数组存 24 个图标（name / cat…","url":"https://yyhfg.github.io/zhiye/p/icon-03.html","image":"https://yyhfg.github.io/zhiye/assets/previews/icon-03.png","inLanguage":"zh-CN","keywords":"图标,搜索,面板,复制","isPartOf":{"@type":"WebSite","name":"织页 · 网页提示词库","url":"https://yyhfg.github.io/zhiye/"}}]}</script>
+</head>
+<body>
+<header class="ph"><div class="wrap ph-in">
+  <a class="ph-brand" href="../"><span class="ph-mark" aria-hidden="true">✦</span>织页<small>网页提示词库</small></a>
+  <nav class="ph-nav" aria-label="主导航">
+    <a href="../">首页</a>
+    <a href="../categories.html">全部分类</a>
+    <a href="../about.html">关于本站</a>
+    <a class="hide-m" href="https://github.com/yyhfg/zhiye" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<nav class="crumb" aria-label="面包屑"><a href="../">首页</a><i>/</i><a href="../c/icon.html">💠 图标组件</a><i>/</i><b>图标搜索面板 · 搜索 + 分类 + 一键复制</b></nav>
+<article>
+  <header class="p-head">
+    <div class="p-badges"><a class="badge cat" href="../c/icon.html">💠 图标组件</a><span class="badge type-component">🧩 组件</span></div>
+    <h1 class="p-title">图标搜索面板 · 搜索 + 分类 + 一键复制</h1>
+    <div class="p-tags"><span class="tag">#图标</span><span class="tag">#搜索</span><span class="tag">#面板</span><span class="tag">#复制</span></div>
+  </header>
+
+  <section class="demo-sec" aria-label="互动演示">
+    <div class="demo-bar"><strong>▶ 互动演示</strong><span>就在下面直接上手：悬停、点击、按 Tab 键都能试</span><a class="open" href="../previews/icon-03.html" target="_blank" rel="noopener">↗ 全屏打开</a></div>
+    <div class="demo-box" id="demoBox"><iframe id="demoFrame" src="../previews/icon-03.html" title="图标搜索面板 · 搜索 + 分类 + 一键复制 · 互动演示" loading="lazy" sandbox="allow-scripts"></iframe></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>提示词 <span>Prompt</span></h2><button class="copy-btn" type="button" data-copy-btn>复制提示词</button></div>
+    <pre class="prompt" id="promptText">请用单个 HTML 文件做一个图标选择器面板（居中一张 560px 宽的白色圆角卡片，背景 #eef1f7）：1. 顶部搜索框（🔍 图标 + 输入框），输入时实时过滤图标（按名称和分类匹配，不区分大小写）；2. 分类 tab：全部 / 箭头 / 通讯 / 媒体 / 系统，点击切换；3. 图标网格 6 列 × 4 行：每格 44px，内放 20px 线性 SVG 图标，鼠标悬停时蓝底描边并在上方浮出气泡『点击复制』；4. 用 JS 数组存 24 个图标（name / category / svg path），页面加载时渲染；5. 点击任意图标 → 复制它的 &lt;svg&gt; 代码到剪贴板，底部显示『已复制 home.svg ✓』，左下角显示最近使用的一个图标；6. 搜索无结果时显示空状态『没有找到相关图标』。输出完整代码。</pre>
+    <p class="copy-hint">复制后粘贴给豆包、Claude、Codex、Gemini、Grok、DeepSeek 等能写代码的 AI，就能生成同款网页。</p>
+    <div class="copy-foot"><button class="copy-btn" type="button" data-copy-btn>复制提示词</button><a class="back" href="../">← 回首页再挑一条</a><a class="back" href="../categories.html">全部分类</a></div>
+  </section>
+
+  <section class="sec"><div class="sec-head"><h2>使用说明 <span>Tips</span></h2></div><p class="note">图标选择器的体验公式：能搜、能分类、点一下就复制。把图标放在一个数组里，搜索和分类都只是 filter，逻辑非常简单。</p></section>
+
+  <section class="sec"><div class="sec-head"><h2>适用工具 <span>Tools</span></h2></div><div class="tools"><span class="model-pill">豆包</span><span class="model-pill">Claude</span><span class="model-pill">Codex</span><span class="model-pill">Gemini</span><span class="model-pill">Grok</span><span class="model-pill">DeepSeek</span></div></section>
+
+  <section class="sec"><div class="sec-head"><h2>同类提示词 <span>Related</span></h2><a class="more-link" href="../c/icon.html">查看图标组件全部 5 条 →</a></div><div class="rel-grid"><a class="rel-card" href="icon-01.html">
+  <img src="../assets/previews/icon-01.png" alt="SVG 线性图标库 · 24 网格 + 2px 描边 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>SVG 线性图标库 · 24 网格 + 2px 描边</h3><p>请用单个 HTML 文件做一个线性 SVG 图标库展示页。要求：1. 手写 12 个常…</p></div>
+</a><a class="rel-card" href="icon-02.html">
+  <img src="../assets/previews/icon-02.png" alt="动态图标按钮 · 悬停与点击状态微动效 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>动态图标按钮 · 悬停与点击状态微动效</h3><p>请用单个 HTML 文件做一组带微动效的图标按钮（深色 #0f1320 底，3 列 ×…</p></div>
+</a><a class="rel-card" href="icon-04.html">
+  <img src="../assets/previews/icon-04.png" alt="可复用图标组件 · Web Component 封装 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>可复用图标组件 · Web Component 封装</h3><p>请用单个 HTML 文件演示一个可复用的图标组件：1. 用 customElement…</p></div>
+</a><a class="rel-card" href="icon-05.html">
+  <img src="../assets/previews/icon-05.png" alt="App 图标组件 · 渐变底 + 高光 + 同色投影 · 效果预览" loading="lazy" width="640" height="400">
+  <div class="rb"><h3>App 图标组件 · 渐变底 + 高光 + 同色投影</h3><p>请用单个 HTML 文件做一面 App 图标展示墙：1. 浅灰 #f1f3f8 背景，…</p></div>
+</a></div></section>
+
+</article>
+<script>
+(function () {
+  var pre = document.getElementById('promptText');
+  var btns = [].slice.call(document.querySelectorAll('[data-copy-btn]'));
+  var toast = document.getElementById('toast');
+  var timer;
+  function flash(ok) {
+    toast.textContent = ok ? '已复制提示词，去粘贴给 AI 吧' : '复制失败，请手动长按或拖选复制';
+    toast.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    if (!ok) return;
+    btns.forEach(function (b) {
+      if (!b.dataset.orig) b.dataset.orig = b.textContent;
+      b.textContent = '已复制 ✓'; b.classList.add('ok');
+      clearTimeout(b._t);
+      b._t = setTimeout(function () { b.textContent = b.dataset.orig; b.classList.remove('ok'); }, 1600);
+    });
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = pre.textContent; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); flash(ok);
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pre.textContent).then(function () { flash(true); }, fallback);
+      } else fallback();
+    });
+  });
+  var box = document.getElementById('demoBox'), fr = document.getElementById('demoFrame');
+  function fit() { if (!box || !fr) return; var w = box.clientWidth; if (w) fr.style.transform = 'scale(' + (w / 640) + ')'; }
+  fit(); window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
+})();
+</script>
+</main>
+<footer class="pf"><div class="wrap pf-in">
+  <p class="pf-brand">✦ 织页 · 把想要的网页，说给 AI 听</p>
+  <nav class="pf-nav" aria-label="页脚导航">
+    <a href="../">首页</a>
+    <a href="../categories.html">全部分类</a>
+    <a href="../about.html">关于本站</a>
+    <a href="https://github.com/yyhfg/zhiye" target="_blank" rel="noopener">GitHub 仓库</a>
+    <a href="https://github.com/yyhfg/zhiye/issues/new?template=submit-prompt.yml" target="_blank" rel="noopener">投稿提示词</a>
+    <span>MIT License</span>
+  </nav>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
