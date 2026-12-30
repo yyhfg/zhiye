@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>织页 · 网页提示词库 — 给 AI 一句话，换回一个好看的网页</title>
-  <meta name="description" content="织页是一个开源的网页制作提示词库：60 条写给 AI 的提示词，覆盖按钮、页脚、导航、首页首屏、卡片、表单、弹窗、开场动画、加载过渡、滚动动效与整站风格，复制粘贴就能生成能预览的 HTML。" />
+  <meta name="description" content="织页是一个开源的网页提示词库：114 条写给 AI Agent 的提示词，覆盖按钮、页脚、导航、首页首屏、卡片、表单、弹窗、开场动画、加载过渡、滚动动效、整站风格，以及苹果系列、电商页面、个人简历、节日特效、PPT、图标组件、前端开发、后端开发、部署上线与桌宠代码（DeepSeek 大肥鱼、豆包、ChatGPT 桌宠）。每条都配效果预览图和能真正上手操作的互动演示。" />
   <meta name="theme-color" content="#0c0a13" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="织页 · 网页提示词库" />
-  <meta property="og:description" content="60 条写给 AI 的网页制作提示词：按钮、页脚、首页、开场动画、整站风格，复制即用。" />
+  <meta property="og:description" content="114 条写给 AI 的网页提示词：按钮、页脚、首页、开场动画、苹果系列、电商、简历、PPT、圣诞树、前端后端、部署上线、DeepSeek 大肥鱼桌宠，先看效果图还能上手玩互动演示，复制即用。" />
   <meta property="og:image" content="assets/og-cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -60,11 +60,11 @@
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="container hero-inner">
-      <p class="hero-eyebrow"><span class="pulse-dot"></span>按钮 · 页脚 · 首页 · 开场动画 · 整站风格</p>
+      <p class="hero-eyebrow"><span class="pulse-dot"></span>按钮 · 页脚 · 首页 · 开场动画 · 苹果系列 · 电商 · 简历 · PPT · 圣诞树 · 桌宠</p>
       <h1>把想要的网页，<br />说给 <span class="grad">AI</span> 听</h1>
       <p class="hero-sub">
-        收录 <strong>60</strong> 条写给 AI 的网页制作提示词：按钮、页脚、导航、首屏、卡片、表单、弹窗、开场动画、滚动动效、整站风格，<strong>每条都配一张效果预览图</strong>。
-        先看效果，再复制粘贴到豆包、Claude、Cursor、v0 等工具里，直接生成能打开预览的 HTML 代码。
+        收录 <strong>114</strong> 条写给 AI 的网页制作提示词：按钮、页脚、导航、首屏、卡片、表单、弹窗、开场动画、滚动动效、整站风格，还有苹果系列、电商页面、个人简历、节日特效、PPT、图标组件，以及前端 / 后端代码、部署到自己域名、DeepSeek 大肥鱼 / 豆包 / ChatGPT 桌宠代码。<strong>每条都配一张效果预览图</strong>，点开还能直接上手玩互动演示。
+        复制粘贴到豆包、Claude、Codex、Gemini、Grok、DeepSeek 等工具里，直接生成能打开预览的网页。
       </p>
 
       <div class="hero-search" id="searchWrap">
@@ -72,15 +72,15 @@
           <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
           <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
         </svg>
-        <input id="searchInput" type="search" placeholder="搜索：按钮 / 页脚 / 开场动画 / 液态玻璃 / 骨架屏 …" autocomplete="off" spellcheck="false" aria-label="搜索提示词" />
+        <input id="searchInput" type="search" placeholder="搜索：按钮 / 苹果风 / 电商 / 简历 / PPT / 圣诞树 / 桌宠 / 前端 / 后端 / 部署 …" autocomplete="off" spellcheck="false" aria-label="搜索提示词" />
         <kbd class="search-kbd" aria-hidden="true">/</kbd>
         <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>✕</button>
       </div>
 
       <div class="hero-stats">
-        <div class="stat"><strong>60</strong><span>条提示词</span></div>
-        <div class="stat"><strong>12</strong><span>大分类</span></div>
-        <div class="stat"><strong>4</strong><span>类场景</span></div>
+        <div class="stat"><strong>114</strong><span>条提示词</span></div>
+        <div class="stat"><strong>22</strong><span>大分类</span></div>
+        <div class="stat"><strong>5</strong><span>类场景</span></div>
         <div class="stat"><strong>0</strong><span>门槛 · 免费复制</span></div>
       </div>
     </div>
@@ -103,8 +103,8 @@
   <!-- ===== 提示词画廊 ===== -->
   <main class="container gallery" id="gallery">
     <div class="gallery-head">
-      <p class="gallery-count" id="galleryCount">共 <strong id="resultCount">60</strong> 条提示词<span id="filterHint"></span></p>
-      <p class="gallery-tip">先看效果图，点卡片看完整提示词 · 点「复制」直接粘贴给 AI</p>
+      <p class="gallery-count" id="galleryCount">共 <strong id="resultCount">114</strong> 条提示词<span id="filterHint"></span></p>
+      <p class="gallery-tip">先看效果图 · 点「▶ 试玩」上手互动演示 · 点卡片看完整提示词</p>
     </div>
 
     <div class="grid" id="grid"></div>
@@ -131,12 +131,12 @@
       <div class="step">
         <span class="step-num">01</span>
         <h3>挑一条</h3>
-        <p>按分类、类型或关键词找到你想要的页面、组件或动效，点开卡片能看到完整提示词和中文使用说明。</p>
+        <p>按分类、类型或关键词找到你想要的页面、组件或动效。卡片先看效果图，点「▶ 试玩」可以直接上手：按钮能按、卡片能悬停，看到的就是提示词生成的样子。</p>
       </div>
       <div class="step">
         <span class="step-num">02</span>
         <h3>复制给 AI</h3>
-        <p>点「复制」把提示词带走，粘贴给豆包、Claude、Cursor、v0 等能写代码的 AI。提示词默认要求输出「单个 HTML 文件」，双击就能在浏览器里预览。</p>
+        <p>点「复制」把提示词带走，粘贴给豆包、Claude、Codex、Gemini、Grok、DeepSeek 等能写代码的 AI Agent。提示词默认要求输出「单个 HTML 文件」，双击就能在浏览器里预览。</p>
       </div>
       <div class="step">
         <span class="step-num">03</span>
@@ -171,7 +171,21 @@
       <h2 class="modal-title" id="mTitle"></h2>
       <div class="modal-tags" id="mTags"></div>
 
-      <div class="m-preview"><img id="mPreview" alt="" width="640" height="400" /></div>
+      <div class="m-preview-bar">
+        <div class="pv-tabs" role="tablist" aria-label="预览方式">
+          <button class="pv-tab active" type="button" role="tab" data-view="live" aria-selected="true">▶ 互动演示</button>
+          <button class="pv-tab" type="button" role="tab" data-view="img" aria-selected="false">🖼 效果图</button>
+        </div>
+        <div class="pv-right">
+          <span class="pv-hint" id="pvHint">在演示里悬停、点击，试试真实交互</span>
+          <button class="m-demo-reload" id="mDemoReload" type="button" title="重新播放演示" hidden>↻ 重播</button>
+          <a class="m-demo-reload m-demo-open" id="mDemoOpen" href="#" target="_blank" rel="noopener" hidden>↗ 全屏打开</a>
+        </div>
+      </div>
+      <div class="m-preview" id="mPreviewBox">
+        <img id="mPreview" alt="" width="640" height="400" />
+        <iframe id="mDemo" class="m-demo" title="互动演示" tabindex="-1" sandbox="allow-scripts" hidden></iframe>
+      </div>
 
       <section class="m-sec">
         <div class="m-sec-head">
@@ -179,6 +193,13 @@
           <button class="mini-btn" type="button" data-copy="prompt">复制</button>
         </div>
         <pre class="m-pre" id="mPrompt"></pre>
+        <div class="m-pay-wall" id="mPayWall" hidden>
+          <div class="m-pay-info">
+            <span class="badge price">💎 付费提示词</span>
+            <p>一次性付费 ¥<span id="mPayPrice">5</span>，解锁后永久有效：解锁即可查看并复制完整的提示词。</p>
+          </div>
+          <button class="btn primary" id="mPayBtn" type="button">¥5 解锁这条提示词</button>
+        </div>
       </section>
 
       <section class="m-sec" id="mNoteSec" hidden>
@@ -198,6 +219,31 @@
       <div class="modal-foot">
         <button class="btn primary" id="mCopyAll" type="button">复制提示词</button>
         <button class="btn ghost" id="mFav" type="button">♡ 收藏</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== 付费解锁弹窗 ===== -->
+  <dialog class="modal pay-modal" id="payModal" aria-labelledby="payTitle">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div class="modal-badges"><span class="badge price">💎 付费提示词 · 一次性买断</span></div>
+        <button class="icon-btn modal-close" id="payClose" type="button" aria-label="关闭">✕</button>
+      </div>
+      <h2 class="modal-title" id="payTitle">解锁提示词</h2>
+      <p class="pay-desc">一次性付费 <strong id="payPrice">¥5</strong>，解锁后永久有效。付款后点下面的按钮即可解锁并复制完整提示词。</p>
+      <div class="pay-qr-wrap">
+        <div class="pay-qr-ph" id="payQrPh">收款码<br />待放入<br /><small>assets/pay-qr.png</small></div>
+        <img id="payQr" src="assets/pay-qr.png" alt="收款码" width="180" height="180" hidden />
+        <div class="pay-tips">
+          <p>① 扫码支付 <b id="payPrice2">¥5</b>，付款备注写提示词编号 <code id="payCode">deploy-01</code></p>
+          <p>② 点下方「我已完成支付 · 立即解锁」</p>
+          <p>③ 解锁状态保存在本机浏览器，换设备或清缓存需重新解锁</p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn primary" id="payDone" type="button">我已完成支付 · 立即解锁</button>
+        <button class="btn ghost" id="payCancel" type="button">先不了</button>
       </div>
     </div>
   </dialog>

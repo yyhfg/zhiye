@@ -1,6 +1,6 @@
 # 织页 · 网页提示词库
 
-**60 条写给 AI 的网页制作提示词 · 12 大分类 · 4 类场景 · 打开即搜 · 一键复制 · 零依赖纯静态**
+**114 条写给 AI 的网页制作提示词 · 22 大分类 · 5 类场景 · 先看效果图还能互动试玩 · 一键复制 · 零依赖纯静态**
 
 [在线体验](https://OWNER.github.io/REPO/) · [投稿提示词](https://github.com/OWNER/REPO/issues/new?template=submit-prompt.yml) · [参与贡献](CONTRIBUTING.md)
 
@@ -10,11 +10,11 @@
 
 ## ✨ 这是什么
 
-「织页」是一个**纯静态的网页提示词素材站**：不需要注册、不需要后端，打开网页就能按分类浏览、搜索提示词，点一下直接复制，粘贴给 **豆包、Claude、Cursor、v0** 等能写代码的 AI，就能生成可以直接在浏览器里打开预览的 HTML。
+「织页」是一个**纯静态的网页提示词素材站**：不需要注册、不需要后端，打开网页就能按分类浏览、搜索提示词，点一下直接复制，粘贴给 **豆包、Claude、Codex、Gemini、Grok、DeepSeek** 等能写代码的 AI Agent，就能生成可以直接在浏览器里打开预览的 HTML。
 
-不是让 AI 画图、也不是让 AI 拍视频——**是让 AI 给你做网页**：按钮、页脚、导航、首页首屏、卡片、表单、弹窗、开场动画、加载过渡、滚动动效、整站风格，都给你写好了提示词。
+不是让 AI 画图、也不是让 AI 拍视频——**是让 AI 给你做网页**：按钮、页脚、导航、首页首屏、卡片、表单、弹窗、开场动画、加载过渡、滚动动效、整站风格，还有苹果系列、电商页面、个人简历、节日特效（比如抖音爆款 3D 粒子圣诞树）、PPT 系列、图标组件、前端开发、后端开发、部署到自己的域名（¥5 一次性付费的付费提示词）和桌宠代码（抖音很火的 DeepSeek 大肥鱼、豆包、ChatGPT、像素猫、柴犬桌宠），都给你写好了提示词。
 
-每条提示词都整理成了 **一段可以直接粘贴的中文指令 + 一条中文使用说明 + 适用工具 + 一张效果预览图**，先看画面再复制；把颜色、文案、品牌名换成自己的，一条提示词可以衍生出一整套网页。
+每条提示词都整理成了 **一段可以直接粘贴的中文指令 + 一条中文使用说明 + 推荐 Agent + 一张效果预览图**，先看画面再复制；点「▶ 试玩」还能直接把迷你演示页跑起来，按钮能按、卡片能悬停、圣诞树在转——看到的就是提示词生成的样子。把颜色、文案、品牌名换成自己的，一条提示词可以衍生出一整套网页。
 
 ## 🗂 内容一览
 
@@ -32,18 +32,30 @@
 | ⏳ 加载过渡 | 动效 | 5 | 骨架屏、加载指示器、顶部进度条、页面切换过渡、图片模糊渐显 |
 | 🎞️ 滚动动效 | 动效 | 5 | 渐显上浮、数字滚动计数、视差滚动、阅读进度目录、横向滚动画廊 |
 | 🎨 风格主题 | 风格 | 5 | 液态玻璃、新粗野主义、苹果极简、暗黑高级感、新中式国风 |
+| 🍎 苹果系列 | 风格 | 8 | 苹果风首屏、产品落地页整页、毛玻璃吸顶导航、胶囊按钮、横滑产品条、巨型页脚、滚动叙事、发布会开场 |
+| 🛒 电商页面 | 页面 | 5 | 商城首页、商品详情页、限时秒杀、购物车结算、支付成功 |
+| 📋 个人简历 | 页面 | 5 | 极简单页简历、开发者终端风简历、创意作品集主页、时间线简历、A4 可打印简历 |
+| 🎄 节日特效 | 动效 | 4 | 抖音爆款 3D 旋转粒子圣诞树、纯 CSS 3D 圣诞树、圣诞雪夜贺卡、跨年倒计时烟花 |
+| 📊 PPT 系列 | 页面 | 6 | 个人会议汇报、培训讲义、简历型个人介绍、教学课件、会议主持、项目总结复盘 |
+| 💠 图标组件 | 组件 | 5 | SVG 线性图标库、动态图标按钮、图标搜索面板、Web Component `<ui-icon>`、App 图标 |
+| 💻 前端开发 | 代码 | 6 | 登录表单校验、列表页搜索分页、fetch 请求封装、响应式卡片网格、可访问弹窗、深浅色主题 |
+| 🗄️ 后端开发 | 代码 | 6 | Express CRUD、MySQL 表设计、JWT 鉴权、文件上传、OpenAPI 文档、限流与缓存中间件 |
+| 🚀 部署上线 | 代码 | 4 | 部署到自己的域名（¥5 付费）、SEO 一次性落地页、Nginx + HTTPS、上线前检查清单 |
+| 🐟 桌宠代码 | 代码 | 5 | DeepSeek 大肥鱼桌宠、豆包桌宠、ChatGPT 桌宠、像素猫猫、柴犬桌宠（纯 HTML 挂件） |
 
-按类型汇总：**组件 30 条 · 页面 10 条 · 动效 15 条 · 风格 5 条**。
+按类型汇总：**组件 35 条 · 页面 26 条 · 动效 19 条 · 风格 13 条 · 代码 21 条**。
 
 ## 🧰 功能
 
-- **效果预览图**：60 条提示词每条都配一张 640×400 的预览画面，卡片上先看效果，详情弹窗里看大图
+- **效果预览图**：114 条提示词每条都配一张 640×400 的预览画面，卡片上先看效果，详情弹窗里看大图
+- **互动演示**：同一条提示词还配了一个迷你演示页 `previews/<id>.html`，点卡片上的「▶ 试玩」或弹窗里的「▶ 互动演示」就会真的跑起来——按钮有水波纹与 hover 反馈、tab/chip 能切换、复制按钮有反馈、横向画廊箭头能翻页、圣诞树在转、桌宠在飘；还能「↻ 重播」或「↗ 全屏打开」单独体验
+- **付费提示词**：`deploy-01 部署到自己的域名` 是 ¥5 一次性买断的付费提示词——卡片和弹窗里都是锁定态，点「¥5 解锁」走付款弹窗，解锁状态记在浏览器本地（`localStorage`），解锁后永久可复制；把收款码放到 `assets/pay-qr.png` 即可显示
 - **关键词搜索**：标题、提示词正文、标签、适用工具、分类名都能搜，多个关键词空格分隔
-- **筛选**：组件 / 页面 / 动效 / 风格切换，12 个分类，加「我的收藏」筛选
+- **筛选**：组件 / 页面 / 动效 / 风格 / 代码切换，22 个分类，加「我的收藏」筛选
 - **一键复制**：卡片和详情弹窗里都能直接复制整段提示词
 - **收藏**：点卡片上的 ♡ 收藏，保存在浏览器本地（localStorage）
 - **随机灵感**：没思路时随机抽一条
-- **详情弹窗**：提示词、使用说明、适用工具分块展示，支持逐块复制
+- **详情弹窗**：提示词、使用说明、推荐 Agent 分块展示，支持逐块复制
 - **深浅色主题**：默认跟随系统，可手动切换
 - **单条分享**：`index.html#p=button-01` 这样的链接可以直接打开对应提示词
 - **响应式**：手机、平板、桌面都能正常用；可加书签、可离线打开
@@ -72,16 +84,16 @@ python -m http.server 8080
 │   ├── style.css                       # 样式（深浅色主题变量）
 │   ├── app.js                          # 交互逻辑（原生 JS，无任何依赖）
 │   ├── favicon.svg                     # 站点图标
-│   ├── previews/                       # 60 张效果预览缩略图（640×400 PNG）
+│   ├── previews/                       # 114 张效果预览缩略图（640×400 PNG）
 │   ├── og-cover.png                    # 社交分享封面（1200×630）
 │   └── preview.png                     # README 预览截图
 ├── data/
 │   └── prompts.js                      # ★ 全部提示词数据，加内容只改这里
 ├── previews/
-│   └── <id>.html                       # 每条提示词对应的迷你演示页（用来截图成缩略图）
+│   └── <id>.html                       # 每条提示词对应的迷你演示页（截图成缩略图 + 弹窗里互动试玩）
 ├── scripts/
 │   ├── build-previews.mjs              # 把 scripts/previews-*.mjs 写成 previews/*.html
-│   └── previews-a/b/c.mjs              # 60 个迷你演示页的源码（按类型分组）
+│   └── previews-a..j.mjs               # 114 个迷你演示页的源码（按分类分组）
 ├── .github/
 │   └── ISSUE_TEMPLATE/
 │       └── submit-prompt.yml           # 投稿表单
@@ -90,9 +102,9 @@ python -m http.server 8080
 └── README.md
 ```
 
-## 🖼 预览图是怎么来的
+## 🖼 预览图 & 互动演示是怎么来的
 
-每条提示词在 `scripts/previews-*.mjs` 里都有一小段迷你演示页（640×400 视口），`node scripts/build-previews.mjs` 会把它们写成 `previews/<id>.html`，再用无头浏览器截图成 `assets/previews/<id>.png`：
+每条提示词在 `scripts/previews-*.mjs` 里都有一小段迷你演示页（640×400 视口，自带悬停 / 点击 / 动画），`node scripts/build-previews.mjs` 会把它们写成 `previews/<id>.html`，再用无头浏览器截图成 `assets/previews/<id>.png`：
 
 ```bash
 # 1. 改完/新增 previews-*.mjs 后，重新生成预览 HTML
@@ -101,6 +113,8 @@ node scripts/build-previews.mjs
 # 2. 用 Edge / Chrome 无头模式逐张截图（640×400）
 msedge --headless=new --window-size=640,400 --screenshot="assets/previews/button-01.png" "previews/button-01.html"
 ```
+
+`previews/<id>.html` 有两份用处：一是被截成 `assets/previews/<id>.png` 当卡片缩略图，二是被站点弹窗用 `<iframe>` 直接加载成「互动演示」（站点会按弹窗宽度等比缩放 640×400 的演示页；`build-previews.mjs` 还会往每个预览里注入一段通用互动脚本：点击水波纹、tab/chip 切换、开关切换、复制按钮反馈、横向画廊箭头翻页）。想在整屏里体验，点弹窗里的「↗ 全屏打开」即可单独打开这个演示页。
 
 不想跑截图也行：只要 `assets/previews/<id>.png` 存在，页面卡片就会显示它；缺图时卡片顶部是占位底色。
 
@@ -115,7 +129,7 @@ msedge --headless=new --window-size=640,400 --screenshot="assets/previews/button
   "cat": "button",
   "type": "component",
   "tags": ["标签1", "标签2", "标签3"],
-  "tools": ["豆包", "Claude", "Cursor", "v0"],
+  "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
   "prompt": "请用单个 HTML 文件（内联 CSS 和 JS）做一个……要求：1. ……；2. ……；3. ……输出完整代码。",
   "note": "中文使用说明：适合什么场景、怎么改（可选）"
 }
@@ -128,9 +142,11 @@ msedge --headless=new --window-size=640,400 --screenshot="assets/previews/button
 | `cat` | 是 | 分类 id（见 `categories`） |
 | `type` | 是 | `component` 组件 / `page` 页面 / `motion` 动效 / `style` 风格 |
 | `tags` | 否 | 标签数组，点标签可直接按标签搜索 |
-| `tools` | 否 | 适用工具名称数组，如 `["豆包", "Claude", "Cursor", "v0"]` |
+| `tools` | 否 | 推荐 Agent 名称数组，如 `["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"]` |
 | `prompt` | 是 | 提示词正文（中文，一段可以直接粘贴给 AI 的完整指令） |
 | `note` | 否 | 中文使用说明 |
+| `price` | 否 | 付费提示词价格（元，一次性买断）。写上 `price: 5` 后卡片和弹窗都会变成锁定态，付款弹窗里解锁 |
+| `teaser` | 否 | 付费提示词锁定后显示的预览说明（不写则用 `note`） |
 
 新增分类：在 `categories` 里加一项 `{ "id": "xxx", "name": "分类名", "type": "component", "icon": "🎯", "desc": "一句话说明" }`，页面会自动生成分类按钮和计数。
 
@@ -146,7 +162,7 @@ msedge --headless=new --window-size=640,400 --screenshot="assets/previews/button
 
 ## English
 
-**ZhiYe (织页) — Web Prompt Library** — a zero-dependency static gallery of 60 curated prompts for building websites with AI (buttons, footers, navbars, heroes, cards, forms, modals, splash screens, loaders, scroll effects and page styles). Search, filters, favorites, copy-to-clipboard, dark mode and shareable deep links. Plain HTML / CSS / JavaScript, hosted on GitHub Pages.
+**ZhiYe (织页) — Web Prompt Library** — a zero-dependency static gallery of 114 curated prompts for building websites with AI (buttons, footers, navbars, heroes, cards, forms, modals, splash screens, loaders, scroll effects, page styles, Apple-style sections, e-commerce pages, resumes, holiday effects like a 3D particle Christmas tree, PPT decks, icon components, front-end & back-end code, domain deployment and desktop-pet widgets such as the DeepSeek chubby fish, Doubao, ChatGPT, pixel cat and Shiba). Every prompt ships with a preview image plus a live, interactive mini demo you can hover and click; one premium prompt (deploy to your own domain) is unlocked with a one-off ¥5 purchase. Search, filters, favorites, copy-to-clipboard, dark mode and shareable deep links. Plain HTML / CSS / JavaScript, hosted on GitHub Pages.
 
 - Live demo: <https://OWNER.github.io/REPO/>
 - Data lives in [`data/prompts.js`](data/prompts.js) — add an entry to contribute.

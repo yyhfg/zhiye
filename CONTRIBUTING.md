@@ -22,7 +22,7 @@
 - **能直接跑**：建议提示词里明确「用单个 HTML 文件（内联 CSS 和 JS），输出完整代码」，最好再加一句「支持 prefers-reduced-motion」之类的细节
 - **写清说明**：`note` 里写一句适合什么场景、可以怎么改（比如换颜色、换文案）
 - **标注分类**：`cat` 必须是 `categories` 里已有的 id；新分类请在 PR 里说明
-- **配一张预览图（加分项）**：在 `scripts/previews-a/b/c.mjs` 里加一段 640×400 的迷你演示页，运行 `node scripts/build-previews.mjs` 生成 `previews/<id>.html`，再截图到 `assets/previews/<id>.png`
+- **配一张预览图（加分项）**：在 `scripts/previews-a..j.mjs`（按分类分组）里加一段 640×400 的迷你演示页，运行 `node scripts/build-previews.mjs` 生成 `previews/<id>.html`，再截图到 `assets/previews/<id>.png`。这段迷你演示页同时会被站点弹窗当作「互动演示」直接加载，所以尽量给按钮、卡片、链接加上 hover / active 反馈，有动画的记得开个循环
 - 检查 `id` 不重复
 
 ## 发现问题

@@ -520,6 +520,31 @@ html[data-theme="dark"] .type-tab.active em { background: rgba(0, 0, 0, .18); }
   transition: transform .45s cubic-bezier(.2, .8, .3, 1);
 }
 .card:hover .card-thumb img { transform: scale(1.04); }
+/* 缩略图右下角的「试玩」入口：点它打开可交互的现场演示 */
+.thumb-play {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(12, 10, 19, .66);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color .18s ease, transform .18s ease;
+}
+.thumb-play:hover { background: var(--accent); transform: translateY(-1px); }
+.thumb-play:active { transform: scale(.95); }
 .card-body {
   display: flex;
   flex-direction: column;
@@ -569,8 +594,73 @@ html[data-theme="dark"] .type-tab.active em { background: rgba(0, 0, 0, .18); }
   background: rgba(245, 158, 11, .16);
   color: #a85a06;
 }
+.badge.type-code {
+  background: rgba(14, 165, 233, .13);
+  color: #0369a1;
+}
 html[data-theme="dark"] .badge.type-page { background: rgba(52, 211, 153, .14); color: #6ee7b7; }
 html[data-theme="dark"] .badge.type-style { background: rgba(251, 191, 36, .15); color: #fcd34d; }
+html[data-theme="dark"] .badge.type-code { background: rgba(56, 189, 248, .16); color: #7dd3fc; }
+
+/* 付费提示词标记 */
+.badge.price {
+  background: linear-gradient(120deg, rgba(245, 158, 11, .2), rgba(224, 66, 143, .18));
+  color: #b45309;
+  font-weight: 600;
+}
+.badge.price.ok { background: rgba(16, 185, 129, .15); color: #047857; }
+html[data-theme="dark"] .badge.price { color: #fcd34d; }
+html[data-theme="dark"] .badge.price.ok { color: #6ee7b7; }
+.copy-btn.pay-btn {
+  background: linear-gradient(120deg, #f59e0b, #e0428f);
+  border-color: transparent;
+  color: #fff;
+}
+.copy-btn.pay-btn:hover { filter: brightness(1.06); }
+.prompt-clip.locked .card-prompt { color: var(--text-2); }
+.m-pay-wall {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px dashed rgba(245, 158, 11, .55);
+  background: rgba(245, 158, 11, .07);
+}
+.m-pay-wall[hidden] { display: none; }
+.m-pay-wall p { margin: 6px 0 0; font-size: 13px; color: var(--text-2); line-height: 1.6; }
+.m-pre.locked { color: var(--text-2); }
+.pay-modal .modal-box { max-width: 560px; }
+.pay-desc { margin: 12px 0 0; font-size: 13.5px; color: var(--text-2); line-height: 1.7; }
+.pay-desc strong { color: var(--text); font-size: 16px; }
+.pay-qr-wrap { display: flex; gap: 18px; align-items: center; margin: 16px 0 4px; flex-wrap: wrap; }
+.pay-qr-ph {
+  width: 180px;
+  height: 180px;
+  flex: none;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 12.5px;
+  color: var(--text-3);
+  text-align: center;
+  line-height: 1.6;
+  background: var(--surface-2);
+}
+.pay-qr-ph[hidden] { display: none; }
+#payQr { border-radius: 14px; display: block; }
+#payQr[hidden] { display: none; }
+.pay-tips { flex: 1; min-width: 220px; }
+.pay-tips p { margin: 0 0 8px; font-size: 13px; color: var(--text-2); line-height: 1.65; }
+.pay-tips b { color: var(--text); }
+.pay-tips code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: var(--surface-2); padding: 1px 6px; border-radius: 5px; }
 
 .card-title {
   margin: 0 0 8px;
@@ -814,8 +904,43 @@ html[data-theme="dark"] .badge.type-style { background: rgba(251, 191, 36, .15);
   letter-spacing: .01em;
 }
 .modal-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.m-preview {
+.m-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
   margin: 14px auto 0;
+  width: 100%;
+  max-width: 560px;
+}
+.pv-tabs {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.pv-tab {
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color .18s, color .18s;
+}
+.pv-tab:hover { color: var(--text); }
+.pv-tab.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+.pv-hint { font-size: 11.5px; color: var(--text-3); }
+.pv-right { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.m-preview {
+  position: relative;
+  margin: 10px auto 0;
   width: 100%;
   max-width: 560px;
   aspect-ratio: 16 / 10;
@@ -826,6 +951,35 @@ html[data-theme="dark"] .badge.type-style { background: rgba(251, 191, 36, .15);
   box-shadow: var(--shadow-sm);
 }
 .m-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.m-preview img[hidden] { display: none; }
+/* 互动演示：iframe 固定 640×400 设计稿，按弹窗宽度等比缩放 */
+.m-demo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 640px;
+  height: 400px;
+  border: 0;
+  display: block;
+  background: #fff;
+  transform-origin: top left;
+}
+.m-demo[hidden] { display: none; }
+.m-demo-reload {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease;
+}
+.m-demo-reload:hover { border-color: var(--accent); color: var(--text); }
+.m-demo-reload[hidden] { display: none; }
+.m-demo-open { text-decoration: none; }
 
 .m-sec { margin-top: 18px; }
 .m-sec-head {

@@ -22,6 +22,7 @@
   const PAGE = 24;
   const FAV_KEY = 'zhiye:favs';
   const THEME_KEY = 'zhiye:theme';
+  const PAID_KEY = 'zhiye:paid';
 
   /* DOM 引用 */
   const grid = $('#grid');
@@ -37,10 +38,12 @@
     cat: 'all',
     favOnly: false,
     limit: PAGE,
-    favs: new Set(loadFavs())
+    favs: new Set(loadFavs()),
+    paid: new Set(loadPaid())
   };
 
   let modalPrompt = null;
+  let payPrompt = null;
   let toastTimer = 0;
   let searchTimer = 0;
 
@@ -55,6 +58,24 @@
   }
   function saveFavs() {
     try { localStorage.setItem(FAV_KEY, JSON.stringify([...state.favs])); } catch (e) { /* 忽略隐私模式报错 */ }
+  }
+
+  /* 付费提示词：一次性买断（¥5），解锁状态记在 localStorage */
+  function loadPaid() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(PAID_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function savePaid() {
+    try { localStorage.setItem(PAID_KEY, JSON.stringify([...state.paid])); } catch (e) { /* 忽略 */ }
+  }
+  const isPaid = (p) => Number(p.price) > 0;
+  const isLocked = (p) => isPaid(p) && !state.paid.has(p.id);
+  function lockedText(p) {
+    return '🔒 已锁定 · 付费提示词（¥' + p.price + ' 一次性解锁，永久有效）\n\n'
+      + (p.teaser || p.note || '解锁后可查看完整提示词。')
+      + '\n\n—— 解锁后这里会显示完整的、可直接复制给 AI 的提示词。';
   }
 
   /* 复制用文本：每条提示词本身就是完整一段话 */
@@ -162,29 +183,82 @@
     return 'assets/previews/' + encodeURIComponent(id) + '.png';
   }
 
+  /* 互动演示：previews/<id>.html 是一个 640×400 的迷你演示页，放进 iframe 里按比例缩放 */
+  function demoSrc(id) {
+    return 'previews/' + encodeURIComponent(id) + '.html';
+  }
+  let modalView = 'live';
+
+  function setPreviewView(id, view) {
+    modalView = view === 'img' ? 'img' : 'live';
+    $$('.pv-tab').forEach((b) => {
+      const on = b.dataset.view === modalView;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    const img = $('#mPreview'), demo = $('#mDemo'), reload = $('#mDemoReload'), hint = $('#pvHint'), open = $('#mDemoOpen');
+    if (!img || !demo) return;
+    if (modalView === 'live') {
+      /* 先显示 iframe 再设 src：隐藏状态下加载会拿到 0×0 视口，canvas 演示就画不出来 */
+      demo.hidden = false;
+      img.hidden = true;
+      if (reload) reload.hidden = false;
+      if (open) { open.href = demoSrc(id); open.hidden = false; }
+      if (demo.dataset.id !== id) {
+        demo.src = demoSrc(id);
+        demo.dataset.id = id;
+      }
+      if (hint) hint.textContent = '在演示里悬停、点击，试试真实交互';
+      requestAnimationFrame(fitDemo);
+    } else {
+      demo.hidden = true;
+      img.hidden = false;
+      if (reload) reload.hidden = true;
+      if (open) open.hidden = true;
+      demo.removeAttribute('src');
+      demo.dataset.id = '';
+      if (hint) hint.textContent = '静态效果图 · 点「互动演示」可上手试玩';
+    }
+  }
+
+  function fitDemo() {
+    const box = $('#mPreviewBox'), demo = $('#mDemo');
+    if (!box || !demo || demo.hidden) return;
+    const w = box.clientWidth;
+    if (!w) return;
+    demo.style.transform = 'scale(' + (w / 640) + ')';
+  }
+
   function cardHTML(p) {
     const c = CAT_MAP.get(p.cat) || { name: p.cat, icon: '✦' };
     const faved = state.favs.has(p.id);
     const tags = (p.tags || []).slice(0, 4)
       .map((t) => `<span class="tag" data-tag="${esc(t)}" title="按这个标签搜索">#${esc(t)}</span>`).join('');
     const tools = p.tools || [];
-    const toolsShort = tools.length ? '适合：' + tools.slice(0, 3).join(' · ') + (tools.length > 3 ? ' 等' : '') : '';
+    const toolsShort = tools.length ? '推荐：' + tools.slice(0, 3).join(' · ') + (tools.length > 3 ? ' 等' : '') : '';
+    const locked = isLocked(p);
+    const priceBadge = isPaid(p)
+      ? `<span class="badge price${locked ? '' : ' ok'}">${locked ? '💎 ¥' + esc(p.price) + ' 付费' : '✓ 已解锁'}</span>`
+      : '';
     return `
 <article class="card" data-id="${esc(p.id)}" data-type="${esc(p.type)}" tabindex="0">
-  <div class="card-thumb"><img src="${previewSrc(p.id)}" alt="${esc(p.title)} · 效果预览" decoding="async" width="640" height="400" /></div>
+  <div class="card-thumb"><img src="${previewSrc(p.id)}" alt="${esc(p.title)} · 效果预览" decoding="async" width="640" height="400" /><button class="thumb-play" type="button" data-act="demo" title="打开互动演示" aria-label="打开互动演示">▶ 试玩</button></div>
   <div class="card-body">
     <div class="card-top">
       <span class="badge">${c.icon} ${esc(c.name)}</span>
       ${typeBadge(p)}
+      ${priceBadge}
     </div>
     <h3 class="card-title">${esc(p.title)}</h3>
-    <div class="prompt-clip"><p class="card-prompt">${esc(p.prompt)}</p></div>
+    ${locked
+      ? `<div class="prompt-clip locked"><p class="card-prompt">🔒 付费提示词 · ¥${esc(p.price)} 一次性解锁：${esc(p.teaser || '解锁后可查看完整提示词')}</p></div>`
+      : `<div class="prompt-clip"><p class="card-prompt">${esc(p.prompt)}</p></div>`}
     <div class="card-tags">${tags}</div>
     <div class="card-foot">
       <span class="models" title="${esc(tools.join(' / '))}">${esc(toolsShort)}</span>
       <div class="actions">
         <button class="icon-btn fav-btn${faved ? ' on' : ''}" type="button" data-act="fav" aria-label="${faved ? '取消收藏' : '收藏'}" aria-pressed="${faved ? 'true' : 'false'}" title="${faved ? '取消收藏' : '收藏'}">${faved ? '♥' : '♡'}</button>
-        <button class="copy-btn" type="button" data-act="copy" title="复制完整提示词">复制</button>
+        <button class="copy-btn${locked ? ' pay-btn' : ''}" type="button" data-act="copy" title="${locked ? '付费解锁后复制' : '复制完整提示词'}">${locked ? '¥' + esc(p.price) + ' 解锁' : '复制'}</button>
       </div>
     </div>
   </div>
@@ -285,19 +359,24 @@
     b.textContent = on ? '♥ 已收藏' : '♡ 收藏';
   }
 
-  function openModal(id, pushHash = true) {
+  function openModal(id, pushHash = true, view = 'live') {
     const p = PROMPTS.find((x) => x.id === id);
     if (!p) return;
     modalPrompt = p;
 
     const c = CAT_MAP.get(p.cat) || { name: p.cat, icon: '✦' };
     const t = TYPE_MAP.get(p.type) || { name: p.type, icon: '' };
+    const locked = isLocked(p);
     $('#mBadges').innerHTML =
       `<span class="badge">${c.icon} ${esc(c.name)}</span>` +
-      `<span class="badge type-${esc(p.type)}">${t.icon} ${esc(t.name)}${t.id && t.id !== 'all' ? '类' : ''}</span>`;
+      `<span class="badge type-${esc(p.type)}">${t.icon} ${esc(t.name)}${t.id && t.id !== 'all' ? '类' : ''}</span>` +
+      (isPaid(p) ? `<span class="badge price${locked ? '' : ' ok'}">${locked ? '💎 ¥' + esc(p.price) + ' 付费 · 一次性解锁' : '✓ 已解锁'}</span>` : '');
     $('#mTitle').textContent = p.title;
     $('#mTags').innerHTML = (p.tags || []).map((x) => `<span class="tag">#${esc(x)}</span>`).join('');
-    $('#mPrompt').textContent = p.prompt;
+    $('#mPrompt').textContent = locked ? lockedText(p) : p.prompt;
+    $('#mPrompt').classList.toggle('locked', locked);
+    $('#mPayWall').hidden = !locked;
+    if (locked) $('#mPayPrice').textContent = p.price;
     const pv = $('#mPreview');
     pv.src = previewSrc(p.id);
     pv.alt = p.title + ' · 效果预览';
@@ -309,13 +388,15 @@
 
     const copyAll = $('#mCopyAll');
     copyAll.classList.remove('copied');
-    copyAll.textContent = '复制提示词';
+    copyAll.textContent = locked ? '¥' + p.price + ' 解锁并复制' : '复制提示词';
 
     updateModalFav();
     if (!modal.open) modal.showModal();
     document.body.classList.add('modal-open');
     const box = modal.querySelector('.modal-box');
     if (box) box.scrollTop = 0;
+    setPreviewView(p.id, view);
+    requestAnimationFrame(fitDemo);
     if (pushHash) setHash(p.id);
   }
 
@@ -342,7 +423,11 @@
     if (actEl) {
       const p = PROMPTS.find((x) => x.id === card.dataset.id);
       if (!p) return;
-      if (actEl.dataset.act === 'copy') doCopy(fullPrompt(p), actEl, '已复制提示词，去粘贴给 AI 吧');
+      if (actEl.dataset.act === 'demo') openModal(p.id, true, 'live');
+      else if (actEl.dataset.act === 'copy') {
+        if (isLocked(p)) openPay(p);
+        else doCopy(fullPrompt(p), actEl, '已复制提示词，去粘贴给 AI 吧');
+      }
       else if (actEl.dataset.act === 'fav') toggleFav(p.id);
       return;
     }
@@ -440,12 +525,29 @@
   modal.addEventListener('close', () => {
     document.body.classList.remove('modal-open');
     modalPrompt = null;
+    const demo = $('#mDemo');
+    if (demo) { demo.removeAttribute('src'); demo.dataset.id = ''; }
     if (location.hash.startsWith('#p=')) clearHash();
   });
+
+  /* 互动演示：切换 效果图 / 互动演示、重播、跟随弹窗宽度缩放 */
+  $$('.pv-tab').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (modalPrompt) setPreviewView(modalPrompt.id, b.dataset.view);
+    });
+  });
+  $('#mDemoReload').addEventListener('click', () => {
+    const demo = $('#mDemo');
+    if (!demo || demo.hidden || !modalPrompt) return;
+    demo.src = demoSrc(modalPrompt.id) + '?t=' + Date.now();
+  });
+  if (window.ResizeObserver) new ResizeObserver(fitDemo).observe($('#mPreviewBox'));
+  window.addEventListener('resize', fitDemo);
 
   $$('#modal [data-copy]').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (!modalPrompt) return;
+      if (isLocked(modalPrompt)) { openPay(modalPrompt); return; }
       const val = modalPrompt[btn.dataset.copy];
       if (val) doCopy(val, btn, '已复制');
     });
@@ -453,8 +555,42 @@
 
   $('#mCopyAll').addEventListener('click', () => {
     if (!modalPrompt) return;
+    if (isLocked(modalPrompt)) { openPay(modalPrompt); return; }
     doCopy(fullPrompt(modalPrompt), $('#mCopyAll'), '已复制提示词，去粘贴给 AI 吧');
   });
+
+  /* ---------- 付费解锁 ---------- */
+  const payModal = $('#payModal');
+  function openPay(p) {
+    if (!p) return;
+    payPrompt = p;
+    $('#payTitle').textContent = '解锁：' + p.title;
+    $('#payPrice').textContent = '¥' + p.price;
+    $('#payPrice2').textContent = '¥' + p.price;
+    $('#payCode').textContent = p.id;
+    if (!payModal.open) payModal.showModal();
+  }
+  function closePay() { if (payModal.open) payModal.close(); }
+  function unlockPay(p) {
+    if (!p) return;
+    state.paid.add(p.id);
+    savePaid();
+    closePay();
+    toast('已解锁，感谢支持 🎉');
+    render(false);
+    if (modalPrompt && modalPrompt.id === p.id) openModal(p.id, false, modalView);
+  }
+  $('#mPayBtn').addEventListener('click', () => { if (modalPrompt) openPay(modalPrompt); });
+  $('#payClose').addEventListener('click', closePay);
+  $('#payCancel').addEventListener('click', closePay);
+  $('#payDone').addEventListener('click', () => unlockPay(payPrompt));
+  payModal.addEventListener('click', (e) => { if (e.target === payModal) closePay(); });
+  const payQr = $('#payQr'), payQrPh = $('#payQrPh');
+  if (payQr) {
+    payQr.addEventListener('load', () => { payQr.hidden = false; if (payQrPh) payQrPh.hidden = true; });
+    payQr.addEventListener('error', () => { payQr.hidden = true; if (payQrPh) payQrPh.hidden = false; });
+    if (payQr.complete && payQr.naturalWidth > 0) { payQr.hidden = false; if (payQrPh) payQrPh.hidden = true; }
+  }
 
   $('#mFav').addEventListener('click', () => {
     if (modalPrompt) toggleFav(modalPrompt.id);

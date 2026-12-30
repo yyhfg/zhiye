@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+
+/* —— 互动反馈（通用）—— */
+a,button,[role="button"]{cursor:pointer}
+[class*="btn"],[class*="button"],[class*="pill"],[class*="cta"],[class*="link"],[class*="chip"],[class*="tab"],[class*="tag"],[class*="card"],[class*="opt"],[class*="go"],[class*="buy"],[class*="add"]{cursor:pointer;transition:filter .16s ease,box-shadow .16s ease}
+[class*="btn"]:hover,[class*="button"]:hover,[class*="pill"]:hover,[class*="cta"]:hover,[class*="link"]:hover{filter:brightness(1.09)}
+[class*="card"]:hover,[class*="opt"]:hover,[class*="go"]:hover,[class*="buy"]:hover,[class*="add"]:hover{filter:brightness(1.04)}
+[class*="btn"]:active,[class*="button"]:active,[class*="pill"]:active,[class*="go"]:active,[class*="buy"]:active,[class*="add"]:active{filter:brightness(.93)}
+
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;background:#0f1a17;display:flex;align-items:center;justify-content:center;font-family:"Microsoft YaHei","PingFang SC",sans-serif;position:relative}
+.slide{width:612px;height:344px;background:#fbfaf6;border-radius:8px;overflow:hidden;display:flex;box-shadow:0 18px 40px rgba(0,0,0,.5);position:relative}
+.band{width:92px;background:linear-gradient(170deg,#0f766e,#134e4a);color:#e6fffa;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:16px 0;flex:none}
+.band small{font-size:8.5px;letter-spacing:.2em;opacity:.8}
+.band b{font-size:24px;writing-mode:vertical-rl;letter-spacing:.14em;font-weight:700}
+.band i{font-style:normal;font-size:8px;font-family:Consolas,monospace;opacity:.75}
+.main{flex:1;padding:20px 26px 16px;display:flex;flex-direction:column}
+.kick{font-size:9px;letter-spacing:.14em;color:#0f766e;font-weight:700;font-family:Consolas,monospace}
+h1{margin:4px 0 12px;font-size:24px;color:#0f1a17}
+.item{display:flex;gap:10px;margin-bottom:9px;align-items:flex-start}
+.item b{width:22px;height:22px;border-radius:50%;background:#0f766e;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;flex:none;font-family:Consolas,monospace}
+.item div strong{display:block;font-size:11.5px;color:#0f1a17;margin-bottom:1px}
+.item div span{font-size:9px;color:#5b6b66;line-height:1.5}
+.ex{margin-top:auto;background:#ecfdf5;border:1px dashed #6ee7b7;border-radius:8px;padding:8px 10px;font-size:9px;color:#065f46;display:flex;justify-content:space-between;align-items:center}
+.ex b{font-size:9px;background:#0f766e;color:#fff;border-radius:99px;padding:3px 9px}
+.num{position:absolute;right:16px;bottom:10px;font-size:9px;color:#9fb3ae;font-family:Consolas,monospace}
+</style>
+<div class="w">
+ <div class="slide">
+  <div class="band"><small>讲义</small><b>第三讲</b><i>HANDOUT</i></div>
+  <div class="main">
+   <span class="kick">TRAINING · 用户增长 · 60 MIN</span>
+   <h1>用户增长的 3 个杠杆</h1>
+   <div class="item"><b>1</b><div><strong>获客：把渠道做窄，而不是做多</strong><span>只留 ROI 最高的 2 个渠道，集中预算打透。</span></div></div>
+   <div class="item"><b>2</b><div><strong>激活：找到用户的『啊哈时刻』</strong><span>案例：新用户 7 天内完成 3 次核心动作，留存翻倍。</span></div></div>
+   <div class="item"><b>3</b><div><strong>留存：用触达节奏代替活动轰炸</strong><span>把推送分成 3 个场景，打开率从 4% 提到 11%。</span></div></div>
+   <div class="ex"><span>✏ 课堂练习：为你自己的产品画一张增长漏斗，标出流失最大的一层。</span><b>5 分钟</b></div>
+   <span class="num">05 / 10</span>
+  </div>
+ </div>
+</div>
+
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var rp = document.createElement('span');
+    rp.style.cssText = 'position:fixed;left:' + e.clientX + 'px;top:' + e.clientY + 'px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:rgba(109,59,245,.32);pointer-events:none;z-index:2147483647;transition:transform .45s ease-out,opacity .45s ease-out';
+    document.body.appendChild(rp);
+    requestAnimationFrame(function(){ rp.style.transform = 'scale(7)'; rp.style.opacity = '0'; });
+    setTimeout(function(){ rp.remove(); }, 480);
+
+    /* tab / chip 切换 */
+    var tab = t.closest('[role="tab"], .tab, .chip, .seg, [class*="tab-"]');
+    if (tab && tab.parentNode) {
+      var stateCls = null;
+      tab.classList.forEach(function(k){ if (/^(active|on|sel|selected|cur|current)$/.test(k)) stateCls = k; });
+      if (!stateCls) return;
+      Array.prototype.forEach.call(tab.parentNode.children, function(c){
+        if (c !== tab && c.classList) c.classList.remove(stateCls);
+      });
+      tab.classList.add(stateCls);
+    }
+
+    /* 开关 / 复选 */
+    var sw = t.closest('[role="switch"], [class*="switch"], [class*="toggle"]');
+    if (sw && !t.closest('button, [class*="btn"]')) sw.classList.toggle('on');
+
+    /* 复制按钮反馈 */
+    var btn = t.closest('button, [class*="btn"], [class*="button"], [class*="copy"]');
+    if (btn && !btn.dataset.ziBusy) {
+      var txt = (btn.textContent || '').trim();
+      if (txt && (txt.indexOf('复制') > -1 || /^copy/i.test(txt))) {
+        btn.dataset.ziBusy = '1';
+        var old = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        setTimeout(function(){ btn.textContent = old; delete btn.dataset.ziBusy; }, 1200);
+      }
+    }
+
+    /* 横向画廊箭头 */
+    var ar = t.closest('[class*="arrow"], [class*="prev"], [class*="next"]');
+    if (ar) {
+      var host = ar.parentNode;
+      for (var d = 0; d < 3 && host; d++) {
+        var track = host.querySelector && host.querySelector('[class*="strip"], [class*="track"], [class*="rail"], [class*="scroll"]');
+        if (track && track.scrollBy) {
+          var back = /prev|left|‹|←/.test(ar.className + ' ' + (ar.textContent || ''));
+          track.scrollBy({ left: (back ? -1 : 1) * 180, behavior: 'smooth' });
+          break;
+        }
+        host = host.parentNode;
+      }
+    }
+  }, true);
+})();
+</script>
+
+</body>
+</html>

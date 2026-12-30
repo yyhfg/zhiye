@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+
+/* —— 互动反馈（通用）—— */
+a,button,[role="button"]{cursor:pointer}
+[class*="btn"],[class*="button"],[class*="pill"],[class*="cta"],[class*="link"],[class*="chip"],[class*="tab"],[class*="tag"],[class*="card"],[class*="opt"],[class*="go"],[class*="buy"],[class*="add"]{cursor:pointer;transition:filter .16s ease,box-shadow .16s ease}
+[class*="btn"]:hover,[class*="button"]:hover,[class*="pill"]:hover,[class*="cta"]:hover,[class*="link"]:hover{filter:brightness(1.09)}
+[class*="card"]:hover,[class*="opt"]:hover,[class*="go"]:hover,[class*="buy"]:hover,[class*="add"]:hover{filter:brightness(1.04)}
+[class*="btn"]:active,[class*="button"]:active,[class*="pill"]:active,[class*="go"]:active,[class*="buy"]:active,[class*="add"]:active{filter:brightness(.93)}
+
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;background:#fbf7f2;font-family:"Microsoft YaHei",sans-serif;color:#2b1d12;display:flex;overflow:hidden}
+.side{width:166px;background:#fff;border-right:1px solid #f0e6da;padding:24px 16px;flex:none}
+.ava{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ff6b35,#ffb37a);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-bottom:8px}
+.side b{font-size:13px;display:block}
+.side small{font-size:9px;color:#9a8775;display:block;margin:2px 0 12px}
+.side .btn{display:block;text-align:center;font-size:9.5px;font-weight:600;border-radius:99px;padding:6px 0;margin-bottom:6px}
+.side .b1{background:#ff6b35;color:#fff}
+.side .b2{border:1px solid #ff6b35;color:#ff6b35}
+.main{flex:1;position:relative;padding:16px 16px 0;overflow:hidden}
+.tl{position:absolute;left:50%;top:16px;bottom:-20px;width:2px;background:#f1dfcc}
+.tl i{position:absolute;left:0;top:0;width:100%;height:70%;background:#ff6b35;border-radius:2px}
+.item{position:relative;background:#fff;border-radius:12px;padding:8px 11px;margin-bottom:9px;box-shadow:0 4px 12px -6px rgba(120,70,20,.25);width:44%}
+.item:nth-child(even){margin-right:auto;text-align:right}
+.item:nth-child(odd){margin-left:auto}
+.item:before{content:"";position:absolute;top:12px;width:9px;height:9px;border-radius:50%;background:#ff6b35;box-shadow:0 0 0 3px #ffe1d0}
+.item:nth-child(even):before{right:-25px}
+.item:nth-child(odd):before{left:-25px}
+.item b{font-size:9.5px;color:#ff6b35;font-family:Consolas,monospace;display:block}
+.item strong{font-size:10.5px;display:block;margin:1px 0}
+.item p{margin:0;font-size:8.5px;color:#7a6857;line-height:1.5}
+</style>
+<div class="w">
+ <div class="side">
+  <div class="ava">陈</div>
+  <b>陈一鸣</b><small>运营总监 · 8 年经验</small>
+  <span class="btn b1">下载简历</span><span class="btn b2">联系我</span>
+ </div>
+ <div class="main">
+  <div class="tl"><i></i></div>
+  <div class="item"><b>2016</b><strong>入读 青禾大学</strong><p>市场营销专业，学生会外联部长</p></div>
+  <div class="item"><b>2019</b><strong>实习 · 云帆网络</strong><p>参与首个 10 万用户活动策划</p></div>
+  <div class="item"><b>2020</b><strong>毕业 · 入职星河</strong><p>从管培生做起，负责社群增长</p></div>
+  <div class="item"><b>2023</b><strong>晋升 · 运营总监</strong><p>带 12 人团队，年 GMV 破 3000 万</p></div>
+  <div class="item"><b>2026</b><strong>现在</strong><p>寻找下一个增长曲线</p></div>
+ </div>
+</div>
+
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var rp = document.createElement('span');
+    rp.style.cssText = 'position:fixed;left:' + e.clientX + 'px;top:' + e.clientY + 'px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:rgba(109,59,245,.32);pointer-events:none;z-index:2147483647;transition:transform .45s ease-out,opacity .45s ease-out';
+    document.body.appendChild(rp);
+    requestAnimationFrame(function(){ rp.style.transform = 'scale(7)'; rp.style.opacity = '0'; });
+    setTimeout(function(){ rp.remove(); }, 480);
+
+    /* tab / chip 切换 */
+    var tab = t.closest('[role="tab"], .tab, .chip, .seg, [class*="tab-"]');
+    if (tab && tab.parentNode) {
+      var stateCls = null;
+      tab.classList.forEach(function(k){ if (/^(active|on|sel|selected|cur|current)$/.test(k)) stateCls = k; });
+      if (!stateCls) return;
+      Array.prototype.forEach.call(tab.parentNode.children, function(c){
+        if (c !== tab && c.classList) c.classList.remove(stateCls);
+      });
+      tab.classList.add(stateCls);
+    }
+
+    /* 开关 / 复选 */
+    var sw = t.closest('[role="switch"], [class*="switch"], [class*="toggle"]');
+    if (sw && !t.closest('button, [class*="btn"]')) sw.classList.toggle('on');
+
+    /* 复制按钮反馈 */
+    var btn = t.closest('button, [class*="btn"], [class*="button"], [class*="copy"]');
+    if (btn && !btn.dataset.ziBusy) {
+      var txt = (btn.textContent || '').trim();
+      if (txt && (txt.indexOf('复制') > -1 || /^copy/i.test(txt))) {
+        btn.dataset.ziBusy = '1';
+        var old = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        setTimeout(function(){ btn.textContent = old; delete btn.dataset.ziBusy; }, 1200);
+      }
+    }
+
+    /* 横向画廊箭头 */
+    var ar = t.closest('[class*="arrow"], [class*="prev"], [class*="next"]');
+    if (ar) {
+      var host = ar.parentNode;
+      for (var d = 0; d < 3 && host; d++) {
+        var track = host.querySelector && host.querySelector('[class*="strip"], [class*="track"], [class*="rail"], [class*="scroll"]');
+        if (track && track.scrollBy) {
+          var back = /prev|left|‹|←/.test(ar.className + ' ' + (ar.textContent || ''));
+          track.scrollBy({ left: (back ? -1 : 1) * 180, behavior: 'smooth' });
+          break;
+        }
+        host = host.parentNode;
+      }
+    }
+  }, true);
+})();
+</script>
+
+</body>
+</html>
