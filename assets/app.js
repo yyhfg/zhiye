@@ -158,13 +158,15 @@
     return `<span class="badge type-${esc(p.type)}">${t.icon} ${esc(t.name)}</span>`;
   }
 
+  /* 加 ?v=版本号，避免浏览器拿旧缓存（尤其是改过倒计时/演示的预览） */
+  const ASSET_V = encodeURIComponent(DATA.version || '1');
   function previewSrc(id) {
-    return 'assets/previews/' + encodeURIComponent(id) + '.png';
+    return 'assets/previews/' + encodeURIComponent(id) + '.png?v=' + ASSET_V;
   }
 
   /* 互动演示：previews/<id>.html 是一个 640×400 的迷你演示页，放进 iframe 里按比例缩放 */
   function demoSrc(id) {
-    return 'previews/' + encodeURIComponent(id) + '.html';
+    return 'previews/' + encodeURIComponent(id) + '.html?v=' + ASSET_V;
   }
   let modalView = 'live';
 

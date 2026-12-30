@@ -138,7 +138,7 @@ const COPY_SCRIPT = `<script>
 
 function relCard(p) {
   return `<a class="rel-card" href="${p.id}.html">
-  <img src="../assets/previews/${p.id}.png" alt="${esc(p.title)} · 效果预览" loading="lazy" width="640" height="400">
+  <img src="../assets/previews/${p.id}.png?v=${VERSION}" alt="${esc(p.title)} · 效果预览" loading="lazy" width="640" height="400">
   <div class="rb"><h3>${esc(p.title)}</h3><p>${esc(clip(p.prompt, 44))}</p></div>
 </a>`;
 }
@@ -183,8 +183,8 @@ function promptPage(p) {
   </header>
 
   <section class="demo-sec" aria-label="互动演示">
-    <div class="demo-bar"><strong>▶ 互动演示</strong><span>就在下面直接上手：悬停、点击、按 Tab 键都能试</span><a class="open" href="../previews/${p.id}.html" target="_blank" rel="noopener">↗ 全屏打开</a></div>
-    <div class="demo-box" id="demoBox"><iframe id="demoFrame" src="../previews/${p.id}.html" title="${esc(p.title)} · 互动演示" loading="lazy" sandbox="allow-scripts"></iframe></div>
+    <div class="demo-bar"><strong>▶ 互动演示</strong><span>就在下面直接上手：悬停、点击、按 Tab 键都能试</span><a class="open" href="../previews/${p.id}.html?v=${VERSION}" target="_blank" rel="noopener">↗ 全屏打开</a></div>
+    <div class="demo-box" id="demoBox"><iframe id="demoFrame" src="../previews/${p.id}.html?v=${VERSION}" title="${esc(p.title)} · 互动演示" loading="lazy" sandbox="allow-scripts"></iframe></div>
   </section>
 
   <section class="sec">
@@ -219,7 +219,7 @@ ${footer('../')}
 function promptCard(p) {
   const t = typeOf(p);
   return `<a class="pcard" href="../p/${p.id}.html">
-  <div class="thumb"><img src="../assets/previews/${p.id}.png" alt="${esc(p.title)} · 效果预览" loading="lazy" width="640" height="400"></div>
+  <div class="thumb"><img src="../assets/previews/${p.id}.png?v=${VERSION}" alt="${esc(p.title)} · 效果预览" loading="lazy" width="640" height="400"></div>
   <div class="body"><span class="badge type-${esc(p.type)}">${t.icon} ${esc(t.name)}</span><h2>${esc(p.title)}</h2><p>${esc(clip(p.prompt, 92))}</p><span class="more">查看提示词与互动演示 →</span></div>
 </a>`;
 }

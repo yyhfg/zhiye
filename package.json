@@ -1,7 +1,7 @@
 {
   "name": "zhiye-web-prompt-library",
   "private": true,
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "织页 · 网页提示词库：写给 AI 的网页制作提示词，每条配真能玩的互动演示",
   "type": "module",
   "scripts": {
