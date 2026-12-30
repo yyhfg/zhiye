@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;background:#f7f5f0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:30px 28px;align-items:center}
+.c{background:#fff;border:1px solid rgba(29,26,21,.06);border-radius:14px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-shadow:0 6px 14px -10px rgba(29,26,21,.2)}
+.c small{font-size:10.5px;color:#8b8476}
+.ring{width:38px;height:38px;border-radius:50%;border:4px solid #ebe5fb;border-top-color:#6d3bf5;animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.dots{display:flex;gap:5px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#e0428f;animation:bn 1s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bn{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-8px);opacity:1}}
+.dual{width:38px;height:38px;position:relative}
+.dual:before,.dual:after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid transparent}
+.dual:before{border-top-color:#6d3bf5;border-right-color:#6d3bf5;animation:sp .8s linear infinite}
+.dual:after{inset:7px;border-bottom-color:#e0428f;border-left-color:#e0428f;animation:sp .8s linear infinite reverse}
+.pulse{width:14px;height:14px;border-radius:50%;background:#6d3bf5;position:relative;box-shadow:0 0 0 0 rgba(109,59,245,.5);animation:pl 1.4s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(109,59,245,.5)}100%{box-shadow:0 0 0 22px rgba(109,59,245,0)}}
+</style>
+<div class="w">
+ <div class="c"><div class="ring"></div><small>① 缺口圆环旋转</small></div>
+ <div class="c"><div class="dots"><i></i><i></i><i></i></div><small>② 三点弹跳</small></div>
+ <div class="c"><div class="dual"></div><small>③ 双环反向</small></div>
+ <div class="c"><div class="pulse"></div><small>④ 脉冲扩散</small></div>
+</div>
+</body>
+</html>

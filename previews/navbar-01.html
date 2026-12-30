@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;background:#f7f5f0;padding:18px 26px;display:flex;flex-direction:column;gap:12px}
+.st{flex:1;border-radius:16px;position:relative;overflow:hidden;border:1px solid rgba(29,26,21,.08)}
+.lab{position:absolute;left:12px;bottom:10px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(29,26,21,.75);color:#fff;z-index:3}
+.hd{position:absolute;top:0;left:0;right:0;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:2;font-size:11px}
+.hd b{font-size:12.5px}
+.hd span a{color:#5b554a;margin-left:12px;text-decoration:none}
+.hd i{font-style:normal;background:#1d1a15;color:#fff;padding:5px 11px;border-radius:8px;font-size:10.5px;margin-left:12px}
+.a{background:linear-gradient(135deg,#c7d2fe,#fbcfe8 55%,#fde68a)}
+.a .hd{background:transparent}
+.b{background:#fff}
+.b .hd{background:rgba(255,255,255,.72);backdrop-filter:blur(12px);border-bottom:1px solid rgba(29,26,21,.08);box-shadow:0 6px 18px -10px rgba(29,26,21,.25)}
+.body{position:absolute;inset:52px 20px 20px;display:flex;flex-direction:column;gap:8px}
+.body div{height:12px;border-radius:6px;background:rgba(29,26,21,.1)}
+.body div:first-child{width:56%;height:22px;background:rgba(29,26,21,.2)}
+.b .body div{background:#f1eee7}
+.b .body div:first-child{background:#e4e0d6}
+</style>
+<div class="w">
+ <div class="st a"><div class="hd"><b>Nimbus</b><span>产品 定价 文档 <i>免费试用</i></span></div><div class="body"><div></div><div></div><div></div></div><span class="lab">初始：透明导航</span></div>
+ <div class="st b"><div class="hd"><b>Nimbus</b><span>产品 定价 文档 <i>免费试用</i></span></div><div class="body"><div></div><div></div><div></div></div><span class="lab">滚动 40px 后：毛玻璃 + 细底边</span></div>
+</div>
+</body>
+</html>

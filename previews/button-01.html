@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;display:flex;gap:14px;padding:20px}
+.pane{flex:1;border-radius:18px;display:grid;place-items:center;position:relative;overflow:hidden}
+.light{background:linear-gradient(135deg,#e9d5ff,#fbcfe8 55%,#fed7aa)}
+.dark{background:linear-gradient(135deg,#1e1b4b,#312e81 55%,#4c1d95)}
+.gb{position:relative;padding:14px 34px;border-radius:999px;font-size:14px;font-weight:700;color:#1d1a15;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.18));border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 26px -10px rgba(29,26,21,.45),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -6px 12px rgba(255,255,255,.15)}
+.gb:before{content:"";position:absolute;inset:0;border-radius:999px;background:linear-gradient(120deg,rgba(255,255,255,.75),transparent 45%);opacity:.6;pointer-events:none}
+.dark .gb{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border-color:rgba(255,255,255,.35);box-shadow:0 14px 30px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+.lab{position:absolute;left:14px;top:12px;font-size:10.5px;color:rgba(29,26,21,.55);font-weight:600}
+.dark .lab{color:rgba(255,255,255,.6)}
+.st{position:absolute;bottom:12px;font-size:10px;color:rgba(29,26,21,.45)}
+.dark .st{color:rgba(255,255,255,.5)}
+</style>
+<div class="w">
+ <div class="pane light"><span class="lab">浅色背景</span><span class="gb">开启探索 →</span><span class="st">模糊 14px · 顶部高光 · 按压回弹</span></div>
+ <div class="pane dark"><span class="lab">深色背景</span><span class="gb">开启探索 →</span><span class="st">按下 scale(.96) 再回弹</span></div>
+</div>
+</body>
+</html>

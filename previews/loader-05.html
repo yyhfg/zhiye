@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;background:#fff;padding:20px 26px}
+.h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.h b{font-size:14px}
+.h span{font-size:10.5px;color:#8b8476}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.t{height:88px;border-radius:12px;position:relative;overflow:hidden;display:grid;place-items:center}
+.t span{font-size:26px}
+.blur{filter:blur(10px);transform:scale(1.08)}
+.over{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 70%);background-size:200% 100%;animation:sw 1.3s linear infinite}
+@keyframes sw{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.a{background:linear-gradient(135deg,#c7d2fe,#fbcfe8)}.b{background:linear-gradient(135deg,#fde68a,#fb923c)}.c3{background:linear-gradient(135deg,#a7f3d0,#22d3ee)}.d{background:linear-gradient(135deg,#ddd6fe,#f9a8d4)}.e{background:linear-gradient(135deg,#bfdbfe,#93c5fd)}.f{background:linear-gradient(135deg,#fecdd3,#fdba74)}
+.loading:after{content:"◌";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:20px}
+</style>
+<div class="w">
+ <div class="h"><b>相册</b><span>进入视口才加载 · 加载完从模糊变清晰</span></div>
+ <div class="g">
+  <div class="t a"><span>🏔</span></div>
+  <div class="t b"><span>🌅</span></div>
+  <div class="t c3"><span>🏝</span></div>
+  <div class="t d loading"><span class="blur">🌌</span><i class="over"></i></div>
+  <div class="t e"><span>🌊</span></div>
+  <div class="t f loading"><span class="blur">🌇</span><i class="over"></i></div>
+ </div>
+</div>
+</body>
+</html>

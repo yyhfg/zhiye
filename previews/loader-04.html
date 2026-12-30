@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;background:#f4f2fb;display:flex;align-items:center;justify-content:center;gap:26px;padding:0 30px}
+.pg{width:220px;height:250px;border-radius:16px;background:#fff;border:1px solid rgba(29,26,21,.08);padding:18px;box-shadow:0 18px 36px -20px rgba(29,26,21,.35)}
+.pg .k{font-family:Consolas,monospace;font-size:10px;color:#8b8476;letter-spacing:.1em}
+.pg h3{margin:8px 0 6px;font-size:20px}
+.pg .ln{height:9px;border-radius:5px;background:#eeebf5;margin-bottom:7px}
+.pg .ln.s{width:62%}
+.old{opacity:.35;transform:translateY(14px)}
+.old h3,.old .ln{background:#dcd6ea;color:transparent}
+.new{transform:translateY(-6px);border-color:#d9cffb;box-shadow:0 22px 40px -18px rgba(109,59,245,.45)}
+.new h3{color:#1d1a15}
+.new .ln{background:#ede9fe}
+.ar{font-size:20px;color:#6d3bf5}
+.cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:Consolas,monospace;font-size:10px;letter-spacing:.12em;color:#8b8476}
+</style>
+<div class="w">
+ <div class="pg old"><div class="k">PAGE A · OUT</div><h3>旧页面</h3><div class="ln"></div><div class="ln"></div><div class="ln s"></div></div>
+ <span class="ar">→</span>
+ <div class="pg new"><div class="k" style="color:#5a2ce0">PAGE B · IN</div><h3>新页面</h3><div class="ln"></div><div class="ln"></div><div class="ln s"></div></div>
+ <div class="cap">旧页淡出下移 12px · 新页淡入上浮 260ms</div>
+</div>
+</body>
+</html>

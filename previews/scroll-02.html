@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;background:#f7f5f0;position:relative;padding:20px 26px}
+.bar{position:absolute;left:0;top:0;height:3px;width:38%;background:linear-gradient(90deg,#6d3bf5,#e0428f)}
+.cap{font-size:10.5px;color:#8b8476;margin-bottom:12px;font-family:Consolas,monospace}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.c{background:#fff;border:1px solid rgba(29,26,21,.08);border-radius:14px;padding:14px 12px;box-shadow:0 8px 16px -12px rgba(29,26,21,.25)}
+.lb{font-size:10px;color:#8b8476}
+.n{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:2px}
+.n small{font-size:14px;color:#6d3bf5}
+.c p{margin:4px 0 0;font-size:9.5px;color:#8b8476}
+</style>
+<div class="w">
+ <div class="bar"></div>
+ <div class="cap" style="margin-top:6px">滚动到视口时：0 → 目标值 · easeOutExpo · 1.2s</div>
+ <div class="g">
+  <div class="c"><div class="lb">累计用户</div><div class="n">5,280</div><p>▲ 本月新增</p></div>
+  <div class="c"><div class="lb">满意度</div><div class="n">98.6<small>%</small></div><p>▲ 较上月</p></div>
+  <div class="c"><div class="lb">服务国家</div><div class="n">12</div><p>覆盖五大洲</p></div>
+  <div class="c"><div class="lb">合作品牌</div><div class="n">300<small>+</small></div><p>含 40 家世界 500 强</p></div>
+ </div>
+</div>
+</body>
+</html>

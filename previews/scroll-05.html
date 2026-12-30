@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;background:#0d0b16;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.h{position:absolute;top:20px;left:30px;font-family:Consolas,monospace;font-size:10px;letter-spacing:.16em;color:#7f7896}
+.track{display:flex;gap:16px;padding:0 30px;align-items:center}
+.c{flex:none;width:150px;height:210px;border-radius:18px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden}
+.c b{font-family:Consolas,monospace;font-size:11px;opacity:.8}
+.c strong{font-size:16px;line-height:1.3}
+.a{background:linear-gradient(160deg,#6d3bf5,#c084fc)}
+.b{background:linear-gradient(160deg,#e0428f,#fb923c);transform:scale(1.12);border:2px solid rgba(255,255,255,.75);box-shadow:0 24px 50px -18px rgba(224,66,143,.7);z-index:2}
+.c3{background:linear-gradient(160deg,#0ea5e9,#22d3ee)}
+.d{background:linear-gradient(160deg,#16a34a,#a3e635)}
+.hint{position:absolute;right:26px;bottom:18px;font-size:10px;color:#7f7896;font-family:Consolas,monospace}
+.ar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);color:#a78bfa;font-size:18px}
+</style>
+<div class="w">
+ <div class="h">HORIZONTAL SCROLL · 竖向滚动 → 横向移动</div>
+ <div class="track">
+  <div class="c a"><b>01 / 06</b><strong>初雪</strong></div>
+  <div class="c b"><b>02 / 06</b><strong>海边公路</strong></div>
+  <div class="c c3"><b>03 / 06</b><strong>云上</strong></div>
+  <div class="c d"><b>04 / 06</b><strong>林间</strong></div>
+ </div>
+ <div class="ar">↓ 滚动 → 横向推进</div>
+</div>
+</body>
+</html>

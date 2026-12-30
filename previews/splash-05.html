@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;background:#07070d;position:relative}
+canvas{display:block}
+.cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:Consolas,monospace;font-size:10px;letter-spacing:.16em;color:#6f6a8a}
+</style>
+<canvas id="c" width="640" height="400"></canvas>
+<div class="cap">CANVAS · 200 粒子汇聚成 LOGO</div>
+<script>
+(function(){
+  var c=document.getElementById('c'),x=c.getContext('2d'),W=640,H=400;
+  var o=document.createElement('canvas');o.width=W;o.height=H;var g=o.getContext('2d');
+  g.fillStyle='#fff';g.beginPath();
+  var cx=320,cy=190,R=92,r=36;
+  for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rad=(i%2)?r:R;g.lineTo(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad);}
+  g.closePath();g.fill();
+  var d=g.getImageData(0,0,W,H).data,pts=[];
+  for(var y=0;y<H;y+=7)for(var xx=0;xx<W;xx+=7){if(d[(y*W+xx)*4+3]>128)pts.push([xx,y]);}
+  x.fillStyle='#07070d';x.fillRect(0,0,W,H);
+  for(var k=0;k<220;k++){x.fillStyle='rgba(140,130,210,'+(0.08+Math.random()*0.3)+')';x.beginPath();x.arc(Math.random()*W,Math.random()*H,Math.random()*1.4+0.3,0,7);x.fill();}
+  var cols=['#a78bfa','#f472b6','#22d3ee','#fbbf24','#ffffff'];
+  pts.forEach(function(p){x.fillStyle=cols[(p[0]+p[1])%cols.length];x.globalAlpha=0.5+Math.random()*0.5;x.beginPath();x.arc(p[0]+(Math.random()-0.5)*3,p[1]+(Math.random()-0.5)*3,1.5+Math.random()*1.6,0,7);x.fill();});
+})();
+</script>
+</body>
+</html>

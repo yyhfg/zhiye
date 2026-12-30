@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;background:#f7f5f0;padding:22px 28px}
+.t{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:11px;color:#8b8476}
+.t b{font-size:13px;color:#1d1a15}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.c{background:#fff;border:1px solid rgba(29,26,21,.06);border-radius:14px;padding:12px;box-shadow:0 6px 14px -10px rgba(29,26,21,.2)}
+.sk{background:linear-gradient(90deg,#ece8df 25%,#f7f5f0 37%,#ece8df 63%);background-size:400% 100%;border-radius:7px;animation:sh 1.4s linear infinite}
+@keyframes sh{0%{background-position:100% 0}100%{background-position:0 0}}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.av{width:26px;height:26px;border-radius:50%}
+.l1{height:9px;width:70px}
+.cv{height:74px;border-radius:10px;margin-bottom:10px;background:linear-gradient(90deg,#e4dff5 25%,#f1eefb 37%,#e4dff5 63%);background-size:400% 100%;animation:sh 1.4s linear infinite}
+.l2{height:8px;margin-bottom:6px}
+.l3{height:8px;width:55%}
+</style>
+<div class="w">
+ <div class="t"><b>推荐阅读</b><span>骨架屏加载中 · 1.8s 后替换为真实内容</span></div>
+ <div class="g">
+  <div class="c"><div class="top"><div class="sk av"></div><div class="sk l1"></div></div><div class="cv"></div><div class="sk l2"></div><div class="sk l3"></div></div>
+  <div class="c"><div class="top"><div class="sk av"></div><div class="sk l1"></div></div><div class="cv"></div><div class="sk l2"></div><div class="sk l3"></div></div>
+  <div class="c"><div class="top"><div class="sk av"></div><div class="sk l1"></div></div><div class="cv"></div><div class="sk l2"></div><div class="sk l3"></div></div>
+ </div>
+</div>
+</body>
+</html>

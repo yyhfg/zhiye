@@ -14,7 +14,7 @@
 
 不是让 AI 画图、也不是让 AI 拍视频——**是让 AI 给你做网页**：按钮、页脚、导航、首页首屏、卡片、表单、弹窗、开场动画、加载过渡、滚动动效、整站风格，都给你写好了提示词。
 
-每条提示词都整理成了 **一段可以直接粘贴的中文指令 + 一条中文使用说明 + 适用工具**，复制就能用；把颜色、文案、品牌名换成自己的，一条提示词可以衍生出一整套网页。
+每条提示词都整理成了 **一段可以直接粘贴的中文指令 + 一条中文使用说明 + 适用工具 + 一张效果预览图**，先看画面再复制；把颜色、文案、品牌名换成自己的，一条提示词可以衍生出一整套网页。
 
 ## 🗂 内容一览
 
@@ -37,6 +37,7 @@
 
 ## 🧰 功能
 
+- **效果预览图**：60 条提示词每条都配一张 640×400 的预览画面，卡片上先看效果，详情弹窗里看大图
 - **关键词搜索**：标题、提示词正文、标签、适用工具、分类名都能搜，多个关键词空格分隔
 - **筛选**：组件 / 页面 / 动效 / 风格切换，12 个分类，加「我的收藏」筛选
 - **一键复制**：卡片和详情弹窗里都能直接复制整段提示词
@@ -71,10 +72,16 @@ python -m http.server 8080
 │   ├── style.css                       # 样式（深浅色主题变量）
 │   ├── app.js                          # 交互逻辑（原生 JS，无任何依赖）
 │   ├── favicon.svg                     # 站点图标
+│   ├── previews/                       # 60 张效果预览缩略图（640×400 PNG）
 │   ├── og-cover.png                    # 社交分享封面（1200×630）
 │   └── preview.png                     # README 预览截图
 ├── data/
 │   └── prompts.js                      # ★ 全部提示词数据，加内容只改这里
+├── previews/
+│   └── <id>.html                       # 每条提示词对应的迷你演示页（用来截图成缩略图）
+├── scripts/
+│   ├── build-previews.mjs              # 把 scripts/previews-*.mjs 写成 previews/*.html
+│   └── previews-a/b/c.mjs              # 60 个迷你演示页的源码（按类型分组）
 ├── .github/
 │   └── ISSUE_TEMPLATE/
 │       └── submit-prompt.yml           # 投稿表单
@@ -82,6 +89,20 @@ python -m http.server 8080
 ├── LICENSE
 └── README.md
 ```
+
+## 🖼 预览图是怎么来的
+
+每条提示词在 `scripts/previews-*.mjs` 里都有一小段迷你演示页（640×400 视口），`node scripts/build-previews.mjs` 会把它们写成 `previews/<id>.html`，再用无头浏览器截图成 `assets/previews/<id>.png`：
+
+```bash
+# 1. 改完/新增 previews-*.mjs 后，重新生成预览 HTML
+node scripts/build-previews.mjs
+
+# 2. 用 Edge / Chrome 无头模式逐张截图（640×400）
+msedge --headless=new --window-size=640,400 --screenshot="assets/previews/button-01.png" "previews/button-01.html"
+```
+
+不想跑截图也行：只要 `assets/previews/<id>.png` 存在，页面卡片就会显示它；缺图时卡片顶部是占位底色。
 
 ## ✍️ 怎么加一条提示词
 

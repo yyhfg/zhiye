@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;background:#faf8ff;display:flex;flex-direction:column;align-items:center;padding:16px 24px}
+.tog{display:flex;align-items:center;gap:8px;font-size:11px;color:#5b554a;margin-bottom:12px}
+.sw{width:34px;height:18px;border-radius:999px;background:#6d3bf5;position:relative}
+.sw:after{content:"";position:absolute;right:3px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff}
+.off{color:#8b8476}
+.g{display:flex;gap:10px;width:100%}
+.c{flex:1;background:#fff;border:1px solid #e8e2f5;border-radius:14px;padding:12px;text-align:center;position:relative;display:flex;flex-direction:column}
+.c.hot{border:1.5px solid #6d3bf5;box-shadow:0 16px 30px -14px rgba(109,59,245,.5);transform:translateY(-8px)}
+.c.hot:before{content:"最受欢迎";position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#6d3bf5;color:#fff;font-size:9px;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.c b{font-size:12px;color:#5b554a}
+.c strong{font-size:26px;display:block;margin:4px 0}
+.c strong small{font-size:10px;color:#8b8476;font-weight:400}
+.c ul{list-style:none;padding:0;margin:4px 0 10px;font-size:10px;color:#6b6458;line-height:1.9;text-align:left}
+.c li:before{content:"✓ ";color:#6d3bf5;font-weight:700}
+.c i{margin-top:auto;font-style:normal;font-size:11px;font-weight:700;padding:7px 0;border-radius:9px;border:1px solid #d9cffb;color:#5a2ce0}
+.c.hot i{background:linear-gradient(120deg,#6d3bf5,#e0428f);color:#fff;border:0}
+</style>
+<div class="w">
+ <div class="tog"><span>月付</span><span class="sw"></span><span class="off">年付（省 20%）</span></div>
+ <div class="g">
+  <div class="c"><b>基础版</b><strong>¥0<small>/月</small></strong><ul><li>3 个项目</li><li>基础看板</li><li>2 名成员</li></ul><i>免费开始</i></div>
+  <div class="c hot"><b>专业版</b><strong>¥39<small>/月</small></strong><ul><li>无限项目</li><li>高级报表</li><li>20 名成员</li></ul><i>立即升级</i></div>
+  <div class="c"><b>旗舰版</b><strong>¥99<small>/月</small></strong><ul><li>私有部署</li><li>专属客服</li><li>无限成员</li></ul><i>联系销售</i></div>
+ </div>
+</div>
+</body>
+</html>

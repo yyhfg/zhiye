@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;background:#f7f5f0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.r{display:flex;gap:12px;align-items:center}
+.p{position:relative;overflow:hidden;padding:13px 30px;border-radius:12px;font-size:13.5px;font-weight:700;color:#fff;background:linear-gradient(120deg,#6d3bf5,#e0428f);box-shadow:0 12px 26px -12px rgba(109,59,245,.8)}
+.p:after{content:"";position:absolute;top:-40%;left:-30%;width:40%;height:180%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(18deg)}
+.s{padding:13px 28px;border-radius:12px;font-size:13.5px;font-weight:700;color:#5a2ce0;background:#fff;border:1.5px solid #d9cffb}
+.d{padding:13px 28px;border-radius:12px;font-size:13.5px;font-weight:700;color:#fff;background:linear-gradient(120deg,#6d3bf5,#e0428f);opacity:.45;box-shadow:none}
+.i{display:flex;align-items:center;gap:6px;padding:13px 24px;border-radius:12px;font-size:13.5px;font-weight:700;background:#1d1a15;color:#fff}
+.i i{font-style:normal;font-size:15px}
+.cap{font-size:10.5px;color:#8b8476}
+</style>
+<div class="w">
+ <div class="r"><span class="p">主按钮 · 悬停流光</span><span class="s">次级按钮</span></div>
+ <div class="r"><span class="i">带图标按钮 <i>→</i></span><span class="d">禁用态</span></div>
+ <div class="cap">渐变主按钮 / 描边次按钮 / 图标位移 / 禁用态</div>
+</div>
+</body>
+</html>

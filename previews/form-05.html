@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;background:#fff8f1;display:flex;gap:22px;padding:22px 30px}
+.l{flex:1;display:flex;flex-direction:column;justify-content:center}
+.k{display:inline-block;width:fit-content;font-size:10px;font-weight:700;color:#ea580c;background:#ffedd5;padding:3px 9px;border-radius:999px}
+h2{margin:8px 0 6px;font-size:24px;line-height:1.2}
+.l p{margin:0 0 8px;font-size:11px;color:#8a7a6c;line-height:1.7}
+.l b{font-size:10.5px;color:#1d1a15}
+.card{width:300px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 18px 36px -20px rgba(234,88,12,.45)}
+.card label{display:block;font-size:9.5px;color:#8a7a6c;font-weight:600;margin:6px 0 4px}
+.in{height:30px;border:1px solid #f2e3d5;border-radius:8px;display:flex;align-items:center;padding:0 9px;font-size:11px;color:#b0a89a}
+.days{display:flex;gap:4px}
+.days span{flex:1;height:34px;border-radius:8px;border:1px solid #f2e3d5;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;color:#8a7a6c}
+.days b{font-size:12px;color:#1d1a15}
+.days .on{background:#ea580c;border-color:#ea580c;color:#fff}
+.days .on b{color:#fff}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.times span{height:26px;border-radius:7px;border:1px solid #f2e3d5;display:grid;place-items:center;font-size:10px}
+.times .sel{background:#fff1e6;border-color:#ea580c;color:#ea580c;font-weight:700}
+.times .full{color:#c9bdb1;text-decoration:line-through}
+.btn{height:34px;border-radius:9px;background:#ea580c;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:10px}
+</style>
+<div class="w">
+ <div class="l"><span class="k">1 对 1 咨询</span><h2>预约你的<br>产品演示</h2><p>30 分钟线上演示，针对你的业务场景讲解。</p><b>👥 已预约 1,280 人</b></div>
+ <div class="card">
+  <label>姓名</label><div class="in">林夏</div>
+  <label>日期</label>
+  <div class="days"><span><b>12</b>周六</span><span><b>13</b>周日</span><span class="on"><b>14</b>周一</span><span><b>15</b>周二</span><span><b>16</b>周三</span><span><b>17</b>周四</span></div>
+  <label>时间段</label>
+  <div class="times"><span class="full">10:00</span><span class="sel">14:00</span><span>15:00</span><span class="full">16:00</span><span>17:00</span><span>18:00</span></div>
+  <div class="btn">确认预约</div>
+ </div>
+</div>
+</body>
+</html>

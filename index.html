@@ -63,8 +63,8 @@
       <p class="hero-eyebrow"><span class="pulse-dot"></span>按钮 · 页脚 · 首页 · 开场动画 · 整站风格</p>
       <h1>把想要的网页，<br />说给 <span class="grad">AI</span> 听</h1>
       <p class="hero-sub">
-        收录 <strong>60</strong> 条写给 AI 的网页制作提示词：按钮、页脚、导航、首屏、卡片、表单、弹窗、开场动画、滚动动效、整站风格。
-        复制后粘贴到豆包、Claude、Cursor、v0 等工具里，直接生成能打开预览的 HTML 代码。
+        收录 <strong>60</strong> 条写给 AI 的网页制作提示词：按钮、页脚、导航、首屏、卡片、表单、弹窗、开场动画、滚动动效、整站风格，<strong>每条都配一张效果预览图</strong>。
+        先看效果，再复制粘贴到豆包、Claude、Cursor、v0 等工具里，直接生成能打开预览的 HTML 代码。
       </p>
 
       <div class="hero-search" id="searchWrap">
@@ -104,7 +104,7 @@
   <main class="container gallery" id="gallery">
     <div class="gallery-head">
       <p class="gallery-count" id="galleryCount">共 <strong id="resultCount">60</strong> 条提示词<span id="filterHint"></span></p>
-      <p class="gallery-tip">点卡片看完整提示词 · 点「复制」直接粘贴给 AI</p>
+      <p class="gallery-tip">先看效果图，点卡片看完整提示词 · 点「复制」直接粘贴给 AI</p>
     </div>
 
     <div class="grid" id="grid"></div>
@@ -170,6 +170,8 @@
       </div>
       <h2 class="modal-title" id="mTitle"></h2>
       <div class="modal-tags" id="mTags"></div>
+
+      <div class="m-preview"><img id="mPreview" alt="" width="640" height="400" /></div>
 
       <section class="m-sec">
         <div class="m-sec-head">

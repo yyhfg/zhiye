@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;background:#0a0a12;color:#f2f2f7;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.w:before{content:"";position:absolute;width:440px;height:320px;left:-80px;top:-90px;background:radial-gradient(closest-side,rgba(124,77,255,.6),transparent);filter:blur(22px)}
+.w:after{content:"";position:absolute;width:400px;height:300px;right:-70px;top:50px;background:radial-gradient(closest-side,rgba(0,200,255,.36),transparent);filter:blur(22px)}
+.g{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,transparent)}
+.c{position:relative}
+.k{font-family:Consolas,monospace;font-size:10.5px;color:#b7a1ff;border:1px solid rgba(157,123,255,.45);padding:3px 11px;border-radius:999px;letter-spacing:.08em}
+h2{margin:12px 0 8px;font-size:40px;line-height:1.12;letter-spacing:-.02em}
+h2 em{font-style:normal;background:linear-gradient(90deg,#9d7bff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0 0 16px;color:#8b8b99;font-size:12.5px}
+.b{display:inline-block;padding:9px 20px;border-radius:10px;background:linear-gradient(120deg,#7c4dff,#22d3ee);font-size:12px;font-weight:700;color:#06121c;box-shadow:0 0 26px rgba(124,77,255,.55)}
+.logos{margin-top:18px;display:flex;gap:20px;font-size:10px;letter-spacing:.14em;color:#5d5d70}
+</style>
+<div class="w"><div class="g"></div>
+ <div class="c">
+  <span class="k">v2.4 · 全新发布</span>
+  <h2>为开发者打造的<br><em>下一代云引擎</em></h2>
+  <p>毫秒级冷启动 · 全球边缘节点 · 按量计费</p>
+  <span class="b">立即体验 →</span>
+  <div class="logos"><span>ACME</span><span>VERTEX</span><span>NOVA</span><span>ORBIT</span><span>PIXEL</span></div>
+ </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.r{display:flex;gap:12px;align-items:center}
+.b{height:48px;padding:0 26px;border-radius:12px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.a{background:linear-gradient(120deg,#6d3bf5,#e0428f);color:#fff;box-shadow:0 12px 24px -12px rgba(109,59,245,.75)}
+.b2{background:#6d3bf5;color:#fff}
+.c{background:#16a34a;color:#fff}
+.sp{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff}
+.ck{width:16px;height:16px}
+.cap{font-size:10.5px;color:#8b8476}
+</style>
+<div class="w">
+ <div class="r">
+  <span class="b a">提交申请</span>
+  <span class="b b2"><span class="sp"></span>提交中…</span>
+  <span class="b c"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>已提交</span>
+ </div>
+ <div class="cap">默认 → loading（禁用 + 转圈）→ 成功（变绿 + 对勾）</div>
+</div>
+</body>
+</html>

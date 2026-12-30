@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;background:#e9e5dc;position:relative;padding:20px 30px}
+.bg{opacity:.45;filter:blur(1px)}
+.bg .ln{height:12px;border-radius:6px;background:#cfc9bb;margin-bottom:10px}
+.bg .ln.s{width:55%}
+.mask{position:absolute;inset:0;background:rgba(15,12,25,.45);display:grid;place-items:center}
+.dlg{width:290px;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.ic{width:36px;height:36px;border-radius:50%;background:#fee2e2;display:grid;place-items:center;font-size:17px;margin-bottom:10px}
+.dlg h3{margin:0 0 4px;font-size:14.5px}
+.dlg p{margin:0 0 14px;font-size:11px;color:#6b6458;line-height:1.6}
+.btns{display:flex;gap:8px;justify-content:flex-end}
+.btns span{padding:7px 15px;border-radius:9px;font-size:11.5px;font-weight:600}
+.cancel{border:1px solid #e4ddf3;color:#5b554a;box-shadow:0 0 0 2px rgba(109,59,245,.25)}
+.del{background:#e11d48;color:#fff}
+</style>
+<div class="w">
+ <div class="bg"><div class="ln s"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln"></div></div>
+ <div class="mask"><div class="dlg">
+  <div class="ic">🗑</div>
+  <h3>确认删除这个项目？</h3>
+  <p>删除后项目里的 128 条任务和附件将不可恢复，请确认。</p>
+  <div class="btns"><span class="cancel">取消</span><span class="del">确认删除</span></div>
+ </div></div>
+</div>
+</body>
+</html>

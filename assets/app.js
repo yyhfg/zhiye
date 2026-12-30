@@ -158,6 +158,10 @@
     return `<span class="badge type-${esc(p.type)}">${t.icon} ${esc(t.name)}</span>`;
   }
 
+  function previewSrc(id) {
+    return 'assets/previews/' + encodeURIComponent(id) + '.png';
+  }
+
   function cardHTML(p) {
     const c = CAT_MAP.get(p.cat) || { name: p.cat, icon: '✦' };
     const faved = state.favs.has(p.id);
@@ -167,18 +171,21 @@
     const toolsShort = tools.length ? '适合：' + tools.slice(0, 3).join(' · ') + (tools.length > 3 ? ' 等' : '') : '';
     return `
 <article class="card" data-id="${esc(p.id)}" data-type="${esc(p.type)}" tabindex="0">
-  <div class="card-top">
-    <span class="badge">${c.icon} ${esc(c.name)}</span>
-    ${typeBadge(p)}
-  </div>
-  <h3 class="card-title">${esc(p.title)}</h3>
-  <div class="prompt-clip"><p class="card-prompt">${esc(p.prompt)}</p></div>
-  <div class="card-tags">${tags}</div>
-  <div class="card-foot">
-    <span class="models" title="${esc(tools.join(' / '))}">${esc(toolsShort)}</span>
-    <div class="actions">
-      <button class="icon-btn fav-btn${faved ? ' on' : ''}" type="button" data-act="fav" aria-label="${faved ? '取消收藏' : '收藏'}" aria-pressed="${faved ? 'true' : 'false'}" title="${faved ? '取消收藏' : '收藏'}">${faved ? '♥' : '♡'}</button>
-      <button class="copy-btn" type="button" data-act="copy" title="复制完整提示词">复制</button>
+  <div class="card-thumb"><img src="${previewSrc(p.id)}" alt="${esc(p.title)} · 效果预览" decoding="async" width="640" height="400" /></div>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="badge">${c.icon} ${esc(c.name)}</span>
+      ${typeBadge(p)}
+    </div>
+    <h3 class="card-title">${esc(p.title)}</h3>
+    <div class="prompt-clip"><p class="card-prompt">${esc(p.prompt)}</p></div>
+    <div class="card-tags">${tags}</div>
+    <div class="card-foot">
+      <span class="models" title="${esc(tools.join(' / '))}">${esc(toolsShort)}</span>
+      <div class="actions">
+        <button class="icon-btn fav-btn${faved ? ' on' : ''}" type="button" data-act="fav" aria-label="${faved ? '取消收藏' : '收藏'}" aria-pressed="${faved ? 'true' : 'false'}" title="${faved ? '取消收藏' : '收藏'}">${faved ? '♥' : '♡'}</button>
+        <button class="copy-btn" type="button" data-act="copy" title="复制完整提示词">复制</button>
+      </div>
     </div>
   </div>
 </article>`;
@@ -291,6 +298,9 @@
     $('#mTitle').textContent = p.title;
     $('#mTags').innerHTML = (p.tags || []).map((x) => `<span class="tag">#${esc(x)}</span>`).join('');
     $('#mPrompt').textContent = p.prompt;
+    const pv = $('#mPreview');
+    pv.src = previewSrc(p.id);
+    pv.alt = p.title + ' · 效果预览';
 
     $('#mNoteSec').hidden = !p.note;
     $('#mNote').textContent = p.note || '';

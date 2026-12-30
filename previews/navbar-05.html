@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;background:#eef2f7;display:flex;flex-direction:column;gap:12px;padding:16px 24px}
+.st{flex:1;border-radius:16px;background:#fff;position:relative;overflow:hidden;border:1px solid rgba(29,26,21,.08)}
+.hd{position:absolute;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-size:11px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(29,26,21,.07)}
+.hd.up{top:-42px;box-shadow:0 8px 18px -10px rgba(29,26,21,.3)}
+.hd.dn{top:0;box-shadow:0 8px 18px -10px rgba(29,26,21,.3)}
+.pg{position:absolute;left:20px;right:20px;top:48px;display:flex;flex-direction:column;gap:7px}
+.pg div{height:9px;border-radius:5px;background:#eef0f4}
+.pg div:first-child{height:18px;width:50%;background:#dfe3ea}
+.bar{position:absolute;left:0;right:0;height:2.5px;background:linear-gradient(90deg,#6d3bf5,#e0428f);box-shadow:0 0 8px rgba(109,59,245,.7)}
+.lab{position:absolute;right:12px;bottom:10px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(29,26,21,.75);color:#fff;z-index:3}
+</style>
+<div class="w">
+ <div class="st"><div class="hd dn">⬆ 向上滚动：导航立刻出现 <span class="bar" style="bottom:-2px;width:46%"></span></div><div class="pg"><div></div><div></div><div></div><div></div></div><span class="lab">上滑 → 显示</span></div>
+ <div class="st"><div class="hd up">⬇ 向下滚动：导航藏起来 <span class="bar" style="bottom:-2px;width:72%"></span></div><div class="pg" style="top:20px"><div></div><div></div><div></div><div></div></div><span class="lab">下滑 → 隐藏 + 进度条</span></div>
+</div>
+</body>
+</html>
