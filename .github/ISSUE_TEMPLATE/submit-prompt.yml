@@ -23,7 +23,7 @@ body:
         - 页面（首页首屏、整页模板、电商页面、个人简历、PPT）
         - 动效（开场动画、加载过渡、滚动动效、节日特效）
         - 风格（液态玻璃、新粗野、苹果风、暗黑、国风……）
-        - 代码（前端、后端、部署上线、桌宠）
+        - 代码（前端、后端、部署上线）
     validations:
       required: true
   - type: dropdown
@@ -52,7 +52,6 @@ body:
         - 前端开发
         - 后端开发
         - 部署上线
-        - 桌宠代码
     validations:
       required: true
   - type: textarea

@@ -7,7 +7,7 @@
 window.PROMPT_LIBRARY = {
   "name": "织页",
   "tagline": "网页提示词库",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "updated": "2026-12-30",
   "types": [
     { "id": "all",       "name": "全部", "icon": "🗂" },
@@ -38,8 +38,7 @@ window.PROMPT_LIBRARY = {
     { "id": "icon",     "name": "图标组件", "type": "component", "icon": "💠", "desc": "线性 SVG 图标库、动态图标、图标选择器、可复用组件" },
     { "id": "frontend", "name": "前端开发", "type": "code",      "icon": "💻", "desc": "表单校验、列表分页、请求封装、弹窗组件、主题切换" },
     { "id": "backend",  "name": "后端开发", "type": "code",      "icon": "🗄️", "desc": "REST API、表设计、JWT 鉴权、文件上传、接口文档、限流缓存" },
-    { "id": "deploy",   "name": "部署上线", "type": "code",      "icon": "🚀", "desc": "部署到自己的域名、DNS 解析、HTTPS、搜索引擎收录" },
-    { "id": "pet",      "name": "桌宠代码", "type": "code",      "icon": "🐟", "desc": "抖音爆火的 DeepSeek 大肥鱼、豆包、ChatGPT 桌宠，纯前端挂件" }
+    { "id": "deploy",   "name": "部署上线", "type": "code",      "icon": "🚀", "desc": "部署到自己的域名、DNS 解析、HTTPS、搜索引擎收录" }
   ],
   "prompts": [
     {
@@ -1133,56 +1132,6 @@ window.PROMPT_LIBRARY = {
       "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
       "prompt": "请用单文件 HTML 做一个「网页上线前检查清单」工具页（能勾选、能看进度）：1. 12 项检查分三组，每组 4 项——SEO（title ≤ 60 字符、meta description ≤ 150 字符、只有一个 h1、sitemap 与 robots 存在）、性能（图片有 width/height、首屏关键 CSS 内联、没有未压缩的大图、无阻塞第三方脚本）、可用性（https 正常、404 页面存在、手机 375px 无横向滚动、favicon 与 og:image 可访问）；2. 每项是复选框 + 标题 + 一句「怎么检查」的提示（如『浏览器控制台输入 document.title.length』）；3. 顶部进度条（0/12 → 完成度百分比）+ 一组统计数字（已通过 / 待处理）；4. 勾选状态存 localStorage，刷新不丢；5. 全部勾完时弹出庆祝动效（CSS 纸屑）并显示「可以上线了 🎉」；6. 每组用彩色左边框区分，深浅色都好看；7. 底部一个「复制检查报告」按钮，把当前勾选结果以 Markdown 列表复制到剪贴板。输出完整代码。",
       "note": "上线前照着这 12 条过一遍，能拦住 90% 的低级问题。清单工具本身存 localStorage，刷新不丢进度，团队值班谁检查都行。"
-    },
-    {
-      "id": "pet-01",
-      "title": "DeepSeek 大肥鱼桌宠 · 胖鱼漂浮 + 吐泡泡 + 拖拽",
-      "cat": "pet",
-      "type": "code",
-      "tags": ["桌宠", "DeepSeek", "大肥鱼", "抖音爆款", "SVG"],
-      "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
-      "prompt": "请用单个 HTML 文件（内联 CSS 和 JS，不引第三方库）做一个可悬浮在网页角落的『深蓝大肥鱼』桌宠挂件（模仿抖音很火的 DeepSeek 大肥鱼）：1. 一条用 SVG 手绘的圆滚滚胖鱼，深蓝 #4d6bfe 到浅蓝渐变，白色肚皮、两只大眼睛（会眨）、小鳍和尾巴，身体圆到接近椭圆，看起来憨；2. 固定定位在右下角（position: fixed; right: 28px; bottom: 28px; z-index: 9999），整鱼做上下 6px 的缓慢漂浮（3s ease-in-out infinite），尾巴轻微摆动；3. 鼠标靠近时（距离小于 160px）鱼眼跟随鼠标、身体微微向鼠标倾斜；4. 按住鱼可以拖拽到屏幕任意位置（pointer events + transform），松手后轻轻弹回原位，拖拽时鼠标变 grabbing；5. 点击鱼身：它吐出一串 3 个大小不一的泡泡（CSS 动画向上飘并破裂），同时冒出一个气泡说一句话（『在写代码呢』『别戳我，会变胖』『摸摸头』随机一条，2.5 秒后消失）；6. 每隔 8–15 秒随机自动吐一个泡泡；7. prefers-reduced-motion 时只保留点击说话，去掉漂浮与泡泡动画；8. 页面上放一块模拟内容区（半透明网格背景）让挂件有东西可以浮在上面。输出完整代码并注释怎么改颜色、文案和位置。",
-      "note": "桌宠的本质是 position: fixed 的一个小挂件：漂浮用 @keyframes，拖拽用 pointermove + transform，点击靠冒泡 + 说话气泡。换配色和文案就能改成别的动物。"
-    },
-    {
-      "id": "pet-02",
-      "title": "豆包桌宠 · 白色小团子 + 眨眼 + 气泡对话",
-      "cat": "pet",
-      "type": "code",
-      "tags": ["桌宠", "豆包", "小团子", "气泡对话"],
-      "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
-      "prompt": "请用单个 HTML 文件做一个『豆包』风格的桌宠挂件：1. 一只用 CSS + 少量 SVG 画的白色小团子（圆形头身，深色豆豆眼、粉红腮红、头顶一根呆毛），整体圆润可爱，配色白 #fff、浅灰阴影、主色点缀 #4c6ef5；2. 固定在页面左下角（position: fixed; left: 24px; bottom: 24px），待机时呼吸感缩放（scale 1 到 1.04，2.4s infinite alternate），每 3–5 秒随机眨一次眼（scaleY 缩到 0.1 再弹回，120ms）；3. 鼠标移到它身上会抬头（眼睛看向鼠标）并轻轻跳一下；4. 点击它会弹出一个白色圆角对话气泡，气泡里轮播 6 条随机夸夸或提醒文案（『今天也要早点睡呀』『喝口水吧』『我帮你记着呢』），带一个小尖角指向它，3 秒后淡出；5. 双击它会转一圈（rotate 360deg，0.6s）并冒出 3 颗小爱心；6. 挂件只占 96×96，不挡其他操作，pointer-events 只作用于自身；7. prefers-reduced-motion 时去掉呼吸与跳动动画；8. 页面放一张白色卡片做背景，方便看清挂件。输出完整代码并注释如何替换文案和表情。",
-      "note": "这类可爱型桌宠靠三件事：圆润的外形 + 缓慢呼吸 + 偶尔眨眼。文案做成数组随机轮播，气泡记得用 calc 定位到挂件上方的小尖角。"
-    },
-    {
-      "id": "pet-03",
-      "title": "ChatGPT 桌宠 · 黑色小方块 + 光标跟随",
-      "cat": "pet",
-      "type": "code",
-      "tags": ["桌宠", "ChatGPT", "散步", "光标跟随"],
-      "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
-      "prompt": "请用单个 HTML 文件做一个 ChatGPT 风格的桌宠挂件：1. 主体是一个 56px 的深色圆角方块（#0d0d0d 底 + 白色旋转六瓣螺旋 SVG 标志，轻微旋转 12s 一圈），底下两只小短腿用 CSS 做走路交替动画；2. 它会在页面底部来回散步：用 requestAnimationFrame 让 x 坐标随时间左右移动，走到屏幕边缘自动掉头，走路时腿摆动、身体上下 2px 起伏；3. 每隔一段时间它会停下，抬头看向鼠标方向（用 atan2 计算角度并小幅倾斜），鼠标悬停到它身上时停止走动并冒出一个小气泡『有什么可以帮你的？』；4. 点击它会在页面顶部弹出一条假装在打字的黑色消息条（『正在思考…』→ 逐字打出『已收到，正在为你处理』），3 秒后淡出；5. 用 pointerdown 可以让它被拎起来拖拽，松手后会掉回地面并弹一下；6. 全部固定定位（position: fixed），层级 z-index: 9999，document.body 加 overflow-x: hidden；7. prefers-reduced-motion 时取消旋转与散步，只保留静态形象；8. 页面放一个深色聊天界面占位背景。输出完整代码并注释参数（速度、大小、文案）在哪儿改。",
-      "note": "会散步的桌宠 = 一个 state（x、vx、表情）+ requestAnimationFrame 里更新 transform。转身只要翻转 scaleX(-1)，不用真的去改 SVG 路径。"
-    },
-    {
-      "id": "pet-04",
-      "title": "像素猫猫桌宠 · 跟随鼠标 + 尾巴摆动",
-      "cat": "pet",
-      "type": "code",
-      "tags": ["桌宠", "像素风", "猫猫", "Web Audio"],
-      "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
-      "prompt": "请用单个 HTML 文件做一个像素风猫猫桌宠：1. 用 CSS box-shadow 像素画法（或 16×16 的 SVG 像素格）画一只橘白像素猫：头、耳朵、眼睛、尾巴分开成独立的 div，整体 image-rendering: pixelated，尺寸 64×64（4px 一格）；2. 猫固定在右下角，默认原地待机（尾巴左右摆动，耳朵偶尔抖一下）；3. 鼠标在页面内移动时，猫的眼睛与头朝向鼠标（根据鼠标在猫左 / 右 / 上切换 3 个朝向帧），鼠标静止 3 秒后恢复待机；4. 双击猫会「喵」一声（用 Web Audio API 合成 0.3 秒的短音，不要用外部音频文件），并冒出一个像素字体的小气泡『喵～』；5. 猫可以在页面上被拖动（pointerdown + pointermove），松手停在被放下的位置并保存到 localStorage，刷新后还在原地；6. 距屏幕边缘小于 40px 时会「趴边」（身体旋转 90deg）；7. prefers-reduced-motion 时尾巴停止摆动；8. 页面用浅绿像素草地背景，放两颗像素大树的装饰。输出完整代码。",
-      "note": "像素感来自两处：整数倍的格子尺寸 + image-rendering: pixelated。朝向用 3 张图切换就行，不用做精灵图动画。音效用 Web Audio 现场合成，不用带音频文件。"
-    },
-    {
-      "id": "pet-05",
-      "title": "柴犬桌宠 · 摇尾巴 + 点击撒花",
-      "cat": "pet",
-      "type": "code",
-      "tags": ["桌宠", "柴犬", "撒花", "SVG"],
-      "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
-      "prompt": "请用单个 HTML 文件做一只柴犬桌宠挂件：1. 用 SVG 手绘一只坐姿柴犬（黄褐身体 #e8a33d、白色脸颊与胸口、三角耳朵、卷尾巴、黑豆眼和鼻子），放在 120×120 的 fixed 容器里，默认在右下角；2. 尾巴以根部为原点左右摇摆（transform-origin: 10% 90%，rotate ±14deg，0.8s ease-in-out infinite alternate）；3. 鼠标悬停：耳朵竖起、头歪 8deg、身体轻微前倾；4. 单击：柴犬原地跳一下（translateY -18px 再落回，0.45s ease-out），同时从身体周围撒出 12 片 CSS 纸屑（随机颜色、随机方向、1 秒后消失）；5. 每 10 秒左右它自己「坐下 → 歪头 → 摇尾巴」循环一次；6. 拖动可以换位置，双击隐藏，右键（contextmenu）切换显示 / 隐藏；7. 动效时长用 CSS 变量控制，prefers-reduced-motion 时只保留静态形象；8. 页面背景放一张奶油色卡片和一行小提示『单击撒花 · 拖动换位置 · 双击隐身』。输出完整代码。",
-      "note": "柴犬的可爱点在卷尾巴和歪头：尾巴 transform-origin 设在根部、只转 ±14° 就很有灵性。纸屑用 12 个 span + CSS 变量随机角度，不需要 canvas。"
     }
   ]
 };

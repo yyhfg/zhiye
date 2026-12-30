@@ -1,6 +1,6 @@
 # 织页 · 网页提示词库
 
-**114 条写给 AI 的网页制作提示词 · 22 大分类 · 5 类场景 · 先看效果图还能互动试玩 · 一键复制 · 零依赖纯静态**
+**109 条写给 AI 的网页制作提示词 · 21 大分类 · 5 类场景 · 先看效果图还能互动试玩 · 一键复制 · 零依赖纯静态**
 
 [在线体验](https://OWNER.github.io/REPO/) · [投稿提示词](https://github.com/OWNER/REPO/issues/new?template=submit-prompt.yml) · [参与贡献](CONTRIBUTING.md)
 
@@ -12,7 +12,7 @@
 
 「织页」是一个**纯静态的网页提示词素材站**：不需要注册、不需要后端，打开网页就能按分类浏览、搜索提示词，点一下直接复制，粘贴给 **豆包、Claude、Codex、Gemini、Grok、DeepSeek** 等能写代码的 AI Agent，就能生成可以直接在浏览器里打开预览的 HTML。
 
-不是让 AI 画图、也不是让 AI 拍视频——**是让 AI 给你做网页**：按钮、页脚、导航、首页首屏、卡片、表单、弹窗、开场动画、加载过渡、滚动动效、整站风格，还有苹果系列、电商页面、个人简历、节日特效（比如抖音爆款 3D 粒子圣诞树）、PPT 系列、图标组件、前端开发、后端开发、部署到自己的域名（¥5 一次性付费的付费提示词）和桌宠代码（抖音很火的 DeepSeek 大肥鱼、豆包、ChatGPT、像素猫、柴犬桌宠），都给你写好了提示词。
+不是让 AI 画图、也不是让 AI 拍视频——**是让 AI 给你做网页**：按钮、页脚、导航、首页首屏、卡片、表单、弹窗、开场动画、加载过渡、滚动动效、整站风格，还有苹果系列、电商页面、个人简历、节日特效（比如抖音爆款 3D 粒子圣诞树）、PPT 系列、图标组件、前端开发、后端开发、部署到自己的域名（¥5 一次性付费的付费提示词），都给你写好了提示词。
 
 每条提示词都整理成了 **一段可以直接粘贴的中文指令 + 一条中文使用说明 + 推荐 Agent + 一张效果预览图**，先看画面再复制；点「▶ 试玩」还能直接把迷你演示页跑起来，按钮能按、卡片能悬停、圣诞树在转——看到的就是提示词生成的样子。把颜色、文案、品牌名换成自己的，一条提示词可以衍生出一整套网页。
 
@@ -41,17 +41,16 @@
 | 💻 前端开发 | 代码 | 6 | 登录表单校验、列表页搜索分页、fetch 请求封装、响应式卡片网格、可访问弹窗、深浅色主题 |
 | 🗄️ 后端开发 | 代码 | 6 | Express CRUD、MySQL 表设计、JWT 鉴权、文件上传、OpenAPI 文档、限流与缓存中间件 |
 | 🚀 部署上线 | 代码 | 4 | 部署到自己的域名（¥5 付费）、SEO 一次性落地页、Nginx + HTTPS、上线前检查清单 |
-| 🐟 桌宠代码 | 代码 | 5 | DeepSeek 大肥鱼桌宠、豆包桌宠、ChatGPT 桌宠、像素猫猫、柴犬桌宠（纯 HTML 挂件） |
 
-按类型汇总：**组件 35 条 · 页面 26 条 · 动效 19 条 · 风格 13 条 · 代码 21 条**。
+按类型汇总：**组件 35 条 · 页面 26 条 · 动效 19 条 · 风格 13 条 · 代码 16 条**。
 
 ## 🧰 功能
 
-- **效果预览图**：114 条提示词每条都配一张 640×400 的预览画面，卡片上先看效果，详情弹窗里看大图
-- **互动演示**：同一条提示词还配了一个迷你演示页 `previews/<id>.html`，点卡片上的「▶ 试玩」或弹窗里的「▶ 互动演示」就会真的跑起来——按钮有水波纹与 hover 反馈、tab/chip 能切换、复制按钮有反馈、横向画廊箭头能翻页、圣诞树在转、桌宠在飘；还能「↻ 重播」或「↗ 全屏打开」单独体验
+- **效果预览图**：109 条提示词每条都配一张 640×400 的预览画面，卡片上先看效果，详情弹窗里看大图
+- **互动演示**：同一条提示词还配了一个迷你演示页 `previews/<id>.html`，点卡片上的「▶ 试玩」或弹窗里的「▶ 互动演示」就会真的跑起来——按钮有水波纹与 hover 反馈、tab/chip 能切换、复制按钮有反馈、横向画廊箭头能翻页、圣诞树在转；还能「↻ 重播」或「↗ 全屏打开」单独体验
 - **付费提示词**：`deploy-01 部署到自己的域名` 是 ¥5 一次性买断的付费提示词——卡片和弹窗里都是锁定态，点「¥5 解锁」走付款弹窗，解锁状态记在浏览器本地（`localStorage`），解锁后永久可复制；把收款码放到 `assets/pay-qr.png` 即可显示
 - **关键词搜索**：标题、提示词正文、标签、适用工具、分类名都能搜，多个关键词空格分隔
-- **筛选**：组件 / 页面 / 动效 / 风格 / 代码切换，22 个分类，加「我的收藏」筛选
+- **筛选**：组件 / 页面 / 动效 / 风格 / 代码切换，21 个分类，加「我的收藏」筛选
 - **一键复制**：卡片和详情弹窗里都能直接复制整段提示词
 - **收藏**：点卡片上的 ♡ 收藏，保存在浏览器本地（localStorage）
 - **随机灵感**：没思路时随机抽一条
@@ -84,7 +83,7 @@ python -m http.server 8080
 │   ├── style.css                       # 样式（深浅色主题变量）
 │   ├── app.js                          # 交互逻辑（原生 JS，无任何依赖）
 │   ├── favicon.svg                     # 站点图标
-│   ├── previews/                       # 114 张效果预览缩略图（640×400 PNG）
+│   ├── previews/                       # 109 张效果预览缩略图（640×400 PNG）
 │   ├── og-cover.png                    # 社交分享封面（1200×630）
 │   └── preview.png                     # README 预览截图
 ├── data/
@@ -93,7 +92,7 @@ python -m http.server 8080
 │   └── <id>.html                       # 每条提示词对应的迷你演示页（截图成缩略图 + 弹窗里互动试玩）
 ├── scripts/
 │   ├── build-previews.mjs              # 把 scripts/previews-*.mjs 写成 previews/*.html
-│   └── previews-a..j.mjs               # 114 个迷你演示页的源码（按分类分组）
+│   └── previews-a..j.mjs               # 109 个迷你演示页的源码（按分类分组）
 ├── .github/
 │   └── ISSUE_TEMPLATE/
 │       └── submit-prompt.yml           # 投稿表单
@@ -162,7 +161,7 @@ msedge --headless=new --window-size=640,400 --screenshot="assets/previews/button
 
 ## English
 
-**ZhiYe (织页) — Web Prompt Library** — a zero-dependency static gallery of 114 curated prompts for building websites with AI (buttons, footers, navbars, heroes, cards, forms, modals, splash screens, loaders, scroll effects, page styles, Apple-style sections, e-commerce pages, resumes, holiday effects like a 3D particle Christmas tree, PPT decks, icon components, front-end & back-end code, domain deployment and desktop-pet widgets such as the DeepSeek chubby fish, Doubao, ChatGPT, pixel cat and Shiba). Every prompt ships with a preview image plus a live, interactive mini demo you can hover and click; one premium prompt (deploy to your own domain) is unlocked with a one-off ¥5 purchase. Search, filters, favorites, copy-to-clipboard, dark mode and shareable deep links. Plain HTML / CSS / JavaScript, hosted on GitHub Pages.
+**ZhiYe (织页) — Web Prompt Library** — a zero-dependency static gallery of 109 curated prompts for building websites with AI (buttons, footers, navbars, heroes, cards, forms, modals, splash screens, loaders, scroll effects, page styles, Apple-style sections, e-commerce pages, resumes, holiday effects like a 3D particle Christmas tree, PPT decks, icon components, front-end & back-end code and domain deployment). Every prompt ships with a preview image plus a live, interactive mini demo you can hover and click; one premium prompt (deploy to your own domain) is unlocked with a one-off ¥5 purchase. Search, filters, favorites, copy-to-clipboard, dark mode and shareable deep links. Plain HTML / CSS / JavaScript, hosted on GitHub Pages.
 
 - Live demo: <https://OWNER.github.io/REPO/>
 - Data lives in [`data/prompts.js`](data/prompts.js) — add an entry to contribute.
