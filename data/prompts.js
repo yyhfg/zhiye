@@ -7,7 +7,7 @@
 window.PROMPT_LIBRARY = {
   "name": "织页",
   "tagline": "网页提示词库",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "updated": "2026-12-30",
   "types": [
     { "id": "all",       "name": "全部", "icon": "🗂" },
@@ -33,9 +33,10 @@ window.PROMPT_LIBRARY = {
     { "id": "apple",    "name": "苹果系列", "type": "style",     "icon": "🍎", "desc": "Apple 官网同款：大留白、毛玻璃导航、胶囊按钮、发布会开场" },
     { "id": "ecom",     "name": "电商页面", "type": "page",      "icon": "🛒", "desc": "商城首页、商品详情、秒杀活动、购物车、支付成功" },
     { "id": "resume",   "name": "个人简历", "type": "page",      "icon": "📋", "desc": "极简简历、程序员终端风、作品集、时间线、A4 打印" },
-    { "id": "festival", "name": "节日特效", "type": "motion",    "icon": "🎄", "desc": "抖音爆款粒子圣诞树、纯 CSS 圣诞树、圣诞贺卡、跨年烟花" },
+    { "id": "festival", "name": "跨年特效", "type": "motion",    "icon": "🎆", "desc": "跨年倒计时烟花、跨年祝福贺卡、3D 粒子特效" },
     { "id": "ppt",      "name": "PPT 系列", "type": "page",      "icon": "📊", "desc": "个人会议、讲义、简历、课件、开会、项目总结的 PPT 提示词" },
     { "id": "icon",     "name": "图标组件", "type": "component", "icon": "💠", "desc": "线性 SVG 图标库、动态图标、图标选择器、可复用组件" },
+    { "id": "utility",  "name": "实用代码", "type": "code",      "icon": "🧰", "desc": "复制就能用的前端工具：一键复制、防抖节流、本地存储、密码生成、金额大写、拖拽排序、JSON 工具、日历、无限滚动、图片压缩、抽奖转盘、颜色工具" },
     { "id": "frontend", "name": "前端开发", "type": "code",      "icon": "💻", "desc": "表单校验、列表分页、请求封装、弹窗组件、主题切换" },
     { "id": "backend",  "name": "后端开发", "type": "code",      "icon": "🗄️", "desc": "REST API、表设计、JWT 鉴权、文件上传、接口文档、限流缓存" },
     { "id": "deploy",   "name": "部署上线", "type": "code",      "icon": "🚀", "desc": "部署到自己的域名、DNS 解析、HTTPS、搜索引擎收录" }
@@ -832,16 +833,6 @@ window.PROMPT_LIBRARY = {
       "note": "抖音那棵树的三个要素：发光粒子圆锥 + 绕轴旋转的透视感 + 飘雪和星星。不用 Three.js，Canvas 2D 自己算 (x/z) 透视就够；粒子别超过 2000，手机才不卡。"
     },
     {
-      "id": "festival-02",
-      "title": "纯 CSS 3D 旋转圣诞树 · 彩灯闪烁 + 星星",
-      "cat": "festival",
-      "type": "motion",
-      "tags": ["圣诞树", "CSS 3D", "旋转", "彩灯"],
-      "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
-      "prompt": "请用单个 HTML 文件做一棵只用 CSS 实现的旋转圣诞树（不用 Canvas、不引库）：1. 深蓝径向渐变背景 + 几颗白色小圆点当雪；2. 树身由 4 层三角形叠成（每层用 clip-path: polygon(50% 0, 100% 100%, 0 100%) 的 div，宽度从 210px 递减到 92px，从下往上叠），每层用 linear-gradient 做左右明暗做出圆柱立体感，颜色深绿 → 翠绿；3. 树顶一颗金色 ★（text-shadow 发光），带 2 秒一次的缩放闪烁；4. 树上 10 个彩色小圆灯（红、金、蓝、粉、青），box-shadow 发光，用 animation-delay 错峰闪烁；5. 树干用棕色渐变矩形，树底一圈淡蓝光晕；6. 整棵树放在 perspective: 600px 的容器里，绕 Y 轴 8 秒匀速旋转（@keyframes spin），鼠标悬停暂停；7. 底部金色发光字『Merry Christmas』；8. @media (prefers-reduced-motion: reduce) 时停止旋转和闪烁。输出完整代码。",
-      "note": "纯 CSS 树的诀窍是『分层 + 渐变明暗』：4 层三角形从大到小叠出圆锥感，再用左右渐变假装立体。彩灯用 animation-delay 错峰，别用 JS 定时器。"
-    },
-    {
       "id": "festival-03",
       "title": "圣诞雪夜贺卡 · 点击拆信 + 飘雪祝福",
       "cat": "festival",
@@ -970,6 +961,126 @@ window.PROMPT_LIBRARY = {
       "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
       "prompt": "请用单个 HTML 文件做一面 App 图标展示墙：1. 浅灰 #f1f3f8 背景，3 列 × 2 行共 6 个图标（相机、音乐、笔记、天气、日历、钱包），每个图标 96px × 96px、border-radius 24px、下方 10px 名称；2. 每个图标用不同的双色渐变底（例如相机橙 → 粉、音乐紫 → 蓝、天气蓝 → 青），中间放一个 40px 的 emoji 或白色线性 SVG 图标；3. 用 ::before 加一层从左上到透明的白色渐变高光（opacity .4），::after 加底部内阴影，做出 iOS 图标的立体感；4. 投影用 0 14px 26px -10px 与主色相同的半透明颜色；5. 鼠标悬停时图标上浮 4px、放大 1.04 并加深投影；点击图标把它的 CSS 渐变代码复制到剪贴板并提示『已复制 ✓』；6. 副标题用等宽小字写出关键参数。输出完整代码。",
       "note": "App 图标的高级感来自四层：双色渐变底、左上角白色高光、底部内阴影、同色投影。圆角用 24px 左右（约 25%），太大了像胶囊。"
+    },
+    {
+      "id": "util-01",
+      "title": "一键复制按钮 · Clipboard API + 降级 + Toast 反馈",
+      "cat": "utility",
+      "type": "code",
+      "tags": ["一键复制", "Clipboard", "Toast", "工具函数"],
+      "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
+      "prompt": "请用单个 HTML 文件写一个『一键复制』的完整示例（内联 CSS 和 JS，不引库）：1. 中间一张卡片，卡片里放一个代码块（pre，深色底 #0f1220、圆角、可滚动，里面是一段 4 行的安装命令和一小段 JSON），代码块右上角一个小的『复制』按钮；2. 卡片下面再放一个主按钮『📋 复制全部内容』；3. 写一个 copyText(text) 工具函数：优先用 navigator.clipboard.writeText，失败或浏览器不支持时降级为创建隐藏 textarea + select + document.execCommand('copy')，统一返回 Promise（true / false）；4. 复制成功：按钮文案变成『已复制 ✓』并变绿，1.5 秒后恢复原样；同时屏幕底部中间滑出一条深色圆角 Toast『已复制到剪贴板』，1.4 秒后淡出；5. 复制失败：按钮变红显示『复制失败』，Toast 显示『请手动选中文字复制』；6. 连续点击只保留一个 Toast，不要叠加；7. 按钮高度至少 44px，手机上也好点。输出完整代码，并注释 copyText 的降级逻辑。",
+      "note": "navigator.clipboard 只在 https 或 localhost 下可用，本地双击打开会失败，所以要保留 execCommand 降级；复制后一定要给反馈，用户才知道成功了。"
+    },
+    {
+      "id": "util-02",
+      "title": "防抖 & 节流 · debounce / throttle 实时搜索对比",
+      "cat": "utility",
+      "type": "code",
+      "tags": ["防抖", "节流", "搜索", "性能优化"],
+      "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
+      "prompt": "请用单个 HTML 文件做一个『防抖 vs 节流』可视化演示（内联 CSS 和 JS，不引库）：1. 顶部一个搜索框（placeholder 写『快速输入：苹果』），下面左右两个并排面板：左边『防抖 300ms · 已发请求 N 次』，右边『节流 300ms · 已发请求 M 次』；2. 手写两个工具函数：debounce(fn, delay) 和 throttle(fn, interval)（throttle 用时间戳实现，两者都保留 this 和参数，debounce 带 cancel 方法）；3. 搜索框的 input 事件同时触发两个版本：各自累计次数，并在面板里显示最近一次『请求』的关键词（从 10 条假数据里 filter 出匹配项显示 2 条，没匹配显示『无结果』）；4. 底部一条 600px 宽的时间轴：每次请求在轴的当前位置打一个紫点（防抖）或蓝点（节流），最多保留 24 个点；5. 最下面两张小说明卡：防抖 = 停止输入后再执行，适合搜索框、表单校验；节流 = 固定间隔最多执行一次，适合滚动、resize、拖拽；6. 浅色背景，紫色 #6d3bf5 强调色。输出完整代码。",
+      "note": "搜索框用防抖（等用户停手再发请求），滚动和 resize 用节流（固定频率执行）；debounce 返回的函数记得带 cancel，组件卸载时用得上。"
+    },
+    {
+      "id": "util-03",
+      "title": "localStorage 封装 · 过期时间 + JSON + 命名前缀",
+      "cat": "utility",
+      "type": "code",
+      "tags": ["localStorage", "缓存", "过期时间", "工具函数"],
+      "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
+      "prompt": "请用单个 HTML 文件写一个带过期时间的 localStorage 工具并配上演示（内联 CSS 和 JS，不引库）：1. 先写 storage 对象：set(key, value, ttlSeconds)、get(key, defaultValue)、remove(key)、keys()、clear()；所有 key 自动加前缀 app:；存进去的值包成 {v: 原值, e: 过期时间戳或 null}；get 时如果 e 已过期要自动 remove 并返回 defaultValue；读写都用 try/catch 包住（隐私模式可能抛错）；2. 演示一：一张『每日福利』卡片，按钮『🎁 领取今日福利』，点击后写入一条 10 秒过期的记录，按钮变灰显示倒计时『10s 后可再领』并逐秒递减，到 0 恢复可点；3. 演示二：一个输入框 + 『保存（不过期）』按钮，可以写自定义 key；4. 底部一个表格实时列出 localStorage 里所有 app: 开头的键：Key、值（截断 24 字）、剩余有效期（每 500ms 刷新，过期显示已过期）；5. 每行右侧一个删除按钮；6. 浅色卡片设计。输出完整代码。",
+      "note": "localStorage 只能存字符串，对象要先 JSON.stringify；加统一前缀方便一次清空，带过期时间适合存登录态、优惠券、一次性提示。"
+    },
+    {
+      "id": "util-04",
+      "title": "随机密码生成器 · 长度滑杆 + 强度条 + 一键复制",
+      "cat": "utility",
+      "type": "code",
+      "tags": ["密码生成", "crypto", "强度", "工具"],
+      "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
+      "prompt": "请用单个 HTML 文件做一个随机密码生成器（内联 CSS 和 JS，不引库）：1. 深色渐变背景（#0d1020 → #171b33），中间一张玻璃质感卡片；2. 顶部一个只读密码框（等宽字体 24px、字距 2px、青色 #5eead4），右侧『📋 复制』按钮（复制成功变『已复制 ✓』）；3. 一条长度滑杆 8–32（默认 16），右侧显示当前数字；4. 四个开关：大写字母 A-Z、小写字母 a-z、数字 0-9、符号 !@#$%^&*，至少保留一项（关到最后一个时禁止关闭并抖动提示）；5. 用 crypto.getRandomValues 取随机数（不要用 Math.random），每种选中的字符集至少取 1 个，最后用 Fisher-Yates 洗牌打乱；6. 强度条：按长度和字符种类估算熵（bits = 长度 × log2(字符集大小)），分 弱 / 中 / 强 / 极强 四档（红、黄、绿、青），下方小字『约需 X 年才能暴力破解』（按每秒 100 亿次估算）；7. 底部一个『✨ 重新生成』按钮，打开页面和每次改选项时自动生成。输出完整代码。",
+      "note": "密码必须用 crypto.getRandomValues 而不是 Math.random；每种字符集至少取一个再洗牌打乱，才不会出现有符号但没数字的情况。"
+    },
+    {
+      "id": "util-05",
+      "title": "金额格式化工具 · 人民币大写 + 千分位 + 百分比",
+      "cat": "utility",
+      "type": "code",
+      "tags": ["人民币大写", "千分位", "金额", "工具函数"],
+      "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
+      "prompt": "请用单个 HTML 文件写一个金额格式化演示（内联 CSS 和 JS，不引库）：1. 写 3 个工具函数：formatMoney(n) 返回千分位 + 两位小数（支持字符串和负数，如 16800.5 → 16,800.50）、toRMB(n) 人民币大写（支持到万亿，正确处理零和整：0 → 零元整，10 → 壹拾元整，100800.05 → 壹拾万零捌佰元零伍分，100000000 → 壹亿元整）、toPercent(part, total, digits) 百分比；2. 页面顶部一个大输入框（默认 16800.5），下面三张结果卡片实时更新：『千分位』显示 ¥16,800.50，『人民币大写』显示 壹万陆仟捌佰元伍角整，『占比』显示它占 200000 的百分比；3. 大写卡片右下角有『复制』按钮；4. 结果下方一排快捷金额按钮：0.01、10、100、1000.1、16800.5、100800.05、1234567890.12，点击填入输入框；5. 输入非法字符时输入框变红并显示『请输入有效数字』；6. 浅色背景 + 白色卡片 + 琥珀色强调。输出完整代码，toRMB 要能通过上面所有边界用例。",
+      "note": "人民币大写的坑在『零』的合并和『整』的处理：先处理小数部分，整数部分按 4 位一节（亿 / 万）转换，低位节不足千位时前面补零；财务、发票、合同都用得上。"
+    },
+    {
+      "id": "util-06",
+      "title": "拖拽排序列表 · HTML5 Drag & Drop + 触摸 + 自动保存",
+      "cat": "utility",
+      "type": "code",
+      "tags": ["拖拽", "排序", "Drag", "交互"],
+      "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
+      "prompt": "请用单个 HTML 文件做一个可拖拽排序的待办列表（内联 CSS 和 JS，不引库）：1. 6 张待办卡片，每张：左侧拖拽手柄 ⠿、序号 1–6、标题（买咖啡豆 / 写周报 / 回复邮件 / 订机票 / 备份照片 / 交水电费）；卡片白底、圆角 12px、悬停有投影；2. 用 HTML5 原生拖拽实现排序：draggable 的 dragstart / dragover / drop / dragend，拖动中卡片半透明（opacity .4），经过其他卡片时用 getBoundingClientRect 判断鼠标在中线上面还是下面，实时把卡片插入到正确位置（insertBefore 移动 DOM 节点），放下后重新计算序号；3. 触摸设备用 pointerdown / pointermove / pointerup 也能拖：卡片跟随手指 translate 移动，其他卡片实时让位；4. 排序结果写入 localStorage，刷新页面顺序不变；5. 顶部右侧一个『重置顺序』小按钮；6. 拖动时禁止选中文字（user-select: none）。输出完整代码。",
+      "note": "HTML5 拖拽在手机上不生效，所以要补一套 pointer 事件；判断插到前面还是后面，看指针相对目标卡片中线（top + height / 2）的位置就行。"
+    },
+    {
+      "id": "util-07",
+      "title": "JSON 格式化工具 · 美化 / 压缩 / 语法着色 / 错误定位",
+      "cat": "utility",
+      "type": "code",
+      "tags": ["JSON", "格式化", "校验", "工具"],
+      "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
+      "prompt": "请用单个 HTML 文件做一个 JSON 在线工具（内联 CSS 和 JS，不引库）：1. 左右分栏各占一半：左边 textarea 输入框（等宽字体 12px，高度撑满），右边 pre 结果区（深色代码块 #0f1220，带语法着色：key 紫色、字符串绿色、数字蓝色、布尔和 null 橙色）；2. 顶部工具栏：『格式化』『压缩』『复制』『清空』四个按钮，以及缩进选择（2 空格 / 4 空格 / Tab）；3. 点『格式化』用 JSON.parse 校验：成功则按所选缩进 JSON.stringify 输出并着色，同时右上角显示『✓ 合法 JSON · 字符 128 · 行 8 · 键 5』；失败则右侧显示红色错误条『第 X 行第 Y 列：Unexpected token…』，并按错误信息里的 position 换算行列；4. 『压缩』输出一行紧凑 JSON；『复制』按钮复制成功变『已复制 ✓』；5. 输入框默认填入一段 3 层嵌套的示例 JSON（含数组、布尔、null、中文）；6. 浅色页面外壳 + 深色结果区。输出完整代码。",
+      "note": "JSON.parse 的报错信息里带 position，可以用它换算行列给用户定位；着色只要在 stringify 的结果上用正则给 key、字符串、数字套 span，别自己手写解析器。"
+    },
+    {
+      "id": "util-08",
+      "title": "日历组件 · 月视图 + 今天高亮 + 选日期 + 节日角标",
+      "cat": "utility",
+      "type": "code",
+      "tags": ["日历", "月视图", "日期", "组件"],
+      "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
+      "prompt": "请用单个 HTML 文件做一个月视图日历组件（内联 CSS 和 JS，不引库）：1. 白色圆角卡片，7 列网格；顶部一行：‹ 上一月、居中年月标题『2026 年 12 月』、下一月 ›，右侧一个『今天』按钮；2. 星期表头：一 二 三 四 五 六 日（周一开头，周六周日的字用紫色）；3. 固定 6 行 × 7 列日期：本月日期正常显示，上月 / 下月补齐的日期淡灰；今天用实心紫色圆底白字；选中的日期用 2px 紫色描边；4. 点击任意一天：选中它，卡片底部一行小字显示『已选：2026-12-30 星期三』；5. 节日角标：写死一个小对象（2026-12-31 跨年、2027-01-01 元旦 等），有节日的日期右上角加一个 6px 红色小圆点；6. 全部用 Date 手写计算，注意跨年、每月天数和闰年（2028 年 2 月 29 天）；7. 切换月份时保留选中的日期；8. 浅色背景，圆角格子，hover 有淡紫色底。输出完整代码。",
+      "note": "月视图的核心是一行：const first = new Date(y, m, 1); const offset = (first.getDay() + 6) % 7; 然后 42 个格子从 1 - offset 开始排；周一开头时把 getDay() 的周日 0 挪到最后。"
+    },
+    {
+      "id": "util-09",
+      "title": "无限滚动加载 · IntersectionObserver + 骨架屏 + 到底提示",
+      "cat": "utility",
+      "type": "code",
+      "tags": ["无限滚动", "IntersectionObserver", "加载更多", "列表"],
+      "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
+      "prompt": "请用单个 HTML 文件做一个无限滚动列表页（内联 CSS 和 JS，不引库）：1. 页面中间一列卡片（最大宽度 460px），每张卡片：左侧 72×72 的渐变色封面块（按序号循环 6 套渐变）+ 右侧标题、一句摘要、日期；2. 用 60 条假数据（标题如『灵感碎片 #12』，摘要一句话），初始渲染 6 条；3. 列表底部放一个哨兵 div，用 IntersectionObserver（rootMargin 200px）监听：进入视口且不在加载中时，先显示 3 个骨架屏占位卡片，setTimeout 600ms 后移除并追加下 6 条；4. 显示进度『已加载 18 / 60 条』；5. 60 条加载完：断开 observer，把哨兵换成一行居中灰字『— 已经到底啦 —』；6. 加载中用 loading 标志位忽略重复触发；7. 页面右下角一个悬浮圆形按钮『↑』回到顶部（平滑滚动）；8. 浅色背景 + 柔和阴影卡片。输出完整代码。",
+      "note": "别监听 scroll 事件算 scrollTop，容易卡；IntersectionObserver + 底部哨兵是最省事的写法，rootMargin 提前 200px 开始加载，体验更顺。"
+    },
+    {
+      "id": "util-10",
+      "title": "图片压缩工具 · Canvas 压缩 + 体积对比 + 下载",
+      "cat": "utility",
+      "type": "code",
+      "tags": ["图片压缩", "Canvas", "上传", "FileReader"],
+      "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
+      "prompt": "请用单个 HTML 文件做一个图片压缩工具（内联 CSS 和 JS，不引库）：1. 顶部一个虚线拖拽上传区（点击或拖入图片，input type=file accept=image/*，dragover 时高亮）；2. 选图后：FileReader 读成 dataURL → new Image → 画到 canvas → canvas.toBlob(cb, 'image/jpeg', quality) 压缩；3. 左右两张对比卡片：左边『原图』显示缩略图、文件名、原始宽高、原始体积；右边『压缩后』显示压缩图、宽高、压缩后体积，并用绿色大字显示『节省 72%』；4. 控制条：质量滑杆 0.1–0.95（默认 0.7，实时显示数值）、最大边长 300–2560px（默认 1920，超出等比缩小）、格式切换 JPEG / WebP；5. 右下角『⬇ 下载压缩后的图片』按钮（a 标签 download）；6. 没选图时页面上有一个『先用示例图试试』按钮：用 canvas 现画一张 1600×1000 的渐变色块图并用 toBlob 生成 File，自动跑一遍完整压缩流程（不依赖外部图片）；7. 浅色卡片设计。输出完整代码。",
+      "note": "压缩三步：FileReader → Image → canvas.toBlob(quality)。toBlob 是异步的，要包成 Promise；导出 JPEG 前记得先铺一层白底，否则透明 PNG 会变黑。"
+    },
+    {
+      "id": "util-11",
+      "title": "随机抽奖转盘 · Canvas 绘制 + 缓动停止 + 不重复中奖",
+      "cat": "utility",
+      "type": "code",
+      "tags": ["抽奖", "转盘", "Canvas", "随机"],
+      "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
+      "prompt": "请用单个 HTML 文件做一个随机抽奖转盘（内联 CSS 和 JS，不引库）：1. 用 Canvas 2D 画一个直径 300px 的圆盘：8 个扇区，颜色按 红 / 橙 / 黄 / 绿 / 青 / 蓝 / 紫 / 粉 循环，扇区之间用 2px 白色分隔线；每个扇区中央沿半径方向旋转写上奖品名：一等奖、谢谢参与、二等奖、再来一次、三等奖、优惠券、谢谢参与、神秘周边；2. 圆盘正中一个白色圆形底座 + 红色圆形『抽奖』按钮（带投影，hover 放大 1.05）；3. 点击开始旋转：requestAnimationFrame + easeOutCubic 缓动，总时长 4 秒，旋转 5–7 圈 + 随机角度，最终角度必须让顶部指针落在某个扇区中心 ±30% 的范围内，保证指针指的奖品就是中奖结果；4. 抽完弹出结果弹窗：奖品图标 + 奖品名 + 『再抽一次』按钮，谢谢参与时文案换成『差一点点，再来一次吧』；5. 一个『不重复中奖』开关：打开后一、二、三等奖中过的扇区置灰并从候选里剔除，重新计算角度；6. 顶部小字『剩余机会：5 次』，抽完禁用按钮；7. 浅色背景，喜庆但不刺眼的红金配色。输出完整代码。",
+      "note": "转盘的关键是『先定结果再算角度』：先随机选中奖扇区，再算出让该扇区中心对准顶部指针的最终角度；用 easeOutCubic 让最后几圈慢下来，才有转盘的手感。"
+    },
+    {
+      "id": "util-12",
+      "title": "颜色工具 · HEX ↔ RGB + WCAG 对比度 + 自动配色板",
+      "cat": "utility",
+      "type": "code",
+      "tags": ["颜色", "HEX", "对比度", "调色板"],
+      "tools": ["豆包", "Claude", "Codex", "Gemini", "Grok", "DeepSeek"],
+      "prompt": "请用单个 HTML 文件做一个颜色工具小面板（内联 CSS 和 JS，不引库）：1. 顶部一个 80px 高的圆角色块实时显示当前颜色，右边是原生 input type=color 取色器和一个 HEX 输入框（自动转大写，支持 3 位简写如 #f0a）；2. 写 4 个工具函数：hexToRgb(hex)、rgbToHex(r,g,b)、luminance(hex)（WCAG 相对亮度）、contrastRatio(hex1, hex2)；3. 下方三张结果卡片：RGB 值『rgb(109, 59, 245)』带复制按钮、HSL 值『hsl(256, 90%, 60%)』带复制按钮、对比度卡片显示『与白色对比 3.1:1 ✗』和『与黑色对比 6.8:1 ✓ AA』两个徽章（比值 ≥ 4.5 绿色 ✓ 通过 AA，否则红色 ✗）；4. 再往下『自动配色板』：根据当前颜色自动生成 5 个同色相不同明度的色块（从浅到深）+ 1 个互补色块（色相 +180°），每块下面写 HEX，点击色块复制并提示『已复制 ✓』；5. 输入非法 HEX 时输入框红框并保留上一个有效颜色；6. 浅色卡片布局。输出完整代码。",
+      "note": "对比度公式：相对亮度 L = 0.2126R + 0.7152G + 0.0722B（RGB 要先做 sRGB 线性化），对比度 = (L亮 + 0.05) / (L暗 + 0.05)；做无障碍配色时拿它自查。"
     },
     {
       "id": "frontend-01",

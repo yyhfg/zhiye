@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>预览</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#1d1a15;background:#f7f5f0;font-size:13px;-webkit-font-smoothing:antialiased}
+
+/* —— 互动反馈（通用）—— */
+a,button,[role="button"]{cursor:pointer}
+[class*="btn"],[class*="button"],[class*="pill"],[class*="cta"],[class*="link"],[class*="chip"],[class*="tab"],[class*="tag"],[class*="card"],[class*="opt"],[class*="go"],[class*="buy"],[class*="add"]{cursor:pointer;transition:filter .16s ease,box-shadow .16s ease}
+[class*="btn"]:hover,[class*="button"]:hover,[class*="pill"]:hover,[class*="cta"]:hover,[class*="link"]:hover{filter:brightness(1.09)}
+[class*="card"]:hover,[class*="opt"]:hover,[class*="go"]:hover,[class*="buy"]:hover,[class*="add"]:hover{filter:brightness(1.04)}
+[class*="btn"]:active,[class*="button"]:active,[class*="pill"]:active,[class*="go"]:active,[class*="buy"]:active,[class*="add"]:active{filter:brightness(.93)}
+
+</style>
+</head>
+<body>
+<style>
+.w{height:100%;background:#f7f5f0;font-family:"Microsoft YaHei",system-ui,sans-serif;overflow:hidden;position:relative}
+.scroll{height:100%;overflow-y:auto;padding:14px 0 22px}
+.bar{display:flex;justify-content:space-between;width:440px;margin:0 auto 10px;font-size:10.5px;color:#8b8476}
+.bar b{color:#6d3bf5;font-family:Consolas,monospace}
+.list{width:440px;margin:0 auto;display:flex;flex-direction:column;gap:9px}
+.card{display:flex;gap:12px;background:#fff;border-radius:14px;padding:9px;box-shadow:0 12px 26px -20px rgba(30,20,80,.4);border:1px solid #ece7f6}
+.cov{width:72px;height:72px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
+.card h4{margin:2px 0 4px;font-size:12.5px;color:#1d1a15}
+.card p{margin:0;font-size:10.5px;color:#8b8476;line-height:1.55}
+.card small{display:block;margin-top:4px;font-size:9.5px;color:#b6aecb}
+.sk{display:flex;gap:12px;background:#fff;border-radius:14px;padding:9px;border:1px solid #ece7f6}
+.sk i{display:block;border-radius:8px;background:linear-gradient(90deg,#eee9f7 25%,#f8f5fd 37%,#eee9f7 63%);background-size:400% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-400% 0}}
+.end{text-align:center;font-size:10.5px;color:#b6aecb;padding:8px 0}
+.top{position:absolute;right:16px;bottom:16px;width:36px;height:36px;border-radius:50%;background:#1d1a15;color:#fff;display:grid;place-items:center;font-size:15px;cursor:pointer;box-shadow:0 10px 20px -8px rgba(0,0,0,.4);border:0}
+</style>
+<div class="w">
+ <div class="scroll" id="scroll">
+  <div class="bar"><span>发现 · 灵感流</span><span>已加载 <b id="cnt">6</b> / 60 条</span></div>
+  <div class="list" id="list"></div>
+  <div class="end" id="end">↓ 继续往下滑，自动加载更多</div>
+ </div>
+ <button class="top" id="top" type="button" title="回到顶部">↑</button>
+</div>
+<script>
+(function(){
+  var scroll=document.getElementById('scroll'),list=document.getElementById('list'),end=document.getElementById('end'),cnt=document.getElementById('cnt');
+  var grads=['linear-gradient(135deg,#6d3bf5,#c084fc)','linear-gradient(135deg,#f97316,#fbbf24)','linear-gradient(135deg,#0ea5e9,#22d3ee)','linear-gradient(135deg,#10b981,#34d399)','linear-gradient(135deg,#ec4899,#f472b6)','linear-gradient(135deg,#334155,#64748b)'];
+  var icons=['✦','✎','☁','♫','♥','☺'];
+  var total=60,loaded=0,loading=false,io=null;
+  function card(i){
+    return '<div class="card"><div class="cov" style="background:'+grads[i%6]+'">'+icons[i%6]+'</div><div><h4>灵感碎片 #'+(i+1)+'</h4><p>把今天看到的一句话、一个画面、一个想法收进来，慢慢就拼成了自己的东西。</p><small>2026-12-'+(1+(i%28))+' · 收藏 '+(37+i*13%90)+'</small></div></div>';
+  }
+  function skeleton(){
+    return '<div class="sk"><i style="width:72px;height:72px"></i><div style="flex:1"><i style="width:60%;height:12px;margin:4px 0 8px"></i><i style="width:90%;height:10px;margin-bottom:6px"></i><i style="width:40%;height:10px"></i></div></div>';
+  }
+  function loadMore(){
+    if(loading||loaded>=total)return;
+    loading=true;
+    var tmp=document.createElement('div'); tmp.innerHTML=skeleton()+skeleton();
+    var frag=document.createDocumentFragment();
+    while(tmp.firstChild)frag.appendChild(tmp.firstChild);
+    list.appendChild(frag);
+    setTimeout(function(){
+      for(var i=loaded;i<loaded+6&&i<total;i++)list.appendChild(create(card(i)));
+      loaded=Math.min(total,loaded+6);
+      // 移除骨架
+      list.querySelectorAll('.sk').forEach(function(s){s.remove();});
+      cnt.textContent=loaded;
+      loading=false;
+      if(loaded>=total){end.textContent='— 已经到底啦 —'; if(io)io.disconnect();}
+    },600);
+  }
+  function create(html){var d=document.createElement('div');d.innerHTML=html;return d.firstChild;}
+  for(var i=0;i<6;i++)list.appendChild(create(card(i)));
+  loaded=6;cnt.textContent=6;
+  var sentinel=document.createElement('div');sentinel.style.height='1px';list.appendChild(sentinel);
+  io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)loadMore();});},{root:scroll,rootMargin:'200px'});
+  io.observe(sentinel);
+  document.getElementById('top').addEventListener('click',function(){scroll.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var rp = document.createElement('span');
+    rp.style.cssText = 'position:fixed;left:' + e.clientX + 'px;top:' + e.clientY + 'px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:rgba(109,59,245,.32);pointer-events:none;z-index:2147483647;transition:transform .45s ease-out,opacity .45s ease-out';
+    document.body.appendChild(rp);
+    requestAnimationFrame(function(){ rp.style.transform = 'scale(7)'; rp.style.opacity = '0'; });
+    setTimeout(function(){ rp.remove(); }, 480);
+
+    /* tab / chip 切换 */
+    var tab = t.closest('[role="tab"], .tab, .chip, .seg, [class*="tab-"]');
+    if (tab && tab.parentNode) {
+      var stateCls = null;
+      tab.classList.forEach(function(k){ if (/^(active|on|sel|selected|cur|current)$/.test(k)) stateCls = k; });
+      if (!stateCls) return;
+      Array.prototype.forEach.call(tab.parentNode.children, function(c){
+        if (c !== tab && c.classList) c.classList.remove(stateCls);
+      });
+      tab.classList.add(stateCls);
+    }
+
+    /* 开关 / 复选 */
+    var sw = t.closest('[role="switch"], [class*="switch"], [class*="toggle"]');
+    if (sw && !t.closest('button, [class*="btn"]')) sw.classList.toggle('on');
+
+    /* 复制按钮反馈 */
+    var btn = t.closest('button, [class*="btn"], [class*="button"], [class*="copy"]');
+    if (btn && !btn.dataset.ziBusy) {
+      var txt = (btn.textContent || '').trim();
+      if (txt && (txt.indexOf('复制') > -1 || /^copy/i.test(txt))) {
+        btn.dataset.ziBusy = '1';
+        var old = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        setTimeout(function(){ btn.textContent = old; delete btn.dataset.ziBusy; }, 1200);
+      }
+    }
+
+    /* 横向画廊箭头 */
+    var ar = t.closest('[class*="arrow"], [class*="prev"], [class*="next"]');
+    if (ar) {
+      var host = ar.parentNode;
+      for (var d = 0; d < 3 && host; d++) {
+        var track = host.querySelector && host.querySelector('[class*="strip"], [class*="track"], [class*="rail"], [class*="scroll"]');
+        if (track && track.scrollBy) {
+          var back = /prev|left|‹|←/.test(ar.className + ' ' + (ar.textContent || ''));
+          track.scrollBy({ left: (back ? -1 : 1) * 180, behavior: 'smooth' });
+          break;
+        }
+        host = host.parentNode;
+      }
+    }
+  }, true);
+})();
+</script>
+
+</body>
+</html>

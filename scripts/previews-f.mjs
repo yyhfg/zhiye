@@ -1,4 +1,4 @@
-// 预览页源码 F：节日特效（festival-01 ~ festival-04）
+// 预览页源码 F：跨年特效（festival-01、festival-03、festival-04）
 // 每个片段都是 640×400 视口下的一张“画面”，由 scripts/build-previews.mjs 写成 previews/<id>.html
 
 export default {
@@ -71,48 +71,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
  requestAnimationFrame(loop);
 })();
 </script>`,
-
-  'festival-02': `
-<style>
-.w{height:100%;background:radial-gradient(320px 220px at 50% 35%,#16306b,#050a1a 72%);position:relative;overflow:hidden;font-family:"Segoe UI","Microsoft YaHei",sans-serif}
-.s{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.75}
-.tree{position:absolute;left:50%;top:26px;margin-left:-110px;width:220px;height:280px}
-.lay{position:absolute;left:50%;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(90deg,#0d4a26,#1f8f4d 40%,#35c470 52%,#15753e 75%,#0a3a1e)}
-.l1{width:210px;height:100px;margin-left:-105px;top:120px}
-.l2{width:170px;height:90px;margin-left:-85px;top:78px}
-.l3{width:130px;height:80px;margin-left:-65px;top:40px}
-.l4{width:92px;height:70px;margin-left:-46px;top:8px}
-.star{position:absolute;left:50%;top:-20px;transform:translateX(-50%);font-size:30px;color:#ffd54a;text-shadow:0 0 14px #ffb300,0 0 30px #ff8a00;z-index:3}
-.light{position:absolute;width:8px;height:8px;border-radius:50%;z-index:4;box-shadow:0 0 9px currentColor,0 0 18px currentColor;background:currentColor}
-.trunk{position:absolute;left:50%;transform:translateX(-50%);top:252px;width:18px;height:28px;background:linear-gradient(90deg,#5a3418,#9a5b2c,#5a3418);border-radius:2px}
-.ground{position:absolute;left:50%;bottom:-6px;margin-left:-130px;width:260px;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,190,255,.25),transparent)}
-.tag{position:absolute;right:18px;top:16px;font-family:Consolas,monospace;font-size:9px;color:#8fb3ff;letter-spacing:.12em}
-.msg{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#ffd76a;font-weight:700;letter-spacing:.26em;text-indent:.26em;font-size:19px;text-shadow:0 0 16px rgba(255,180,40,.8)}
-</style>
-<div class="w">
- <span class="s" style="left:52px;top:44px"></span><span class="s" style="left:118px;top:88px"></span><span class="s" style="left:560px;top:60px"></span><span class="s" style="left:486px;top:120px"></span><span class="s" style="left:600px;top:186px"></span><span class="s" style="left:36px;top:180px"></span><span class="s" style="left:80px;top:270px"></span><span class="s" style="left:568px;top:286px"></span>
- <span class="tag">PURE CSS · rotateY 8s · 彩灯闪烁</span>
- <div class="tree">
-  <div class="ground"></div>
-  <div class="lay l1"></div>
-  <div class="lay l2"></div>
-  <div class="lay l3"></div>
-  <div class="lay l4"></div>
-  <div class="trunk"></div>
-  <span class="star">★</span>
-  <i class="light" style="left:52px;top:196px;color:#ff4b4b"></i>
-  <i class="light" style="left:148px;top:190px;color:#ffd54a"></i>
-  <i class="light" style="left:104px;top:170px;color:#4aa8ff"></i>
-  <i class="light" style="left:68px;top:150px;color:#ff7ac8"></i>
-  <i class="light" style="left:152px;top:132px;color:#5ef2c2"></i>
-  <i class="light" style="left:98px;top:116px;color:#ff4b4b"></i>
-  <i class="light" style="left:122px;top:96px;color:#ffd54a"></i>
-  <i class="light" style="left:86px;top:72px;color:#4aa8ff"></i>
-  <i class="light" style="left:126px;top:56px;color:#ff7ac8"></i>
-  <i class="light" style="left:104px;top:32px;color:#ffd54a"></i>
- </div>
- <div class="msg">Merry Christmas</div>
-</div>`,
 
   'festival-03': `
 <style>

@@ -13,13 +13,14 @@ import G from './previews-g.mjs';
 import H from './previews-h.mjs';
 import I from './previews-i.mjs';
 import J from './previews-j.mjs';
+import K from './previews-k.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
 const outDir = join(root, 'previews');
 mkdirSync(outDir, { recursive: true });
 
-const all = { ...A, ...B, ...C, ...D, ...E, ...F, ...G, ...H, ...I, ...J };
+const all = { ...A, ...B, ...C, ...D, ...E, ...F, ...G, ...H, ...I, ...J, ...K };
 
 // 从 data/prompts.js 里读出所有 id，确保一条不落
 const src = readFileSync(join(root, 'data', 'prompts.js'), 'utf8');
