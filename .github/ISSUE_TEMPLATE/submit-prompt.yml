@@ -1,0 +1,74 @@
+name: 投稿提示词
+description: 推荐一条好用的 AI 网页制作提示词（按钮、页脚、首页、开场动画……），审核后会收录进提示词库
+title: "[投稿] "
+labels: ["prompt-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢投稿！请尽量把提示词写完整，方便直接收录。
+  - type: input
+    id: title
+    attributes:
+      label: 提示词标题
+      placeholder: 例如：液态玻璃按钮 · 高光 + 按压回弹
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: 类型
+      options:
+        - 组件（按钮、页脚、导航、卡片、表单、弹窗）
+        - 页面（首页首屏、整页模板）
+        - 动效（开场动画、加载过渡、滚动动效）
+        - 风格（液态玻璃、新粗野、苹果极简、暗黑、国风……）
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 分类
+      options:
+        - 首页首屏
+        - 整页模板
+        - 按钮
+        - 页脚
+        - 导航栏
+        - 卡片列表
+        - 表单登录
+        - 弹窗反馈
+        - 开场动画
+        - 加载过渡
+        - 滚动动效
+        - 风格主题
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: 提示词正文
+      description: 直接粘贴能用的完整提示词（建议中文，写明「用单个 HTML 文件」和具体视觉 / 交互要求）
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: tools
+    attributes:
+      label: 适用工具（可选）
+      description: 例如：豆包、Claude、Cursor、v0
+  - type: input
+    id: tags
+    attributes:
+      label: 标签（可选）
+      description: 3~5 个关键词，用逗号隔开，例如：液态玻璃, 高光, 回弹
+  - type: textarea
+    id: note
+    attributes:
+      label: 使用说明（可选）
+      description: 适合什么场景？颜色 / 文案可以怎么改？
+  - type: input
+    id: sample
+    attributes:
+      label: 效果示例链接（可选）
+      description: 生成效果截图或在线预览链接

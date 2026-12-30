@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>织页 · 网页提示词库 — 给 AI 一句话，换回一个好看的网页</title>
+  <meta name="description" content="织页是一个开源的网页制作提示词库：60 条写给 AI 的提示词，覆盖按钮、页脚、导航、首页首屏、卡片、表单、弹窗、开场动画、加载过渡、滚动动效与整站风格，复制粘贴就能生成能预览的 HTML。" />
+  <meta name="theme-color" content="#0c0a13" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="织页 · 网页提示词库" />
+  <meta property="og:description" content="60 条写给 AI 的网页制作提示词：按钮、页脚、首页、开场动画、整站风格，复制即用。" />
+  <meta property="og:image" content="assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin />
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <!-- ===== 顶部导航 ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="织页 · 网页提示词库">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="34" height="34" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="bm" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#7c3aed" />
+                <stop offset="1" stop-color="#ec4899" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="16" fill="url(#bm)" />
+            <rect x="14" y="16" width="36" height="7" rx="2.5" fill="#fff" opacity=".95" />
+            <rect x="14" y="27" width="16" height="21" rx="2.5" fill="#fff" opacity=".95" />
+            <rect x="34" y="27" width="16" height="21" rx="2.5" fill="#fff" opacity=".55" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>织页</strong>
+          <small>网页提示词库</small>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="主导航">
+        <a href="#gallery">提示词库</a>
+        <a href="#howto">怎么用</a>
+        <a class="gh-link" href="https://github.com/OWNER/REPO" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+        <button class="icon-btn theme-btn" id="themeToggle" type="button" aria-label="切换深色模式" title="切换深浅色">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="top">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <p class="hero-eyebrow"><span class="pulse-dot"></span>按钮 · 页脚 · 首页 · 开场动画 · 整站风格</p>
+      <h1>把想要的网页，<br />说给 <span class="grad">AI</span> 听</h1>
+      <p class="hero-sub">
+        收录 <strong>60</strong> 条写给 AI 的网页制作提示词：按钮、页脚、导航、首屏、卡片、表单、弹窗、开场动画、滚动动效、整站风格。
+        复制后粘贴到豆包、Claude、Cursor、v0 等工具里，直接生成能打开预览的 HTML 代码。
+      </p>
+
+      <div class="hero-search" id="searchWrap">
+        <svg class="search-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+          <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <input id="searchInput" type="search" placeholder="搜索：按钮 / 页脚 / 开场动画 / 液态玻璃 / 骨架屏 …" autocomplete="off" spellcheck="false" aria-label="搜索提示词" />
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>✕</button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><strong>60</strong><span>条提示词</span></div>
+        <div class="stat"><strong>12</strong><span>大分类</span></div>
+        <div class="stat"><strong>4</strong><span>类场景</span></div>
+        <div class="stat"><strong>0</strong><span>门槛 · 免费复制</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 筛选工具栏（吸顶） ===== -->
+  <section class="toolbar" id="toolbar" aria-label="筛选与搜索">
+    <div class="container">
+      <div class="toolbar-row">
+        <div class="type-tabs" id="typeTabs" role="tablist" aria-label="提示词类型"></div>
+        <div class="toolbar-actions">
+          <button class="chip-btn" id="favFilterBtn" type="button" aria-pressed="false">♡ 我的收藏 <em id="favCount">0</em></button>
+          <button class="chip-btn" id="randomBtn" type="button" title="随机抽一条提示词找灵感">🎲 随机灵感</button>
+        </div>
+      </div>
+      <div class="cat-row" id="catRow" role="tablist" aria-label="提示词分类"></div>
+    </div>
+  </section>
+
+  <!-- ===== 提示词画廊 ===== -->
+  <main class="container gallery" id="gallery">
+    <div class="gallery-head">
+      <p class="gallery-count" id="galleryCount">共 <strong id="resultCount">60</strong> 条提示词<span id="filterHint"></span></p>
+      <p class="gallery-tip">点卡片看完整提示词 · 点「复制」直接粘贴给 AI</p>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="empty" id="emptyState" hidden>
+      <div class="empty-ico" id="emptyIco">🍃</div>
+      <p class="empty-title" id="emptyTitle">没有找到匹配的提示词</p>
+      <p class="empty-sub" id="emptySub">换个关键词试试，或者清空筛选看看全部。</p>
+      <button class="btn ghost" id="resetFilters" type="button">清空筛选</button>
+    </div>
+
+    <div class="more-wrap">
+      <button class="btn ghost load-more" id="loadMore" type="button" hidden>加载更多</button>
+    </div>
+  </main>
+
+  <!-- ===== 怎么用 ===== -->
+  <section class="container howto" id="howto">
+    <div class="howto-head">
+      <h2>三步用起来</h2>
+      <p>不用注册、不用登录，复制粘贴就能开工。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <h3>挑一条</h3>
+        <p>按分类、类型或关键词找到你想要的页面、组件或动效，点开卡片能看到完整提示词和中文使用说明。</p>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <h3>复制给 AI</h3>
+        <p>点「复制」把提示词带走，粘贴给豆包、Claude、Cursor、v0 等能写代码的 AI。提示词默认要求输出「单个 HTML 文件」，双击就能在浏览器里预览。</p>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <h3>改两个词</h3>
+        <p>把颜色、文案、品牌名换成你自己的；想用 React、Vue 或 Tailwind，把开头那句「单个 HTML 文件」改成「React + Tailwind 组件」即可。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 页脚 ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark sm" aria-hidden="true">✦</span>
+        <span>织页 · 把想要的网页，说给 AI 听</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/OWNER/REPO" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://github.com/OWNER/REPO/issues/new?template=submit-prompt.yml" target="_blank" rel="noopener">投稿提示词</a>
+        <span>MIT License</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== 详情弹窗 ===== -->
+  <dialog class="modal" id="modal" aria-labelledby="mTitle">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div class="modal-badges" id="mBadges"></div>
+        <button class="icon-btn modal-close" id="modalClose" type="button" aria-label="关闭">✕</button>
+      </div>
+      <h2 class="modal-title" id="mTitle"></h2>
+      <div class="modal-tags" id="mTags"></div>
+
+      <section class="m-sec">
+        <div class="m-sec-head">
+          <h3>提示词 <span>Prompt</span></h3>
+          <button class="mini-btn" type="button" data-copy="prompt">复制</button>
+        </div>
+        <pre class="m-pre" id="mPrompt"></pre>
+      </section>
+
+      <section class="m-sec" id="mNoteSec" hidden>
+        <div class="m-sec-head">
+          <h3>使用说明 <span>Tips</span></h3>
+        </div>
+        <p class="m-note" id="mNote"></p>
+      </section>
+
+      <section class="m-sec">
+        <div class="m-sec-head">
+          <h3>适用工具 <span>Tools</span></h3>
+        </div>
+        <div class="m-models" id="mTools"></div>
+      </section>
+
+      <div class="modal-foot">
+        <button class="btn primary" id="mCopyAll" type="button">复制提示词</button>
+        <button class="btn ghost" id="mFav" type="button">♡ 收藏</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/prompts.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

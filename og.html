@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; background: #f7f5f0; color: #1d1a15; position: relative; }
+  .glow { position: absolute; inset: 0;
+    background:
+      radial-gradient(600px 340px at 10% 0%, rgba(109, 59, 245, .24), transparent 62%),
+      radial-gradient(560px 320px at 96% 6%, rgba(224, 66, 143, .2), transparent 62%),
+      radial-gradient(420px 260px at 62% 104%, rgba(250, 172, 92, .18), transparent 66%); }
+  .grid { position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(29,26,21,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(29,26,21,.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 75% at 40% 42%, #000 12%, transparent 80%);
+    mask-image: radial-gradient(ellipse 75% 75% at 40% 42%, #000 12%, transparent 80%); }
+  .wrap { position: relative; display: flex; height: 100%; padding: 56px 64px; gap: 24px; }
+  .left { width: 560px; display: flex; flex-direction: column; justify-content: center; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .brand b { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 34px; letter-spacing: .1em; }
+  .brand span { font-size: 15px; color: #8b8476; letter-spacing: .16em; margin-top: 6px; }
+  h1 { margin: 0; font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 84px; line-height: 1.16; letter-spacing: .02em; }
+  h1 em { font-style: normal; background: linear-gradient(120deg, #6d3bf5, #e0428f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { margin: 26px 0 0; font-size: 23px; color: #5b554a; line-height: 1.75; }
+  .sub b { color: #1d1a15; font-weight: 700; }
+  .url { margin: 22px 0 0; font-size: 17px; color: #8b8476; letter-spacing: .04em; }
+
+  .right { flex: 1; position: relative; }
+  .card { position: absolute; width: 392px; padding: 18px 18px 16px; background: #fff; border: 1px solid rgba(29,26,21,.1); border-radius: 18px; box-shadow: 0 26px 60px -26px rgba(29,26,21,.4); }
+  .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .pill { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: #f4f1e9; color: #5b554a; }
+  .pill.comp { background: rgba(109,59,245,.11); color: #5a2ce0; }
+  .pill.page { background: rgba(15,157,118,.13); color: #0f7a5c; }
+  .pill.motion { background: rgba(224,66,143,.12); color: #c22e79; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
+  .card p { margin: 0; font-size: 12.5px; line-height: 1.72; color: #5b554a; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .tags { display: flex; gap: 6px; margin-top: 12px; }
+  .tags i { font-style: normal; font-size: 11px; color: #8b8476; border: 1px solid rgba(29,26,21,.12); padding: 1px 8px; border-radius: 999px; }
+  .c1 { right: -14px; top: 40px; transform: rotate(4deg); }
+  .c2 { right: 94px; top: 240px; transform: rotate(-4deg); }
+  .c3 { right: -46px; top: 432px; transform: rotate(2.5deg); }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="grid"></div>
+  <div class="wrap">
+    <div class="left">
+      <div class="brand">
+        <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#g)"/>
+          <rect x="14" y="16" width="36" height="7" rx="2.5" fill="#fff" opacity=".95"/>
+          <rect x="14" y="27" width="16" height="21" rx="2.5" fill="#fff" opacity=".95"/>
+          <rect x="34" y="27" width="16" height="21" rx="2.5" fill="#fff" opacity=".55"/>
+        </svg>
+        <b>织页</b><span>WEB PROMPT LIBRARY</span>
+      </div>
+      <h1>网页制作<br /><em>提示词库</em></h1>
+      <p class="sub"><b>60</b> 条提示词 · <b>12</b> 大分类 · <b>4</b> 类场景<br />按钮 · 页脚 · 首页 · 开场动画 · 整站风格</p>
+      <p class="url">github.com/OWNER/REPO</p>
+    </div>
+    <div class="right">
+      <div class="card c1">
+        <div class="row"><span class="pill">🔘 按钮</span><span class="pill comp">🧩 组件</span></div>
+        <h3>液态玻璃按钮 · 高光 + 按压回弹</h3>
+        <p>请用单个 HTML 文件做一个液态玻璃质感的按钮：圆角 999px，半透明渐变底 + backdrop-filter 毛玻璃，顶部高光随手位滑动，按下回弹……</p>
+        <div class="tags"><i>#液态玻璃</i><i>#毛玻璃</i><i>#高光</i></div>
+      </div>
+      <div class="card c2">
+        <div class="row"><span class="pill">🏠 首页首屏</span><span class="pill page">📄 页面</span></div>
+        <h3>居中光晕 Hero · SaaS 官网首屏</h3>
+        <p>请用单个 HTML 文件做一个 SaaS 产品官网的首屏 Hero 区域：顶部极简导航、居中大标题 + 渐变文字、径向光晕 + 细网格背景……</p>
+        <div class="tags"><i>#首屏</i><i>#渐变</i><i>#SaaS</i></div>
+      </div>
+      <div class="card c3">
+        <div class="row"><span class="pill">🎬 开场动画</span><span class="pill motion">✨ 动效</span></div>
+        <h3>品牌开屏 · 线稿 Logo → 填充 → 淡出</h3>
+        <p>请用单个 HTML 文件做一个开屏动画：SVG 描边动画画出 Logo，填充后停顿 400ms，整层向上淡出，露出首页……</p>
+        <div class="tags"><i>#开屏</i><i>#Logo 动画</i><i>#SVG</i></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

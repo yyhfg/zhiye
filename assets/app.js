@@ -1,0 +1,499 @@
+/* ============================================================
+   织页 · 网页提示词库
+   纯原生 JS：搜索 / 筛选 / 收藏 / 复制 / 详情弹窗 / 深浅色
+   ============================================================ */
+(() => {
+  'use strict';
+
+  const DATA = window.PROMPT_LIBRARY;
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  if (!DATA || !Array.isArray(DATA.prompts)) {
+    document.body.innerHTML = '<div style="padding:80px 24px;text-align:center;font-family:sans-serif;line-height:1.8">数据文件 <code>data/prompts.js</code> 没有加载成功，请确认文件完整后刷新。</div>';
+    return;
+  }
+
+  const PROMPTS = DATA.prompts;
+  const CATS = DATA.categories;
+  const TYPES = DATA.types || [{ id: 'all', name: '全部', icon: '🗂' }];
+  const CAT_MAP = new Map(CATS.map((c) => [c.id, c]));
+  const TYPE_MAP = new Map(TYPES.map((t) => [t.id, t]));
+  const PAGE = 24;
+  const FAV_KEY = 'zhiye:favs';
+  const THEME_KEY = 'zhiye:theme';
+
+  /* DOM 引用 */
+  const grid = $('#grid');
+  const modal = $('#modal');
+  const searchInput = $('#searchInput');
+  const searchWrap = $('#searchWrap');
+  const emptyState = $('#emptyState');
+  const loadMoreBtn = $('#loadMore');
+
+  const state = {
+    q: '',
+    type: 'all',
+    cat: 'all',
+    favOnly: false,
+    limit: PAGE,
+    favs: new Set(loadFavs())
+  };
+
+  let modalPrompt = null;
+  let toastTimer = 0;
+  let searchTimer = 0;
+
+  /* ---------- 小工具 ---------- */
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function loadFavs() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveFavs() {
+    try { localStorage.setItem(FAV_KEY, JSON.stringify([...state.favs])); } catch (e) { /* 忽略隐私模式报错 */ }
+  }
+
+  /* 复制用文本：每条提示词本身就是完整一段话 */
+  function fullPrompt(p) {
+    return String(p.prompt || '').trim();
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) { /* 落到降级方案 */ }
+    return legacyCopy(text);
+  }
+  function legacyCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { /* noop */ }
+    ta.remove();
+    return ok;
+  }
+
+  function toast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  function flash(btn, text) {
+    if (!btn) return;
+    if (!btn.dataset.orig) btn.dataset.orig = btn.innerHTML;
+    btn.classList.add('copied');
+    btn.innerHTML = esc(text);
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = btn.dataset.orig;
+    }, 1500);
+  }
+
+  async function doCopy(text, btn, okMsg) {
+    const ok = await copyText(text);
+    if (ok) {
+      toast(okMsg || '已复制到剪贴板');
+      if (btn) flash(btn, '已复制 ✓');
+    } else {
+      toast('复制失败，请手动选择文字复制');
+    }
+  }
+
+  /* ---------- 筛选 ---------- */
+  function matches(p) {
+    if (state.type !== 'all' && p.type !== state.type) return false;
+    if (state.cat !== 'all' && p.cat !== state.cat) return false;
+    if (state.favOnly && !state.favs.has(p.id)) return false;
+    if (state.q) {
+      const cat = CAT_MAP.get(p.cat);
+      const type = TYPE_MAP.get(p.type);
+      const hay = [
+        p.title, p.prompt, p.note || '',
+        (p.tags || []).join(' '), (p.tools || []).join(' '),
+        cat ? cat.name : '', type ? type.name : ''
+      ].join(' ').toLowerCase();
+      const terms = state.q.split(/\s+/).filter(Boolean);
+      for (const t of terms) if (!hay.includes(t)) return false;
+    }
+    return true;
+  }
+
+  /* ---------- 渲染 ---------- */
+  function buildTypeTabs() {
+    $('#typeTabs').innerHTML = TYPES.map((t) => {
+      const n = t.id === 'all' ? PROMPTS.length : PROMPTS.filter((p) => p.type === t.id).length;
+      const on = t.id === 'all';
+      return `<button class="type-tab${on ? ' active' : ''}" type="button" role="tab" data-type="${esc(t.id)}" aria-selected="${on ? 'true' : 'false'}">${t.icon} ${esc(t.name)} <em>${n}</em></button>`;
+    }).join('');
+  }
+
+  function buildChips() {
+    const counts = {};
+    PROMPTS.forEach((p) => { counts[p.cat] = (counts[p.cat] || 0) + 1; });
+    $('#catRow').innerHTML =
+      `<button class="cat-chip active" type="button" role="tab" data-cat="all" aria-selected="true">🗂 全部 <em>${PROMPTS.length}</em></button>` +
+      CATS.map((c) =>
+        `<button class="cat-chip" type="button" role="tab" data-cat="${esc(c.id)}" aria-selected="false">${c.icon} ${esc(c.name)} <em>${counts[c.id] || 0}</em></button>`
+      ).join('');
+  }
+
+  function typeBadge(p) {
+    const t = TYPE_MAP.get(p.type);
+    if (!t) return '';
+    return `<span class="badge type-${esc(p.type)}">${t.icon} ${esc(t.name)}</span>`;
+  }
+
+  function cardHTML(p) {
+    const c = CAT_MAP.get(p.cat) || { name: p.cat, icon: '✦' };
+    const faved = state.favs.has(p.id);
+    const tags = (p.tags || []).slice(0, 4)
+      .map((t) => `<span class="tag" data-tag="${esc(t)}" title="按这个标签搜索">#${esc(t)}</span>`).join('');
+    const tools = p.tools || [];
+    const toolsShort = tools.length ? '适合：' + tools.slice(0, 3).join(' · ') + (tools.length > 3 ? ' 等' : '') : '';
+    return `
+<article class="card" data-id="${esc(p.id)}" data-type="${esc(p.type)}" tabindex="0">
+  <div class="card-top">
+    <span class="badge">${c.icon} ${esc(c.name)}</span>
+    ${typeBadge(p)}
+  </div>
+  <h3 class="card-title">${esc(p.title)}</h3>
+  <div class="prompt-clip"><p class="card-prompt">${esc(p.prompt)}</p></div>
+  <div class="card-tags">${tags}</div>
+  <div class="card-foot">
+    <span class="models" title="${esc(tools.join(' / '))}">${esc(toolsShort)}</span>
+    <div class="actions">
+      <button class="icon-btn fav-btn${faved ? ' on' : ''}" type="button" data-act="fav" aria-label="${faved ? '取消收藏' : '收藏'}" aria-pressed="${faved ? 'true' : 'false'}" title="${faved ? '取消收藏' : '收藏'}">${faved ? '♥' : '♡'}</button>
+      <button class="copy-btn" type="button" data-act="copy" title="复制完整提示词">复制</button>
+    </div>
+  </div>
+</article>`;
+  }
+
+  function syncUI() {
+    $$('.type-tab').forEach((b) => {
+      const on = b.dataset.type === state.type;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('.cat-chip').forEach((b) => {
+      const on = b.dataset.cat === state.cat;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    const favBtn = $('#favFilterBtn');
+    favBtn.classList.toggle('active', state.favOnly);
+    favBtn.setAttribute('aria-pressed', state.favOnly ? 'true' : 'false');
+    $('#favCount').textContent = state.favs.size;
+  }
+
+  function render(animate) {
+    const list = PROMPTS.filter(matches);
+    const shown = list.slice(0, state.limit);
+
+    grid.innerHTML = shown.map(cardHTML).join('');
+    if (animate) {
+      grid.classList.remove('switching');
+      void grid.offsetWidth;
+      grid.classList.add('switching');
+    }
+
+    /* 数量与筛选提示 */
+    $('#resultCount').textContent = list.length;
+    const parts = [];
+    if (state.type !== 'all') { const t = TYPE_MAP.get(state.type); if (t) parts.push(t.name + '类'); }
+    if (state.cat !== 'all') { const c = CAT_MAP.get(state.cat); if (c) parts.push(c.name); }
+    if (state.favOnly) parts.push('我的收藏');
+    if (state.q) parts.push('搜索 “' + state.q + '”');
+    $('#filterHint').textContent = parts.length ? ' · ' + parts.join(' · ') : '';
+
+    /* 空状态 */
+    if (list.length === 0) {
+      emptyState.hidden = false;
+      if (state.favOnly && state.favs.size === 0) {
+        $('#emptyIco').textContent = '♡';
+        $('#emptyTitle').textContent = '还没有收藏任何提示词';
+        $('#emptySub').textContent = '浏览时点卡片右下角的爱心，就能把喜欢的提示词收进这里。';
+      } else if (state.favOnly) {
+        $('#emptyIco').textContent = '🗂';
+        $('#emptyTitle').textContent = '当前筛选条件下没有收藏的提示词';
+        $('#emptySub').textContent = '关掉收藏筛选，或者换个关键词试试。';
+      } else {
+        $('#emptyIco').textContent = '🍃';
+        $('#emptyTitle').textContent = '没有找到匹配的提示词';
+        $('#emptySub').textContent = '换个关键词试试，或者清空筛选看看全部。';
+      }
+    } else {
+      emptyState.hidden = true;
+    }
+
+    /* 加载更多 */
+    if (shown.length < list.length) {
+      loadMoreBtn.hidden = false;
+      loadMoreBtn.textContent = `加载更多（还有 ${list.length - shown.length} 条）`;
+    } else {
+      loadMoreBtn.hidden = true;
+    }
+
+    syncUI();
+  }
+
+  /* ---------- 收藏 ---------- */
+  function toggleFav(id) {
+    const had = state.favs.has(id);
+    if (had) state.favs.delete(id); else state.favs.add(id);
+    saveFavs();
+    toast(had ? '已取消收藏' : '已收藏 ♥');
+    render(false);
+    if (modalPrompt && modalPrompt.id === id) updateModalFav();
+  }
+
+  /* ---------- 详情弹窗 ---------- */
+  function setHash(id) {
+    try { history.replaceState(null, '', '#p=' + encodeURIComponent(id)); } catch (e) { /* file:// 下忽略 */ }
+  }
+  function clearHash() {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* 忽略 */ }
+  }
+
+  function updateModalFav() {
+    if (!modalPrompt) return;
+    const on = state.favs.has(modalPrompt.id);
+    const b = $('#mFav');
+    b.classList.toggle('on', on);
+    b.textContent = on ? '♥ 已收藏' : '♡ 收藏';
+  }
+
+  function openModal(id, pushHash = true) {
+    const p = PROMPTS.find((x) => x.id === id);
+    if (!p) return;
+    modalPrompt = p;
+
+    const c = CAT_MAP.get(p.cat) || { name: p.cat, icon: '✦' };
+    const t = TYPE_MAP.get(p.type) || { name: p.type, icon: '' };
+    $('#mBadges').innerHTML =
+      `<span class="badge">${c.icon} ${esc(c.name)}</span>` +
+      `<span class="badge type-${esc(p.type)}">${t.icon} ${esc(t.name)}${t.id && t.id !== 'all' ? '类' : ''}</span>`;
+    $('#mTitle').textContent = p.title;
+    $('#mTags').innerHTML = (p.tags || []).map((x) => `<span class="tag">#${esc(x)}</span>`).join('');
+    $('#mPrompt').textContent = p.prompt;
+
+    $('#mNoteSec').hidden = !p.note;
+    $('#mNote').textContent = p.note || '';
+
+    $('#mTools').innerHTML = (p.tools || []).map((m) => `<span class="model-pill">${esc(m)}</span>`).join('');
+
+    const copyAll = $('#mCopyAll');
+    copyAll.classList.remove('copied');
+    copyAll.textContent = '复制提示词';
+
+    updateModalFav();
+    if (!modal.open) modal.showModal();
+    document.body.classList.add('modal-open');
+    const box = modal.querySelector('.modal-box');
+    if (box) box.scrollTop = 0;
+    if (pushHash) setHash(p.id);
+  }
+
+  function openFromHash() {
+    const m = location.hash.match(/^#p=(.+)$/);
+    if (!m) return;
+    let id;
+    try { id = decodeURIComponent(m[1]); } catch (e) { return; }
+    if (PROMPTS.some((p) => p.id === id)) openModal(id, false);
+  }
+
+  /* ---------- 事件绑定 ---------- */
+  grid.addEventListener('click', (e) => {
+    const card = e.target.closest('.card');
+    if (!card) return;
+
+    const tagEl = e.target.closest('.tag');
+    if (tagEl && tagEl.dataset.tag && !e.target.closest('[data-act]')) {
+      setQuery(tagEl.dataset.tag);
+      return;
+    }
+
+    const actEl = e.target.closest('[data-act]');
+    if (actEl) {
+      const p = PROMPTS.find((x) => x.id === card.dataset.id);
+      if (!p) return;
+      if (actEl.dataset.act === 'copy') doCopy(fullPrompt(p), actEl, '已复制提示词，去粘贴给 AI 吧');
+      else if (actEl.dataset.act === 'fav') toggleFav(p.id);
+      return;
+    }
+    openModal(card.dataset.id);
+  });
+
+  grid.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.card');
+    if (!card || e.target !== card) return;
+    e.preventDefault();
+    openModal(card.dataset.id);
+  });
+
+  $('#typeTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('.type-tab');
+    if (!btn) return;
+    state.type = btn.dataset.type;
+    if (state.type !== 'all') state.cat = 'all';
+    state.limit = PAGE;
+    render(true);
+  });
+
+  $('#catRow').addEventListener('click', (e) => {
+    const btn = e.target.closest('.cat-chip');
+    if (!btn) return;
+    const cat = btn.dataset.cat;
+    state.cat = state.cat === cat ? 'all' : cat;
+    if (state.cat !== 'all') state.type = 'all';
+    state.limit = PAGE;
+    render(true);
+  });
+
+  $('#favFilterBtn').addEventListener('click', () => {
+    state.favOnly = !state.favOnly;
+    state.limit = PAGE;
+    render(true);
+  });
+
+  $('#randomBtn').addEventListener('click', () => {
+    const pool = PROMPTS.filter(matches);
+    const arr = pool.length ? pool : PROMPTS;
+    const p = arr[Math.floor(Math.random() * arr.length)];
+    openModal(p.id);
+  });
+
+  loadMoreBtn.addEventListener('click', () => {
+    state.limit += PAGE;
+    render(false);
+  });
+
+  $('#resetFilters').addEventListener('click', () => {
+    state.q = '';
+    state.type = 'all';
+    state.cat = 'all';
+    state.favOnly = false;
+    state.limit = PAGE;
+    searchInput.value = '';
+    updateSearchUI();
+    render(true);
+  });
+
+  /* 搜索 */
+  function updateSearchUI() {
+    const v = searchInput.value.trim();
+    searchWrap.classList.toggle('has-value', v.length > 0);
+    $('#searchClear').hidden = v.length === 0;
+  }
+  function setQuery(q) {
+    searchInput.value = q;
+    state.q = q.trim().toLowerCase();
+    state.limit = PAGE;
+    updateSearchUI();
+    render(true);
+    const tb = $('#toolbar');
+    if (tb && tb.getBoundingClientRect().top < 0) tb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  searchInput.addEventListener('input', () => {
+    updateSearchUI();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      state.q = searchInput.value.trim().toLowerCase();
+      state.limit = PAGE;
+      render(true);
+    }, 140);
+  });
+  $('#searchClear').addEventListener('click', () => {
+    setQuery('');
+    searchInput.focus();
+  });
+
+  /* 弹窗事件 */
+  $('#modalClose').addEventListener('click', () => modal.close());
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+  modal.addEventListener('close', () => {
+    document.body.classList.remove('modal-open');
+    modalPrompt = null;
+    if (location.hash.startsWith('#p=')) clearHash();
+  });
+
+  $$('#modal [data-copy]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!modalPrompt) return;
+      const val = modalPrompt[btn.dataset.copy];
+      if (val) doCopy(val, btn, '已复制');
+    });
+  });
+
+  $('#mCopyAll').addEventListener('click', () => {
+    if (!modalPrompt) return;
+    doCopy(fullPrompt(modalPrompt), $('#mCopyAll'), '已复制提示词，去粘贴给 AI 吧');
+  });
+
+  $('#mFav').addEventListener('click', () => {
+    if (modalPrompt) toggleFav(modalPrompt.id);
+  });
+
+  window.addEventListener('hashchange', openFromHash);
+
+  /* 快捷键：/ 聚焦搜索框 */
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (modal.open) return;
+    e.preventDefault();
+    searchInput.focus();
+    searchInput.select();
+  });
+
+  /* 主题切换 */
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    const btn = $('#themeToggle');
+    if (btn) {
+      btn.textContent = t === 'dark' ? '☀' : '☾';
+      const label = t === 'dark' ? '切换到浅色模式' : '切换到深色模式';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    }
+  }
+  function initTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) { /* noop */ }
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+  }
+  $('#themeToggle').addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* noop */ }
+  });
+
+  /* ---------- 启动 ---------- */
+  function init() {
+    initTheme();
+    buildTypeTabs();
+    buildChips();
+    updateSearchUI();
+    render(false);
+    openFromHash();
+  }
+  init();
+})();
